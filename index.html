@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimby testen: die Vokabel-App vor dem Start</title>
+<meta name="claude:search" content="Werbeseite für Nimby, eine Vokabel-App für Android, mit einem Formular, in dem sich Tester für den geschlossenen Google-Play-Test eintragen. Indigoblauer Grund, ein weißes Wolken-Maskottchen auf einer Anmeldekarte, große runde Schrift. Landingpage, Beta-Anmeldung, Warteliste.">
+<meta name="description" content="Nimby ist eine Vokabel-App für Android. Teste sie 14 Tage lang, bevor sie in den Play Store kommt.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="nimby" viewBox="24 76 464 300">
+    <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
+    <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
+    <ellipse class="n-eye" cx="186" cy="246" rx="25.5" ry="35.7"/><ellipse class="n-eye" cx="322" cy="246" rx="25.5" ry="35.7"/>
+    <circle class="n-body" cx="194.5" cy="232.4" r="8.5"/><circle class="n-body" cx="330.5" cy="232.4" r="8.5"/>
+    <path class="n-mouth" d="M216.6,310.6 Q254,348 291.4,310.6"/>
+  </symbol>
+</svg>
+
+<div class="spine" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="tskip">Zum Inhalt</a>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top" aria-label="Nimby, zum Seitenanfang" data-i18n-aria="Nimby, back to top">
+      <svg class="wordmark__cloud" aria-hidden="true"><use href="#nimby"/></svg>Nimby
+    </a>
+    <nav aria-label="Seite">
+      <a class="nav__link" href="#fragen" data-i18n="t0">Fragen</a>
+      <a class="btn btn--line btn--small" href="#mitmachen" data-i18n="t1">Tester werden</a>
+      <div class="langswitch" role="group" aria-label="Sprache / Language">
+        <button type="button" class="langswitch__btn" data-lang="de" aria-pressed="true" lang="de">DE</button>
+        <button type="button" class="langswitch__btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the sign-up is the visual -->
+  <section class="hero" id="top">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 data-i18n="t2">Hilf Nimby in den Play&nbsp;Store.</h1>
+        <p class="lead" data-i18n="t3">Teste die neue Vokabel-App für Android 14 Tage lang, bevor sie erscheint.</p>
+        <p class="spots" data-spots hidden><span data-i18n="tspots1">Schon dabei:</span> <b data-spots-count>0</b> <span data-i18n="tspots2">von 12</span></p>
+      </div>
+
+      <div class="hero__counter" id="mitmachen">
+        <div class="mascot-wrap"><svg class="mascot" viewBox="24 76 464 300" aria-hidden="true" data-mascot>
+          <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
+          <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
+          <g class="n-eyes"><g class="n-look"><g class="n-blink">
+            <ellipse class="n-eye" cx="186" cy="246" rx="25.5" ry="35.7"/><ellipse class="n-eye" cx="322" cy="246" rx="25.5" ry="35.7"/>
+            <g class="n-glints"><circle class="n-body" cx="194.5" cy="232.4" r="8.5"/><circle class="n-body" cx="330.5" cy="232.4" r="8.5"/></g>
+          </g></g></g>
+          <path class="n-mouth n-mouth--calm" d="M216.6,310.6 Q254,348 291.4,310.6"/>
+          <path class="n-mouth n-mouth--happy" d="M206,302 Q254,372 302,302"/>
+        </svg></div>
+
+        <div class="card signup">
+          <form class="signup__form" data-endpoint="" novalidate>
+            <h2 class="signup__title" data-i18n="t4">Trag dich als Tester ein</h2>
+            <label class="field-label" for="email" data-i18n="t5">Deine Gmail-Adresse</label>
+            <div class="signup__row">
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="name@gmail.com" aria-describedby="email-note">
+              <button class="btn btn--primary" type="submit" data-i18n="t6">Ich teste mit</button>
+            </div>
+            <p class="field-note" id="email-note" data-i18n="t7">Die Adresse deines Google-Kontos im Play Store. Dorthin schicke ich nach der Freischaltung die Anleitung mit dem Download-Link.</p>
+            <div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <label class="check">
+              <input type="checkbox" name="consent" value="ja" required>
+              <span data-i18n="t8">Meine Adresse darf für den Test gespeichert werden. <a href="rechtliches.html#datenschutz">Datenschutz</a></span>
+            </label>
+            <p class="signup__status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="signup__done" tabindex="-1" hidden>
+            <h2 class="signup__title" data-i18n="t9">Danke, du bist dabei.</h2>
+            <p class="signup__done-text" data-i18n-done>Ich schalte dich von Hand frei, das kann ein paar Tage dauern. Dann bekommst du an <b></b> die Mail mit dem Download-Link.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Nimby is -->
+  <section class="is-light about" aria-labelledby="about-h">
+    <div class="container about__grid">
+      <h2 id="about-h" class="about__q" data-reveal data-i18n="ta0">Was ist Nimby?</h2>
+      <div class="about__a" data-reveal style="--i:2">
+        <p class="about__big" data-i18n="ta1">Ein Vokabeltrainer für Android, mit dem du die Wörter einer neuen Sprache lernst: mit Karten, Quiz und Sätzen aus dem Alltag.</p>
+        <p class="lead" data-i18n="ta2">Nimby, die kleine Wolke, lernt mit dir. Die App läuft offline und braucht kein Konto.</p>
+      </div>
+      <ul class="about__list">
+        <li data-reveal style="--i:1"><h3 data-i18n="tb0">Karten</h3><p data-i18n="tb1">Wort sehen, Bedeutung wissen. Nimby fragt es wieder ab, kurz bevor du es vergessen würdest.</p></li>
+        <li data-reveal style="--i:2"><h3 data-i18n="tb2">Quiz</h3><p data-i18n="tb3">Mehrere Antworten, eine stimmt. Schnell zwischendurch gemacht.</p></li>
+        <li data-reveal style="--i:3"><h3 data-i18n="tb4">Situationen</h3><p data-i18n="tb5">Wörter in Szenen aus dem Alltag üben, nicht nur einzeln.</p></li>
+        <li data-reveal style="--i:4"><h3 data-i18n="tb6">Statistik</h3><p data-i18n="tb7">Sehen, wie viele Wörter du schon sicher kannst.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why: the figure Google sets -->
+  <section class="pin rule" aria-labelledby="rule-h">
+  <div class="pin__pane">
+    <svg class="rule__fly" aria-hidden="true"><use href="#nimby"/></svg>
+    <div class="container rule__grid">
+      <p class="figure" aria-hidden="true" data-reveal data-count="12">12</p>
+      <div class="rule__text" data-reveal style="--i:2">
+        <h2 id="rule-h" data-i18n="t10">Zwölf Leute, vierzehn Tage am Stück.</h2>
+        <p class="lead" data-i18n="t11">So viele Tester verlangt Google, bevor eine neue App in den Play Store darf. Mit dir fehlt einer weniger.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- The 14 days as a timetable -->
+  <section class="pin is-light is-peach days" aria-labelledby="days-h">
+  <div class="pin__pane">
+    <div class="container">
+      <h2 data-reveal id="days-h" data-i18n="t12">Deine zwei Wochen mit Nimby</h2>
+      <ol class="days__list">
+        <li class="tile" data-reveal style="--i:1"><span class="tile__when" data-i18n="t13">Heute</span><h3 data-i18n="t14">Adresse eintragen</h3><p data-i18n="t15">Ein Feld, ein Haken. Mehr nicht.</p></li>
+        <li class="tile" data-reveal style="--i:2"><span class="tile__when" data-i18n="t16">In ein paar Tagen</span><h3 data-i18n="t17">Mail bekommen</h3><p data-i18n="t18">Sobald ich dich freigeschaltet habe, kommt die Mail mit Testlink und Download.</p></li>
+        <li class="tile" data-reveal style="--i:3"><span class="tile__when" data-i18n="t19">Tag 1 bis 14</span><h3 data-i18n="t20">Installiert lassen</h3><p data-i18n="t21">Ab und zu ein paar Wörter lernen. Löschen erst nach Tag 14.</p></li>
+        <li class="tile" data-reveal style="--i:4"><span class="tile__when" data-i18n="t22">Danach</span><h3 data-i18n="t23">Sag, wie es war</h3><p data-i18n="t24">Antworte einfach auf meine Mail. Jede Rückmeldung zählt.</p></li>
+      </ol>
+    </div>
+    </div>
+  </section>
+
+  <!-- The languages, by the language you already speak -->
+  <section class="pin langs" aria-labelledby="langs-h">
+  <div class="pin__pane">
+    <div class="container">
+      <div class="langs__head" data-reveal>
+        <h2 id="langs-h" data-i18n="t25">24 Sprachpakete zum Ausprobieren</h2>
+        <div class="seg" data-seg role="tablist" aria-label="Ausgangssprache" data-i18n-aria="Language you speak">
+          <button type="button" role="tab" id="tab-de" aria-controls="panel-de" aria-selected="true">Ich spreche Deutsch</button>
+          <button type="button" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="false" tabindex="-1">I speak English</button>
+        </div>
+      </div>
+      <div data-reveal style="--i:2" role="tabpanel" id="panel-de" aria-labelledby="tab-de" class="langs__panel">
+        <ul class="langs__list" lang="de">
+          <li>Englisch</li><li>Französisch</li><li>Spanisch</li><li>Italienisch</li><li>Portugiesisch</li><li>Niederländisch</li><li>Schwedisch</li><li>Polnisch</li><li>Tschechisch</li><li>Russisch</li><li>Griechisch</li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="panel-en" aria-labelledby="tab-en" class="langs__panel" data-js-hidden>
+        <ul class="langs__list" lang="en">
+          <li>German</li><li>French</li><li>Spanish</li><li>Italian</li><li>Portuguese</li><li>Dutch</li><li>Swedish</li><li>Finnish</li><li>Polish</li><li>Czech</li><li>Romanian</li><li>Russian</li><li>Greek</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- What is inside the app, beside a screenshot slot -->
+  <section class="pin is-light is-lav inside" aria-labelledby="inside-h">
+  <div class="pin__pane">
+    <div class="container inside__grid">
+      <div data-reveal data-from="left">
+        <h2 id="inside-h" data-i18n="t26">Was in Nimby steckt</h2>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row" data-i18n="t27">Wörter</th><td data-i18n="t28">3.000 bis 4.900 Grundwörter je Sprache</td></tr>
+            <tr><th scope="row" data-i18n="t31">Internet</th><td data-i18n="t32">Gelernt wird offline</td></tr>
+            <tr><th scope="row" data-i18n="t33">Konto</th><td data-i18n="t34">Keins nötig, kein Tracking</td></tr>
+            <tr><th scope="row" data-i18n="t35">Wörterbuch</th><td data-i18n="t36">Aus Wiktionary, frei lizenziert</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure data-reveal data-from="right" style="--i:3" class="shot" data-slot="screenshot" data-kind="product" data-alt="Nimby auf dem Handy: eine Vokabelkarte">
+        <svg class="shot__stand" aria-hidden="true" data-keep><use href="#nimby"/></svg>
+      </figure>
+    </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="is-light faq" id="fragen" aria-labelledby="faq-h">
+    <div class="container faq__grid">
+      <h2 data-reveal id="faq-h" data-i18n="t37">Fragen vor dem Mitmachen</h2>
+      <div class="faq__list" data-reveal style="--i:2">
+        <details>
+          <summary><h3 data-i18n="t38">Warum eine Gmail-Adresse?</h3></summary>
+          <div class="faq__a"><p data-i18n="t39">Google gibt Tests für Google-Konten frei. Nimm die Adresse aus deinem Play Store.</p></div>
+        </details>
+        <details>
+          <summary><h3 data-i18n="t40">Welches Handy brauche ich?</h3></summary>
+          <div class="faq__a"><p data-i18n="t41">Ein Android-Handy ab Version 8. Für iPhones gibt es Nimby noch nicht.</p></div>
+        </details>
+        <details>
+          <summary><h3 data-i18n="t42">Kostet der Test etwas?</h3></summary>
+          <div class="faq__a"><p data-i18n="t43">Nein. Du lädst die App kostenlos aus dem Play Store.</p></div>
+        </details>
+        <details>
+          <summary><h3 data-i18n="t44">Was passiert mit meiner Adresse?</h3></summary>
+          <div class="faq__a"><p data-i18n="t45">Sie steht in einer privaten Liste, die nur ich sehe. Eine Mail genügt, und ich lösche sie. <a href="rechtliches.html#datenschutz">Zum Datenschutz</a></p></div>
+        </details>
+        <details>
+          <summary><h3 data-i18n="t46">Darf ich vorher aussteigen?</h3></summary>
+          <div class="faq__a"><p data-i18n="t47">Ja. Für Google zählen aber nur 14 Tage am Stück.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="container close__row">
+      <h2 data-reveal id="close-h" class="display-s" data-i18n="t48">Ein Platz von zwölf ist deiner.</h2>
+      <div class="close__act" data-reveal>
+        <svg class="close__nimby" aria-hidden="true" data-close-nimby><use href="#nimby"/></svg>
+        <a class="btn btn--line" href="#mitmachen" data-i18n="t49">Zum Eintragen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__row">
+    <p class="foot__text" data-i18n="t50"><b>Nimby</b> ist eine Vokabel-App von Youligo für Android. Die Wörterbücher stammen aus Wiktionary (CC BY-SA 4.0).</p>
+    <p class="foot__links"><a href="rechtliches.html#impressum" data-i18n="t51">Impressum</a> <a href="rechtliches.html#datenschutz" data-i18n="tfoot">Datenschutz</a></p>
+  </div>
+</footer>
+
+
+<dialog class="thanks" id="thanks" aria-labelledby="thanks-h">
+  <svg class="thanks__nimby" viewBox="24 76 464 300" aria-hidden="true">
+    <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
+    <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
+    <ellipse class="n-eye" cx="186" cy="246" rx="25.5" ry="35.7"/><ellipse class="n-eye" cx="322" cy="246" rx="25.5" ry="35.7"/>
+    <circle class="n-body" cx="194.5" cy="232.4" r="8.5"/><circle class="n-body" cx="330.5" cy="232.4" r="8.5"/>
+    <path class="n-mouth" d="M206,302 Q254,372 302,302"/>
+  </svg>
+  <h2 id="thanks-h" class="thanks__title" data-i18n="tm0">Danke, dass du Nimby testest!</h2>
+  <p class="thanks__text" data-i18n="tm1">Ich schalte dich jetzt von Hand bei Google Play frei. Danach schicke ich dir eine Nachricht an <b data-thanks-email></b> mit allen weiteren Schritten und dem Download-Link.</p>
+  <p class="thanks__text" data-i18n="tm2">Das kann ein paar Tage dauern. Schau zwischendurch auch im Spam-Ordner nach.</p>
+  <p class="thanks__note" data-i18n="tm4"><b>Wichtig:</b> Lass die App danach 14 Tage am Stück installiert, ohne sie zu deinstallieren, und öffne sie zwischendurch ein paar Mal. Nur dann zählt der Test für Google.</p>
+  <form method="dialog"><button class="btn btn--primary" type="submit" data-i18n="tm3">Alles klar</button></form>
+</dialog>
+
+<script src="site.js" defer></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
