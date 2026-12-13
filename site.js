@@ -17,8 +17,8 @@
   // ---------- language switch (DE / EN) ----------
   const EN = {
     "tm0": "Thanks for testing Nimby!",
-    "tm1": "I will now unlock you by hand on Google Play. After that I will send a message to <b data-thanks-email></b> with all further steps and the download link.",
-    "tm2": "This can take a few days. Check your spam folder now and then too.",
+    "tm1": "In a few minutes an email with all steps and the download link arrives at <b data-thanks-email></b>.",
+    "tm2": "No email? Check your spam folder.",
     "tm3": "Got it",
     "tm4": "<b>Important:</b> Afterwards, keep the app installed for 14 days in a row without uninstalling it, and open it a few times in between. Only then does the test count for Google.",
     "ta0": "What is Nimby?",
@@ -39,7 +39,7 @@
     "t4": "Sign up as a tester",
     "t5": "Your Gmail address",
     "t6": "Count me in",
-    "t7": "The Google account you use in the Play Store. After I unlock you, the instructions and download link go there.",
+    "t7": "The Google account you use in the Play Store. The instructions and download link go there right away.",
     "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\">Privacy</a>",
     "t9": "Thanks, you’re in.",
     "t10": "Twelve people, fourteen days in a row.",
@@ -48,9 +48,9 @@
     "t13": "Today",
     "t14": "Enter your address",
     "t15": "One field, one tick. That’s all.",
-    "t16": "In a few days",
+    "t16": "Right after",
     "t17": "Get the email",
-    "t18": "As soon as I have unlocked you, the email with the test link and download arrives.",
+    "t18": "Join the group, accept the test, get the app. The email walks you through it.",
     "t19": "Days 1 to 14",
     "t20": "Keep it installed",
     "t21": "Learn a few words now and then. Uninstall only after day 14.",
@@ -98,8 +98,8 @@
       sending: 'Wird gesendet…',
       limit: 'Gerade melden sich sehr viele an. Versuch es in einer Stunde noch einmal.',
       failed: 'Das hat nicht geklappt. Versuch es in einer Minute noch einmal.',
-      done: () => 'Ich schalte dich von Hand frei, das kann ein paar Tage dauern. Dann bekommst du an <b></b> die Mail mit dem Download-Link.',
-      already: 'Du bist schon eingetragen. Die Mail kommt, sobald ich dich freigeschaltet habe. Schau auch im Spam-Ordner nach.',
+      done: () => 'Die Mail mit dem Download-Link ist unterwegs an <b></b>.',
+      already: 'Du bist schon eingetragen. Die Mail ist an dich rausgegangen. Schau auch im Spam-Ordner nach.',
     },
     en: {
       title: 'Test Nimby: the vocabulary app before launch',
@@ -109,8 +109,8 @@
       sending: 'Sending…',
       limit: 'Lots of people are signing up right now. Please try again in an hour.',
       failed: 'That did not go through. Please try again in a minute.',
-      done: () => 'I unlock testers by hand, which can take a few days. Then the email with the download link goes to <b></b>.',
-      already: 'You are already signed up. The email comes as soon as I have unlocked you. Check your spam folder too.',
+      done: () => 'The email with the download link is on its way to <b></b>.',
+      already: 'You are already signed up. The email has gone out to you. Check your spam folder too.',
     },
   };
   const DE = {};
