@@ -741,6 +741,11 @@ var HL = (() => {
     }
     figure.mount({ stage, svg, read }, 6);
     read.textContent = 'rest';
+    // Die Karte folgt dem Schalter Deutsch / Englisch über der Liste.
+    const tabEn = document.getElementById('tab-en');
+    const follow = () => stage.sprachen && stage.sprachen(tabEn && tabEn.getAttribute('aria-selected') === 'true' ? 'en' : 'de');
+    if (tabEn) new MutationObserver(follow).observe(tabEn, { attributes: true, attributeFilter: ['aria-selected'] });
+    follow();
   };
 const {
   Cam, facing, fit, prism, proj, rings, unproj, spring, stepS,
@@ -755,6 +760,14 @@ const MAP = ["............................................AA......AAAAAAAAAA....
 
 /** The share of full height at u radii from the pointer: 1 → .31 at 42% → 0 at the edge and beyond. */
 const falloff = (u) => (u <= 0 ? 1 : u <= 0.417 ? 1 - (u / 0.417) * 0.6875 : u <= 1 ? 0.3125 * (1 - (u - 0.417) / 0.583) : 0);
+
+// Welche Sprachen man lernen kann, hängt von der Ausgangssprache ab.
+const FROM = {
+  de: ["Englisch", "Französisch", "Spanisch", "Italienisch", "Portugiesisch", "Niederländisch", "Schwedisch", "Polnisch", "Tschechisch", "Russisch", "Griechisch"],
+  en: ["Deutsch", "Französisch", "Spanisch", "Italienisch", "Portugiesisch", "Niederländisch", "Schwedisch", "Finnisch", "Polnisch", "Tschechisch", "Rumänisch", "Russisch", "Griechisch"],
+};
+let active = new Set(FROM.de);
+const langsOf = (k) => (LANGS[k] ? LANGS[k].split(", ").filter((n) => active.has(n)).join(", ") : "");
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
@@ -776,9 +789,9 @@ function mount({ stage, svg, read }, value) {
       const k = AL.indexOf(code[0]) * AL.length + AL.indexOf(code[1]);
       const x0 = i * CW + 0.3, y0 = j * CH + 0.5;
       const [ring, inner] = rings(x0, y0, x0 + CW - 0.6, y0 + CH - 1, 0.6, 0.3);
-      const h0 = (LANGS[k] ? 3.2 : 1.6) + ((i * 7 + j * 13) % 5) * 0.18;
-      const c = { i, j, k, ring, inner, h0, sp: spring(h0, { eps: 0.05 }), el: solid(g), drawn: NaN };
-      if (LANGS[k]) c.el.sil.classList.add("hi");
+      const jit = ((i * 7 + j * 13) % 5) * 0.18, h0 = (langsOf(k) ? 3.2 : 1.6) + jit;
+      const c = { i, j, k, ring, inner, jit, h0, sp: spring(h0, { eps: 0.05 }), el: solid(g), drawn: NaN };
+      if (langsOf(k)) c.el.sil.classList.add("hi");
       cols.push(c); cell.set(i + "," + j, c);
     }
   });
@@ -803,9 +816,14 @@ function mount({ stage, svg, read }, value) {
       c.sp.t = Math.max(c.h0, HMAX * falloff(Math.hypot(dx, dy) / R));
     }
     const c = over && cell.get(Math.floor(over[0] / CW) + "," + Math.floor(over[1] / CH));
-    read.textContent = !over ? "rest" : !c ? "Meer" : LANGS[c.k] ? NAMES[c.k] + " · " + LANGS[c.k] : NAMES[c.k];
+    read.textContent = !over ? "rest" : !c ? "Meer" : langsOf(c.k) ? NAMES[c.k] + " · " + langsOf(c.k) : NAMES[c.k];
     B.wake();
   }
+  stage.sprachen = (from) => {
+    active = new Set(FROM[from] || FROM.de);
+    for (const c of cols) { const on = !!langsOf(c.k); c.h0 = (on ? 3.2 : 1.6) + c.jit; c.el.sil.classList.toggle("hi", on); }
+    retarget();
+  };
 
   bag.add(pointer(stage, {
     move: (p) => { over = unproj(C, p[0], p[1], 0); retarget(); },
