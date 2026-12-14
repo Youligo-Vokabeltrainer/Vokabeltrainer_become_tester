@@ -28,6 +28,7 @@
     const [x, y] = place(n), w = n.offsetWidth, h = n.offsetHeight; return [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]; });
   function draw() {
     svg.replaceChildren();
+    window.nimbyTear = null;
     const H = hero.getBoundingClientRect(), W = H.width, Ht = H.height;
     if (W < 960) return;
     // Measure the text (above left) and the card with Nimby (below right) in BOTH languages and at rest
@@ -53,6 +54,7 @@
     }
     if (!best || best.gap < 50) return;
     const { ux, uy, nx, ny } = best;
+    window.nimbyTear = { nx, ny, mid: best.mid };   // sky.js parts the clouds along this line
     // A narrow, quiet tear: it opens a little in the middle and closes towards the corners.
     const half = Math.max(14, Math.min(26, best.gap / 2 - 14));
     const amp = Math.max(0, Math.min(64, best.gap / 2 - half - 12));

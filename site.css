@@ -404,6 +404,9 @@ html[lang="en"] .store img[lang="en"] { display: block; }
 /* ---------- hero: a white tear across the purple, words from the app's languages inside ---------- */
 .hero { position: relative; overflow: clip; isolation: isolate; }
 .hero__grid { position: relative; z-index: var(--z-base); }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.sky.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sky { transition: none; } }
 .tear { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .tear { opacity: 0.82; }
 .tear__paper { fill: var(--color-card); }
