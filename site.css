@@ -773,3 +773,50 @@ body { font-weight: 500; }
 }
 
 .langs__count { margin-bottom: var(--space-md); font-weight: 700; color: var(--color-ink-2); }
+
+/* ---------- apple-design pass: response, material, symmetric dialogs, tracking ---------- */
+/* A. Feedback on press, not on release: a quick, small give under the finger. */
+.btn, .langswitch__btn, .seg[data-seg] button, .link-btn { transition-property: background-color, border-color, color, box-shadow, transform; transition-duration: var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-short), 100ms; transition-timing-function: var(--ease-out); }
+.btn:active, .langswitch__btn:active, .seg[data-seg] button:active { transform: scale(0.97); }
+.btn:disabled:active { transform: none; }
+.mascot-wrap .mascot { transform-origin: 50% 90%; transition: scale 100ms var(--ease-out); }
+.mascot-wrap:has(.mascot-hit:active) .mascot { scale: 1.04 0.95; }
+
+/* B. The nav is a material layer: content slides under it, no hard bar. */
+.nav { position: sticky; top: 0; transition: background-color var(--dur-long) var(--ease-out); }
+.nav::before { content: ""; position: absolute; inset: 0 0 -18px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity var(--dur-long) var(--ease-out);
+  background: color-mix(in oklch, var(--color-paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) calc(100% - 18px), transparent); mask-image: linear-gradient(to bottom, var(--color-ink) calc(100% - 18px), transparent); }
+.nav.is-floating::before { opacity: 1; }
+html { scroll-padding-top: calc(72px + var(--space-lg)); }
+@media (prefers-reduced-transparency: reduce) { .nav::before { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .nav::before { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; inset: 0; border-bottom: 2px solid var(--color-ink); } }
+
+/* C. Dialogs materialize (scale + blur together) and leave the same way they came. */
+.thanks { transform-origin: 50% 70%; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out), overlay var(--dur-long) allow-discrete, display var(--dur-long) allow-discrete; }
+.thanks[open] { animation: none; opacity: 1; transform: none; filter: none; }
+.js .thanks:not([open]) { opacity: 0; transform: scale(0.94) translateY(16px); filter: blur(8px); transition-duration: var(--dur-short); transition-timing-function: var(--ease-in); }
+@starting-style { .thanks[open] { opacity: 0; transform: scale(0.94) translateY(16px); filter: blur(8px); } }
+.thanks::backdrop { transition: opacity var(--dur-long) var(--ease-out), overlay var(--dur-long) allow-discrete, display var(--dur-long) allow-discrete; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.thanks[open]::backdrop { animation: none; opacity: 1; }
+.js .thanks:not([open])::backdrop { opacity: 0; transition-duration: var(--dur-short); }
+@starting-style { .thanks[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-transparency: reduce) { .thanks::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in oklab, var(--brand-3) 88%, transparent); } }
+
+/* D. Critically damped glide for the sliding pill: no overshoot, settles softly. */
+.seg__thumb { transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* E. Tracking follows size: tighter when big, neutral when small. */
+.hero h1, h1 { letter-spacing: -0.035em; }
+h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
+.field-note, .hint, .map__cap, .langs__count, .foot { letter-spacing: 0.005em; }
+
+/* F. Reduced motion keeps feedback, drops movement: crossfades only. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .langswitch__btn:active, .seg[data-seg] button:active { transform: none; }
+  .mascot-wrap:has(.mascot-hit:active) .mascot { scale: none; }
+  .thanks, .js .thanks:not([open]) { transform: none; filter: none; }
+  @starting-style { .thanks[open] { transform: none; filter: none; } }
+  .seg__thumb { transition: none; }
+}

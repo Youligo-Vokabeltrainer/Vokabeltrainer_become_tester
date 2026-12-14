@@ -518,6 +518,14 @@
   }
 
 
+  // The nav turns into a translucent layer once content slides under it.
+  const navBar = document.querySelector('.nav');
+  if (navBar) {
+    const onScroll = () => navBar.classList.toggle('is-floating', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   // Thank-you window after a successful sign-up.
   const thanks = document.getElementById('thanks');
   function openThanks(addr) {
