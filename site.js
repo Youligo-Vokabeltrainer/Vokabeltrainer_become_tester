@@ -154,7 +154,7 @@
       sending: 'Wird gesendet…',
       limit: 'Gerade melden sich sehr viele an. Versuch es in einer Stunde noch einmal.',
       failed: 'Das hat nicht geklappt. Versuch es in einer Minute noch einmal.',
-      done: () => 'Die Mail mit dem Download-Link ist unterwegs an <b></b>.',
+      done: () => 'Die Mail mit der Anleitung für die weiteren Schritte ist unterwegs an <b></b>.',
       already: 'Du bist schon eingetragen. Die Mail ist an dich rausgegangen. Schau auch im Spam-Ordner nach.',
     },
     en: {
@@ -165,7 +165,7 @@
       sending: 'Sending…',
       limit: 'Lots of people are signing up right now. Please try again in an hour.',
       failed: 'That did not go through. Please try again in a minute.',
-      done: () => 'The email with the download link is on its way to <b></b>.',
+      done: () => 'The email with instructions for the next steps is on its way to <b></b>.',
       already: 'You are already signed up. The email has gone out to you. Check your spam folder too.',
     },
   };
