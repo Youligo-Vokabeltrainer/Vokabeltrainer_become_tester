@@ -32,7 +32,7 @@
     "tb7": "See how many words you already know for sure.",
     "tb8": "Language packs",
     "tb9": "24 language packs in one app: thirteen languages from English, eleven more from German. Get only what you need.",
-    "pe0": "Settings", "pe1": "Done", "pe2": "Language packs", "pe3": "Learning", "pe4": "Daily goal: 40 cards", "pg": "Get", "pwd": "words",
+    "pe0": "Settings", "pe1": "Done", "pe2": "Language packs", "pg": "Get", "pwd": "words",
     "pl0": "French", "pl1": "Czech", "pl2": "Spanish", "pl3": "Italian", "pl4": "Swedish", "pl5": "Portuguese",
     "ta1": "A vocabulary trainer for Android that teaches you the words of a new language: with cards, quizzes and everyday sentences.",
     "ta2": "Nimby, the little cloud, learns with you. The app works offline and needs no account.",
