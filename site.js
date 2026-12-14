@@ -54,7 +54,7 @@
     "t18": "Join the group, accept the test, get the app. The email walks you through it.",
     "t19": "Days 1 to 14",
     "t20": "Keep it installed",
-    "t21": "Learn a few words now and then. Uninstall only after day 14.",
+    "t21": "Learn a few words now and then.",
     "t22": "Afterwards",
     "t23": "Tell me how it went",
     "t24": "Just reply to the email. Every bit of feedback counts.",
