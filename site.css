@@ -447,7 +447,7 @@ html[lang="en"] .store img[lang="en"] { display: block; }
 /* Nimby stands off the card: a darker rim under the cloud reads as depth. */
 .n-depth { fill: var(--color-cheek); }
 .n-inset__tone { flood-color: var(--color-cheek); flood-opacity: 0.7; }
-.mascot { filter: var(--shadow-nimby); }
+.mascot, .nimby-3d { filter: var(--shadow-nimby); }
 @media (min-width: 60rem) {
   /* Text up, card down: the tear opens between them. */
   .hero__grid { align-items: start; }

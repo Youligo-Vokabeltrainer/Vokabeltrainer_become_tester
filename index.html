@@ -15,6 +15,15 @@
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs><filter id="n-inset" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="-6"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="rim"/><feFlood class="n-inset__tone"/><feComposite in2="rim" operator="in"/><feComposite in2="SourceGraphic" operator="over"/></filter></defs>
+  <symbol id="nimby-3d" viewBox="24 76 464 314">
+    <path class="n-depth" transform="translate(0 13)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
+    <path class="n-body" filter="url(#n-inset)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
+    <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
+    <ellipse class="n-eye" cx="186" cy="246" rx="25.5" ry="35.7"/><ellipse class="n-eye" cx="322" cy="246" rx="25.5" ry="35.7"/>
+    <circle class="n-body" cx="194.5" cy="232.4" r="8.5"/><circle class="n-body" cx="330.5" cy="232.4" r="8.5"/>
+    <path class="n-mouth" d="M216.6,310.6 Q254,348 291.4,310.6"/>
+  </symbol>
   <symbol id="nimby" viewBox="24 76 464 300">
     <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
     <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
@@ -56,7 +65,6 @@
 
       <div class="hero__counter" id="mitmachen">
         <div class="mascot-wrap"><svg class="mascot" viewBox="24 76 464 314" aria-hidden="true" data-mascot>
-          <defs><filter id="n-inset" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="-6"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="rim"/><feFlood class="n-inset__tone"/><feComposite in2="rim" operator="in"/><feComposite in2="SourceGraphic" operator="over"/></filter></defs>
           <path class="n-depth" transform="translate(0 13)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
           <path class="n-body" filter="url(#n-inset)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
           <g class="n-arm"><path class="n-arm__limb" pathLength="100" d="M36,318 C4,340 10,404 92,414"/><circle class="n-arm__hand" cx="96" cy="414" r="13"/></g>
@@ -300,13 +308,7 @@
 
 
 <dialog class="thanks" id="thanks" aria-labelledby="thanks-h">
-  <svg class="thanks__nimby" viewBox="24 76 464 300" aria-hidden="true">
-    <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
-    <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
-    <ellipse class="n-eye" cx="186" cy="246" rx="25.5" ry="35.7"/><ellipse class="n-eye" cx="322" cy="246" rx="25.5" ry="35.7"/>
-    <circle class="n-body" cx="194.5" cy="232.4" r="8.5"/><circle class="n-body" cx="330.5" cy="232.4" r="8.5"/>
-    <path class="n-mouth" d="M206,302 Q254,372 302,302"/>
-  </svg>
+  <svg class="thanks__nimby nimby-3d" viewBox="0 0 464 314" aria-hidden="true"><use href="#nimby-3d" width="464" height="314"/></svg>
   <h2 id="thanks-h" class="thanks__title" data-i18n="tm0">Danke, dass du Nimby testest!</h2>
   <p class="thanks__text" data-i18n="tm1">In ein paar Minuten bekommst du an <b data-thanks-email></b> eine Mail mit allen Schritten und dem Download-Link.</p>
   <p class="thanks__text" data-i18n="tm2">Keine Mail da? Schau im Spam-Ordner nach.</p>
@@ -315,7 +317,7 @@
 </dialog>
 
 <dialog class="thanks pick" id="pick" aria-labelledby="pick-h">
-  <svg class="thanks__nimby" viewBox="0 0 464 300" aria-hidden="true"><use href="#nimby" width="464" height="300"/></svg>
+  <svg class="thanks__nimby nimby-3d" viewBox="0 0 464 314" aria-hidden="true"><use href="#nimby-3d" width="464" height="314"/></svg>
   <h2 id="pick-h" class="thanks__title">Hallo! <span lang="en">Hi!</span></h2>
   <p class="thanks__text">Welche Sprache möchtest du? <span lang="en">Which language do you prefer?</span></p>
   <p class="thanks__note"><b>Nur für Android:</b> Nimby läuft auf Android-Handys, nicht auf iPhone oder iPad. <span lang="en"><b>Android only:</b> Nimby runs on Android phones, not on iPhone or iPad.</span></p>
