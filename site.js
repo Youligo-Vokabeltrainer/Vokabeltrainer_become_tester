@@ -55,7 +55,7 @@
     "t15": "Enter your Gmail address at the top and tick the privacy box.",
     "t16": "Right after",
     "t17": "Get the email",
-    "t18": "Join the group, accept the test, get the app. The email walks you through it.",
+    "t18": "Follow the steps in the email: join the Google Group, accept the test and download the app.",
     "t19": "Days 1 to 14",
     "t20": "Keep it installed",
     "t21": "Learn a few words now and then.",
