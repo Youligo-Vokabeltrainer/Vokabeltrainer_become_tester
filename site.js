@@ -370,9 +370,31 @@
       });
     });
     hero.addEventListener('pointerleave', () => { mascot.style.setProperty('--look-x', '0px'); mascot.style.setProperty('--look-y', '0px'); });
-    // A little hop when someone clicks Nimby.
-    mascot.addEventListener('click', () => hop());
+    // While the address field has focus, Nimby looks down at it.
+    email.addEventListener('focus', () => { mascot.style.setProperty('--look-x', '-4px'); mascot.style.setProperty('--look-y', '10px'); });
+    email.addEventListener('blur', () => { mascot.style.setProperty('--look-x', '0px'); mascot.style.setProperty('--look-y', '0px'); });
   }
+  // Nimby smiles as soon as the address looks complete: a quiet "that looks right".
+  email.addEventListener('input', () => { if (doneState) return; mascot.classList.toggle('is-happy', looksValid(email.value.trim())); });
+
+  // Tapping Nimby: a hop and a hello in one of the app's languages, a new one each time.
+  const HELLO = [
+    ['Hello!', 'Englisch', 'English'], ['Bonjour !', 'Französisch', 'French'], ['¡Hola!', 'Spanisch', 'Spanish'],
+    ['Ciao!', 'Italienisch', 'Italian'], ['Olá!', 'Portugiesisch', 'Portuguese'], ['Hallo!', 'Niederländisch', 'Dutch'],
+    ['Hej!', 'Schwedisch', 'Swedish'], ['Cześć!', 'Polnisch', 'Polish'], ['Ahoj!', 'Tschechisch', 'Czech'],
+    ['Привет!', 'Russisch', 'Russian'], ['Γεια σου!', 'Griechisch', 'Greek'], ['Hallo!', 'Deutsch', 'German'],
+  ];
+  const greetBtn = document.querySelector('[data-greet]'), bubble = document.querySelector('.say');
+  let greetN = 0, sayTimer = 0;
+  if (greetBtn && bubble) greetBtn.addEventListener('click', () => {
+    let g = HELLO[greetN++ % HELLO.length];
+    if (lang === 'de' && g[1] === 'Deutsch') g = HELLO[greetN++ % HELLO.length];   // German speakers get no German hello
+    bubble.querySelector('[data-say-word]').textContent = g[0];
+    bubble.querySelector('[data-say-lang]').textContent = lang === 'en' ? g[2] : g[1];
+    bubble.hidden = false; bubble.classList.remove('is-on'); void bubble.offsetWidth; bubble.classList.add('is-on');
+    hop();
+    clearTimeout(sayTimer); sayTimer = setTimeout(() => { bubble.hidden = true; }, 2200);
+  });
   function hop() {
     if (still) return;
     mascot.classList.remove('is-hopping'); void mascot.offsetWidth; mascot.classList.add('is-hopping');

@@ -696,3 +696,16 @@ html:not(.js) .scr:not([data-scr="0"]) { display: none; }
   .faq__a.is-closing { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
+
+/* ---- delight: Nimby says hello in the app's languages ---- */
+.mascot-hit { position: absolute; inset: 12% 10% 8%; border: 0; border-radius: var(--radius-pill); background: transparent; cursor: pointer; }
+.mascot-hit:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.say { position: absolute; left: 92%; top: 6%; display: grid; gap: var(--space-3xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-card); color: var(--color-card-ink); box-shadow: var(--shadow-card); white-space: nowrap; pointer-events: none; }
+.say::before { content: ""; position: absolute; left: calc(-1 * var(--space-xs)); bottom: var(--space-md); border: var(--space-xs) solid transparent; border-left: 0; border-right-color: var(--color-card); }
+.say b { font: var(--display-weight) var(--text-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--brand-1); }
+.say span { font-size: var(--text-sm); color: var(--color-card-muted); }
+.say.is-on { animation: say-in var(--dur-long) var(--ease-out) both, say-out var(--dur-short) var(--ease-in) 1.9s forwards; transform-origin: left bottom; }
+@keyframes say-in { from { opacity: 0; transform: scale(0.6) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes say-out { to { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .say.is-on { animation: none; } }
+@media (max-width: 40rem) { .say { left: 66%; top: -18%; } .say::before { left: var(--space-lg); bottom: calc(-1 * var(--space-xs)); border: var(--space-xs) solid transparent; border-bottom: 0; border-top-color: var(--color-card); } }
