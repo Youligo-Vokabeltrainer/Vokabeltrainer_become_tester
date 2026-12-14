@@ -36,7 +36,7 @@
     "t1": "Become a tester",
     "t2": "Help Nimby into the Play&nbsp;Store.",
     "tw": "The vocabulary trainer",
-    "t3": "Try the new app Vokabeltrainer for Android for 14 days before it launches.",
+    "t3": "Try the new app Nimby for Android for 14 days before it launches.",
     "t4": "Sign up as a tester",
     "t5": "Your Gmail address",
     "t6": "Count me in",
