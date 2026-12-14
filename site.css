@@ -262,7 +262,7 @@ html:not(.js) .langswitch { display: none; }
 .about__list li { border-top: var(--rule-bar) solid var(--color-rule); padding-top: var(--space-lg); }
 .about__list p { margin-top: var(--space-xs); color: var(--color-muted); }
 @media (max-width: 60rem) { .about__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } }
-@media (max-width: 40rem) { .about__list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .about__list { gap: var(--space-lg) var(--space-md); } }
 
 /* ---------- more motion (Julian 2026-12-13): Hallmark scroll patterns + micro moments ---------- */
 /* reading-progress spine */
@@ -425,3 +425,7 @@ html:not(.js) .langswitch { display: none; }
 .pick__row .btn { min-width: 9rem; }
 .pick .thanks__text span, .pick .thanks__title span, .pick .thanks__note span { display: block; }
 .pick .thanks__note span { margin-top: var(--space-2xs); }
+.store { margin: 0 0 var(--space-md); border-radius: var(--radius-card); overflow: clip; background: var(--color-paper-2); aspect-ratio: 9 / 16; }
+.store img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.store img[lang="en"], html[lang="en"] .store img[lang="de"] { display: none; }
+html[lang="en"] .store img[lang="en"] { display: block; }
