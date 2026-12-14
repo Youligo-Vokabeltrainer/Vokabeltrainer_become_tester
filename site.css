@@ -239,6 +239,9 @@ html:not(.js) .langswitch { display: none; }
   .langswitch__btn { min-width: 40px; padding: 0 var(--space-xs); }
   .nav .btn--small { padding: 0 var(--space-sm); }
 }
+@media (max-width: 26rem) {
+  .wordmark__cloud { display: none; }
+}
 
 /* ---------- what Nimby is ---------- */
 .about { padding-block: var(--section-gap-s); }
