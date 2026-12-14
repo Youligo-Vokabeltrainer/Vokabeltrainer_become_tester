@@ -820,3 +820,17 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   @starting-style { .thanks[open] { transform: none; filter: none; } }
   .seg__thumb { transition: none; }
 }
+
+/* ---------- quieter, round 2: fewer loud surfaces, smaller scale jumps ---------- */
+/* The about statement reads as a lead, not as a second hero. */
+.about__big { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.2; max-width: 30ch; }
+/* Tour heads one step smaller: the phone carries the show. */
+.show__step h3 { font-size: var(--text-2xl); }
+/* The closing band leaves the third full-bleed colour: a calm tint, peach stays on the buttons and the 12. */
+.close { background: var(--color-light-2); color: var(--color-light-ink); --color-ink: var(--color-light-ink); --color-paper-2: var(--color-light-3); --color-focus: var(--brand-1); }
+.close h2 { color: var(--brand-1); }
+.close .btn--line { border-color: var(--brand-1); color: var(--brand-1); }
+.close .btn--line:hover { background: var(--color-light-3); }
+/* Nimby there slides in gently, no spin, a small lift on hover. */
+.js .close__act:not(.is-in) .close__nimby { transform: translateY(16px); }
+.close__act:hover .close__nimby, .close__act:focus-within .close__nimby { transform: translateY(-4px); }
