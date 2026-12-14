@@ -12,21 +12,38 @@
   const el = (name, attrs, parent) => { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
 
   // Line boxes of the heading and the lead, and the sign-up card with Nimby: the tear runs between them.
-  const boxes = (sel) => [...hero.querySelectorAll(sel)].flatMap((n) => {
-    const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()];
-  });
-  const rectOf = (sel) => [...hero.querySelectorAll(sel)].map((n) => n.getBoundingClientRect());
-
+  // Layout position inside the hero, without transforms: entry animations, Nimby's float and the
+  // scroll movement do not change the tear.
+  const place = (el) => { let x = 0, y = 0, n = el;
+    while (n && n !== hero) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return [x, y]; };
+  const shift = (el) => { const r = el.getBoundingClientRect(), H = hero.getBoundingClientRect(), [x, y] = place(el);
+    return [r.left - H.left - x, r.top - H.top - y]; };
+  const quads = (rects, [dx, dy]) => { const H = hero.getBoundingClientRect();
+    return rects.flatMap((r) => { const l = r.left - H.left - dx, t = r.top - H.top - dy, R = r.right - H.left - dx, B = r.bottom - H.top - dy;
+      return [[l, t], [R, t], [l, B], [R, B]]; }); };
+  const textPts = (sel) => [...hero.querySelectorAll(sel)].flatMap((n) => {
+    const rg = document.createRange(); rg.selectNodeContents(n); return quads([...rg.getClientRects()], shift(n)); });
+  const blockPts = (sel) => [...hero.querySelectorAll(sel)].flatMap((n) => {
+    const [x, y] = place(n), w = n.offsetWidth, h = n.offsetHeight; return [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]; });
   function draw() {
     svg.replaceChildren();
     const H = hero.getBoundingClientRect(), W = H.width, Ht = H.height;
     if (W < 960) return;
-    const local = (r) => [[r.left - H.left, r.top - H.top], [r.right - H.left, r.top - H.top], [r.left - H.left, r.bottom - H.top], [r.right - H.left, r.bottom - H.top]];
-    const above = boxes('.hero__text h1, .hero__text .lead').flatMap(local);
-    // The strip tears the purple open between the text (above left) and the card with Nimby (below right).
-    const below = rectOf('.hero__counter .card, .mascot').flatMap(local);
+    // Measure the text (above left) and the card with Nimby (below right) in BOTH languages and at rest
+    // (--rip 0), so the tear has the same shape in German and English and while scrolling.
+    const texts = window.nimbyText;
+    const nodes = [...hero.querySelectorAll('[data-i18n]')];
+    const saved = nodes.map((n) => n.innerHTML);
+    const above = [], below = [];
+    for (const lang of texts ? ['de', 'en'] : [null]) {
+      if (lang) nodes.forEach((n) => { const v = texts[lang][n.dataset.i18n]; if (v !== undefined) n.innerHTML = v; });
+      above.push(...textPts('.hero__text h1, .hero__text .lead'));
+      below.push(...blockPts('.hero__counter .card, .mascot-wrap'));
+    }
+    nodes.forEach((n, i) => { if (n.innerHTML !== saved[i]) n.innerHTML = saved[i]; });
     let best = null;
-    for (let deg = 12; deg <= 48; deg += 1) {
+    for (let deg = 12; deg <= 58; deg += 1) {
       const a = deg * Math.PI / 180, ux = Math.cos(a), uy = -Math.sin(a), nx = Math.sin(a), ny = Math.cos(a);
       const proj = ([x, y]) => x * nx + y * ny;
       const hi = Math.max(...above.map(proj)), lo = Math.min(...below.map(proj));
@@ -34,14 +51,14 @@
       const score = lo - hi - Math.abs(deg - 30) * 1.5;
       if (!best || score > best.score) best = { score, gap: lo - hi, mid: (lo + hi) / 2, ux, uy, nx, ny };
     }
-    if (!best || best.gap < 70) return;
+    if (!best || best.gap < 50) return;
     const { ux, uy, nx, ny } = best;
     // A narrow, quiet tear: it opens a little in the middle and closes towards the corners.
-    const half = Math.max(16, Math.min(34, best.gap / 5.5));
+    const half = Math.max(14, Math.min(26, best.gap / 2 - 14));
     const amp = Math.max(0, Math.min(64, best.gap / 2 - half - 12));
     const len = Math.hypot(W, Ht) * 1.6;
     const c0 = [nx * best.mid - ux * len / 2, ny * best.mid - uy * len / 2];
-    const centre = [W / 2, Ht / 2];
+    const centre = [W / 2, 400];
     const tc = (centre[0] - c0[0]) * ux + (centre[1] - c0[1]) * uy;
     c0[0] += ux * (tc - len / 2); c0[1] += uy * (tc - len / 2);
     svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);

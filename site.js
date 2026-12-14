@@ -170,6 +170,7 @@
   };
   const DE = {};
   document.querySelectorAll('[data-i18n]').forEach((el) => { DE[el.dataset.i18n] = el.innerHTML; });
+  window.nimbyText = { de: DE, en: EN };   // riss.js measures the hero in both languages, so the tear is the same in both
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.dataset.ariaDe = el.getAttribute('aria-label'); });
   let lang = 'de';
   const t = (k) => MSG[lang][k];
