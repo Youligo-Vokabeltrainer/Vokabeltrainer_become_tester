@@ -446,12 +446,16 @@ html[lang="en"] .store img[lang="en"] { display: block; }
 
 /* Nimby stands off the card: a darker rim under the cloud reads as depth. */
 .n-depth { fill: var(--color-cheek); }
+.n-inset__tone { flood-color: var(--color-cheek); flood-opacity: 0.7; }
 .mascot { filter: var(--shadow-nimby); }
 @media (min-width: 60rem) {
   /* Text up, card down: the tear opens between them. */
   .hero__grid { align-items: start; }
-  .hero__text { align-self: start; margin-bottom: 0; }
-  .hero__counter { align-self: end; translate: var(--space-lg) 0; margin-top: calc(var(--space-4xl) * 2.2); }
+  .hero__text { align-self: start; margin-bottom: 0; translate: 0 calc(var(--rip, 1) * -1 * var(--space-xl)); }
+  .hero__counter { align-self: end; padding-top: 180px; translate: var(--space-lg) calc(var(--rip, 1) * var(--space-2xl)); margin-top: calc(var(--space-4xl) * 1.3); }
+  /* The tear opens while the page scrolls: from the lower left corner towards the upper right. */
+  .js .tear { clip-path: circle(calc(var(--rip, 0) * 150%) at 0 100%); }
+  @media (prefers-reduced-motion: reduce) { .hero { --rip: 1; } }
 }
 
 /* ---------- Was ist Nimby: a phone floats in front of a soft panel and plays the app while the steps scroll ---------- */

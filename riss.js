@@ -81,6 +81,13 @@
     const words = ROWS[0].flatMap((w, i) => [w, ROWS[1][i]]);
     words.forEach((w, i) => { const s = el('tspan', { class: 'tear__w' + (i % 2 + 1) }, tp); s.textContent = w + '   '; });
   }
+  // Scroll drives the tear: --rip goes from 0 at the top to 1 after about a sixth of a screen.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pending = false;
+  const rip = () => { pending = false; const k = still ? 1 : Math.min(1, Math.max(0, scrollY / (innerHeight * 0.16)));
+    hero.style.setProperty('--rip', k.toFixed(3)); };
+  if (!still) addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(rip); } }, { passive: true });
+  rip();
   const run = () => requestAnimationFrame(draw);
   addEventListener('resize', run);
   if (document.fonts) document.fonts.ready.then(run); else run();

@@ -56,8 +56,9 @@
 
       <div class="hero__counter" id="mitmachen">
         <div class="mascot-wrap"><svg class="mascot" viewBox="24 76 464 314" aria-hidden="true" data-mascot>
+          <defs><filter id="n-inset" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="-6"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="rim"/><feFlood class="n-inset__tone"/><feComposite in2="rim" operator="in"/><feComposite in2="SourceGraphic" operator="over"/></filter></defs>
           <path class="n-depth" transform="translate(0 13)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
-          <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
+          <path class="n-body" filter="url(#n-inset)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
           <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
           <g class="n-eyes"><g class="n-look"><g class="n-blink">
             <ellipse class="n-eye" cx="186" cy="246" rx="25.5" ry="35.7"/><ellipse class="n-eye" cx="322" cy="246" rx="25.5" ry="35.7"/>
@@ -103,9 +104,16 @@
       <div class="show" data-show>
         <div class="show__stage">
           <div class="show__glow" aria-hidden="true"></div>
-          <div class="phone" role="img" aria-label="Nimby auf dem Handy: Karten, Quiz, Situationen, Statistik und Sprachpakete" data-i18n-aria="Nimby on a phone: cards, quiz, situations, statistics and language packs">
+          <div class="phone" role="img" aria-label="Nimby auf dem Handy: Sprachpakete, Karten, Quiz, Situationen und Statistik" data-i18n-aria="Nimby on a phone: language packs, cards, quiz, situations and statistics">
             <div class="phone__screen" aria-hidden="true">
-              <section class="scr scr--cards is-on" data-scr="0">
+              <section class="scr scr--packs is-on" data-scr="0">
+                <div class="ph__status"><span>9:41</span><span class="ph__sys"><i class="ic ic--sig"></i><i class="ic ic--wifi"></i><i class="ic ic--bat"></i></span></div>
+                <div class="pk__head"><b class="st__title" data-i18n="pe0">Einstellungen</b><span class="pk__done" data-i18n="pe1">Fertig</span></div>
+                <div class="st__card pk__card"><div class="pk__top"><span><b data-i18n="pe2">Sprachpakete</b><small class="pk__count"><span class="pk__num"><span class="pk__n1">2</span><span class="pk__n2">3</span></span> / 11</small></span><span class="pk__flags"><i class="flag flag--fr"></i><i class="flag flag--es"></i><i class="flag flag--it"></i><i class="flag flag--fi"></i></span></div>
+                <ul class="pk__list"><li class="pk__row"><i class="flag flag--fr"></i><span><b data-i18n="pl0">Französisch</b><small>4886 <span data-i18n="pwd">Wörter</span>, 5.8 MB</small></span><span class="pk__i">i</span><i class="ic ic--rep pk__round"></i><span class="pk__x">&times;</span></li><li class="pk__row"><i class="flag flag--cz"></i><span><b data-i18n="pl1">Tschechisch</b><small>4249 <span data-i18n="pwd">Wörter</span>, 2.8 MB</small></span><span class="pk__i">i</span><span class="pk__get pk__get--tap"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--es"></i><span><b data-i18n="pl2">Spanisch</b><small>4205 <span data-i18n="pwd">Wörter</span>, 4.1 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--it"></i><span><b data-i18n="pl3">Italienisch</b><small>4124 <span data-i18n="pwd">Wörter</span>, 3.5 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--se"></i><span><b data-i18n="pl4">Schwedisch</b><small>3987 <span data-i18n="pwd">Wörter</span>, 2.7 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--pt"></i><span><b data-i18n="pl5">Portugiesisch</b><small>3835 <span data-i18n="pwd">Wörter</span>, 3.1 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li></ul><i class="qz__tap pk__tap"></i></div>
+                <div class="st__card st__goal"><b data-i18n="pe3">Lernen</b><small data-i18n="pe4">Tagesziel: 40 Karten</small><div class="ph__prog"><i style="--p:.38"></i></div></div>
+              </section>
+              <section class="scr scr--cards" data-scr="1">
                 <div class="ph__status"><span>9:41</span><span class="ph__sys"><i class="ic ic--sig"></i><i class="ic ic--wifi"></i><i class="ic ic--bat"></i></span></div><div class="ph__tabs"><span class=" is-on" data-i18n="pt1">Karten</span><span class="" data-i18n="pt2">Quiz</span><span class="" data-i18n="pt3">Situationen</span></div>
                 <div class="ph__prog"><i style="--p:.6"></i><span>18 / 30</span></div>
                 <div class="fc__deck">
@@ -121,7 +129,7 @@
                 <p class="ph__hint" data-i18n="pf10">Schwer &larr; Swipen &rarr; Einfach</p>
                 <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class="is-on"><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class=""><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
               </section>
-              <section class="scr scr--quiz" data-scr="1">
+              <section class="scr scr--quiz" data-scr="2">
                 <div class="ph__status"><span>9:41</span><span class="ph__sys"><i class="ic ic--sig"></i><i class="ic ic--wifi"></i><i class="ic ic--bat"></i></span></div><div class="ph__tabs"><span class="" data-i18n="pt1">Karten</span><span class=" is-on" data-i18n="pt2">Quiz</span><span class="" data-i18n="pt3">Situationen</span></div>
                 <div class="ph__prog"><i style="--p:.53"></i><span>8 / 15</span></div>
                 <div class="qz__card"><small data-i18n="pq0">Was bedeutet …</small><b data-i18n="pq1">reluctant</b><span class="fc__ipa" data-i18n="pq2">/rɪˈlʌktənt/</span><span class="fc__listen"><i class="ic ic--spk"></i><span data-i18n="pf4">Anhören</span></span></div>
@@ -135,12 +143,12 @@
                 <i class="qz__tap"></i>
                 <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class="is-on"><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class=""><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
               </section>
-              <section class="scr scr--sit" data-scr="2">
+              <section class="scr scr--sit" data-scr="3">
                 <div class="ph__status"><span>9:41</span><span class="ph__sys"><i class="ic ic--sig"></i><i class="ic ic--wifi"></i><i class="ic ic--bat"></i></span></div><div class="ph__tabs"><span class="" data-i18n="pt1">Karten</span><span class="" data-i18n="pt2">Quiz</span><span class=" is-on" data-i18n="pt3">Situationen</span></div>
                 <div class="sit__view"><ul class="sit__list"><li><i class="ph__dot ph__sym--0">💼</i><span><b data-i18n="ps0">Arbeit und Bewerbung</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--1">🩺</i><span><b data-i18n="ps1">Arzt und Notfall</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--2">🏛️</i><span><b data-i18n="ps2">Behörden</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--3">🛒</i><span><b data-i18n="ps3">Einkaufen</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--4">💶</i><span><b data-i18n="ps4">Bank und Geld</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--5">🍽️</i><span><b data-i18n="ps5">Restaurant</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--6">👋</i><span><b data-i18n="ps6">Kennenlernen</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--7">🎓</i><span><b data-i18n="ps7">Universität</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--8">🏨</i><span><b data-i18n="ps8">Unterkunft</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__sym--9">🚆</i><span><b data-i18n="ps9">Verkehr und Reisen</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li></ul></div>
                 <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class="is-on"><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class=""><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
               </section>
-              <section class="scr scr--stats" data-scr="3">
+              <section class="scr scr--stats" data-scr="4">
                 <div class="ph__status"><span>9:41</span><span class="ph__sys"><i class="ic ic--sig"></i><i class="ic ic--wifi"></i><i class="ic ic--bat"></i></span></div>
                 <b class="st__title" data-i18n="pn4">Statistik</b>
                 <div class="st__card"><b data-i18n="pw0">Diese Woche gelernt</b><ol class="st__bars"><li style="--v:0.581;--n:0"><i></i><b>18</b><small data-i18n="pd0">Di</small></li><li style="--v:0.903;--n:1"><i></i><b>28</b><small data-i18n="pd1">Mi</small></li><li style="--v:0.742;--n:2"><i></i><b>23</b><small data-i18n="pd2">Do</small></li><li style="--v:0.968;--n:3"><i></i><b>30</b><small data-i18n="pd3">Fr</small></li><li style="--v:0.387;--n:4"><i></i><b>12</b><small data-i18n="pd4">Sa</small></li><li style="--v:1.000;--n:5"><i></i><b>31</b><small data-i18n="pd5">So</small></li><li style="--v:0.806;--n:6"><i></i><b>25</b><small data-i18n="pd6">Mo</small></li></ol><small data-i18n="pw1">Tagesziel: 20</small></div>
@@ -148,22 +156,15 @@
                 <div class="st__card st__goal"><b data-i18n="pw5">Tagesziel</b><div class="ph__prog"><i style="--p:1"></i><span>21/20</span></div></div>
                 <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class=""><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class="is-on"><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
               </section>
-              <section class="scr scr--packs" data-scr="4">
-                <div class="ph__status"><span>9:41</span><span class="ph__sys"><i class="ic ic--sig"></i><i class="ic ic--wifi"></i><i class="ic ic--bat"></i></span></div>
-                <div class="pk__head"><b class="st__title" data-i18n="pe0">Einstellungen</b><span class="pk__done" data-i18n="pe1">Fertig</span></div>
-                <div class="st__card pk__card"><div class="pk__top"><span><b data-i18n="pe2">Sprachpakete</b><small class="pk__count"><span class="pk__num"><span class="pk__n1">2</span><span class="pk__n2">3</span></span> / 11</small></span><span class="pk__flags"><i class="flag flag--fr"></i><i class="flag flag--es"></i><i class="flag flag--it"></i><i class="flag flag--fi"></i></span></div>
-                <ul class="pk__list"><li class="pk__row"><i class="flag flag--fr"></i><span><b data-i18n="pl0">Französisch</b><small>4886 <span data-i18n="pwd">Wörter</span>, 5.8 MB</small></span><span class="pk__i">i</span><i class="ic ic--rep pk__round"></i><span class="pk__x">&times;</span></li><li class="pk__row"><i class="flag flag--cz"></i><span><b data-i18n="pl1">Tschechisch</b><small>4249 <span data-i18n="pwd">Wörter</span>, 2.8 MB</small></span><span class="pk__i">i</span><span class="pk__get pk__get--tap"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--es"></i><span><b data-i18n="pl2">Spanisch</b><small>4205 <span data-i18n="pwd">Wörter</span>, 4.1 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--it"></i><span><b data-i18n="pl3">Italienisch</b><small>4124 <span data-i18n="pwd">Wörter</span>, 3.5 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--se"></i><span><b data-i18n="pl4">Schwedisch</b><small>3987 <span data-i18n="pwd">Wörter</span>, 2.7 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li><li class="pk__row"><i class="flag flag--pt"></i><span><b data-i18n="pl5">Portugiesisch</b><small>3835 <span data-i18n="pwd">Wörter</span>, 3.1 MB</small></span><span class="pk__i">i</span><span class="pk__get"><b data-i18n="pg">Laden</b><i class="pk__ok"></i></span></li></ul><i class="qz__tap pk__tap"></i></div>
-                <div class="st__card st__goal"><b data-i18n="pe3">Lernen</b><small data-i18n="pe4">Tagesziel: 40 Karten</small><div class="ph__prog"><i style="--p:.38"></i></div></div>
-              </section>
             </div>
           </div>
         </div>
         <ol class="show__steps">
-          <li class="show__step is-on" data-step="0"><h3 data-i18n="tb0">Karten</h3><p data-i18n="tb1">Lerne Vokabeln mit Karteikarten. Nimby fragt jedes Wort erneut ab, kurz bevor du es vergessen würdest.</p></li>
-          <li class="show__step" data-step="1"><h3 data-i18n="tb2">Quiz</h3><p data-i18n="tb3">Wähle aus mehreren Antworten die richtige Übersetzung. Schnell zwischendurch gemacht.</p></li>
-          <li class="show__step" data-step="2"><h3 data-i18n="tb4">Situationen</h3><p data-i18n="tb5">Übe Wörter aus konkreten Alltagssituationen.</p></li>
-          <li class="show__step" data-step="3"><h3 data-i18n="tb6">Statistik</h3><p data-i18n="tb7">Sehen, wie viele Wörter du schon sicher kannst.</p></li>
-          <li class="show__step" data-step="4"><h3 data-i18n="tb8">Sprachpakete</h3><p data-i18n="tb9">24 Sprachpakete in einer App: elf Sprachen aus dem Deutschen, dreizehn aus dem Englischen. Lade nur, was du brauchst.</p></li>
+          <li class="show__step is-on" data-step="0"><h3 data-i18n="tb8">Sprachpakete</h3><p data-i18n="tb9">24 Sprachpakete in einer App: elf Sprachen aus dem Deutschen, dreizehn aus dem Englischen. Lade nur, was du brauchst.</p></li>
+          <li class="show__step" data-step="1"><h3 data-i18n="tb0">Karten</h3><p data-i18n="tb1">Lerne Vokabeln mit Karteikarten. Nimby fragt jedes Wort erneut ab, kurz bevor du es vergessen würdest.</p></li>
+          <li class="show__step" data-step="2"><h3 data-i18n="tb2">Quiz</h3><p data-i18n="tb3">Wähle aus mehreren Antworten die richtige Übersetzung. Schnell zwischendurch gemacht.</p></li>
+          <li class="show__step" data-step="3"><h3 data-i18n="tb4">Situationen</h3><p data-i18n="tb5">Übe Wörter aus konkreten Alltagssituationen.</p></li>
+          <li class="show__step" data-step="4"><h3 data-i18n="tb6">Statistik</h3><p data-i18n="tb7">Sehen, wie viele Wörter du schon sicher kannst.</p></li>
         </ol>
       </div>
     </div>
