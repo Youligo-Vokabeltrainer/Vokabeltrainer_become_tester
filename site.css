@@ -823,3 +823,21 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   @starting-style { .thanks[open] { transform: none; filter: none; } }
   .seg__thumb { transition: none; }
 }
+
+/* ---------- adapt: every screen from 320px phones to wide monitors ---------- */
+/* Touch targets: the nav link and the footer links are 44px tall on every screen. */
+.nav__link, .foot a, .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+/* Very small phones (320px): the wordmark keeps only the name, Nimby in the closing band shrinks. */
+@media (max-width: 22.5rem) {
+  .wordmark__sub { display: none; }
+  .close__act { gap: var(--space-md); }
+  .close__nimby { width: 88px; height: 58px; }
+}
+/* Phones held sideways: text and form side by side, so the form starts on the first screen. */
+@media (min-width: 40rem) and (max-width: 60rem) and (max-height: 30rem) {
+  .hero { padding-block: var(--space-md); }
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-lg); align-items: start; }
+  .hero__text h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); }
+  .hero__counter { padding-top: var(--space-3xl); }
+  .mascot-wrap { width: 150px; }
+}
