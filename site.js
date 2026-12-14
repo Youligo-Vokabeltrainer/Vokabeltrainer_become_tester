@@ -13,6 +13,7 @@
   if (ENDPOINT) form.dataset.endpoint = ENDPOINT;
   const langField = Object.assign(document.createElement('input'), { type: 'hidden', name: 'lang', value: 'de' });
   form.append(langField);
+  let doneState = '';
 
   // ---------- language switch (DE / EN) ----------
   const EN = {
@@ -42,21 +43,22 @@
     "tw": "The vocabulary trainer",
     "t3": "Try the new app Nimby for Android for 14 days before it launches.",
     "t4": "Sign up as a tester",
-    "t5": "Your Gmail address",
+    "t5": "The email of your Google account",
     "t6": "Count me in",
-    "t7b": "Important: use the same Gmail address you are signed in with on the Play Store.",
-    "t7": "The Google account you use in the Play Store. The instructions and download link will be sent to you there.",
+    "t7b": "Important: use the same address you are signed in with on the Play Store (usually @gmail.com).",
+    "t7c": "You need an Android phone with version 8 or newer. You can check under Settings › About phone.",
+    "t7": "We will send the instructions and the download link there.",
     "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\">Privacy</a>",
     "t9": "Thanks, you’re in.",
     "t10": "Twelve people, fourteen days in a row.",
-    "t11": "Google asks for at least that many testers before a new app may enter the Play Store. With you, one fewer is missing.",
+    "t11": "Google asks for at least that many testers before a new app may enter the Play Store. Everyone who joins brings Nimby one step closer.",
     "t12": "Your two weeks with Nimby",
     "t13": "Today",
     "t14": "Enter your email",
     "t15": "Enter your Gmail address at the top and tick the privacy box.",
     "t16": "Right after",
     "t17": "Get the email",
-    "t18": "Follow the steps in the email: join the Google Group, accept the test and download the app.",
+    "t18": "Follow the email, it takes about two minutes: join the Google Group, tap “Become a tester” and get the app from the Play Store.",
     "t19": "Days 1 to 14",
     "t20": "Keep it installed",
     "t21": "Learn a few words now and then. And keep going afterwards if you like.",
@@ -112,7 +114,7 @@
     "pd4": "Sat",
     "pd5": "Sun",
     "pd6": "Mon",
-    "tk1": "Point at a country. The ones that light up speak a language from the app.",
+    "tk1": "Point at or tap a country. The ones that light up speak a language from the app.",
     "t25": "24 language packs to try",
     "t26": "What’s inside Nimby",
     "t27": "Words",
@@ -147,7 +149,7 @@
   };
   const MSG = {
     de: {
-      title: 'Nimby testen: die Vokabel-App vor dem Start',
+      title: 'Nimby – Der Vokabeltrainer: jetzt testen',
       invalid: 'Die Adresse ist unvollständig. Schreib sie so: name@gmail.com.',
       consent: 'Setz bitte den Haken, damit ich deine Adresse speichern darf.',
       offline: 'Nichts gesendet: Das Formular ist noch nicht verbunden.',
@@ -156,9 +158,13 @@
       failed: 'Das hat nicht geklappt. Versuch es in einer Minute noch einmal.',
       done: () => 'Die Mail mit der Anleitung für die weiteren Schritte ist unterwegs an <b></b>. Schau auch in deinem Spam-Ordner nach.',
       already: 'Du bist schon eingetragen. Die Mail ist an dich rausgegangen. Schau auch im Spam-Ordner nach.',
+      typo: (a) => `Meintest du <b>${a}</b>? <button type="button" class="link-btn" data-fix>Übernehmen</button> Wenn deine Adresse stimmt, drück einfach noch einmal auf „Ich teste mit“.`,
+      other: 'Das ist keine Gmail-Adresse. Passt sie zu deinem Google-Konto im Play Store? Dann drück noch einmal auf „Ich teste mit“.',
+      net: 'Du scheinst offline zu sein. Prüf deine Verbindung und versuch es noch einmal.',
+      mail: 'Klappt es weiter nicht? <a data-mailto>Schick mir deine Adresse einfach per Mail.</a>',
     },
     en: {
-      title: 'Test Nimby: the vocabulary app before launch',
+      title: 'Nimby – the vocabulary trainer: test it now',
       invalid: 'That address looks incomplete. Write it as name@gmail.com.',
       consent: 'Please tick the box so I may store your address.',
       offline: 'Nothing was sent: this form is not connected yet.',
@@ -167,6 +173,10 @@
       failed: 'That did not go through. Please try again in a minute.',
       done: () => 'The email with instructions for the next steps is on its way to <b></b>. Please check your spam folder too.',
       already: 'You are already signed up. The email has gone out to you. Check your spam folder too.',
+      typo: (a) => `Did you mean <b>${a}</b>? <button type="button" class="link-btn" data-fix>Use it</button> If your address is right, just press “Count me in” again.`,
+      other: 'That is not a Gmail address. Does it match your Google account on the Play Store? Then press “Count me in” again.',
+      net: 'You seem to be offline. Check your connection and try again.',
+      mail: 'Still not working? <a data-mailto>Just send me your address by email.</a>',
     },
   };
   const DE = {};
@@ -187,24 +197,59 @@
     document.querySelectorAll('[data-thanks-email]').forEach((b) => { b.textContent = email.value.trim() || 'name@gmail.com'; });
     try { localStorage.setItem('nimby-lang', lang); } catch {}
     fixSpotsWord();
+    renderDone();
   }
   function fixSpotsWord() {
     const c = document.querySelector('[data-spots-count]'), w = document.querySelector('[data-spots-word]');
     if (c && w && lang === 'en') w.textContent = c.textContent.trim() === '1' ? 'tester' : 'testers';
   }
 
-  const say = (text, bad) => { status.textContent = text; status.classList.toggle('is-error', !!bad); };
+  const say = (html, bad) => { status.innerHTML = html; status.classList.toggle('is-error', !!bad); };
+  const emailErr = form.querySelector('#email-error'), consentErr = form.querySelector('#consent-error');
+  const fieldError = (input, box, html) => {
+    box.innerHTML = html || ''; box.hidden = !html;
+    if (html && box.classList.contains('is-warn') === false) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== box.id);
+    if (html) ids.push(box.id);
+    input.setAttribute('aria-describedby', ids.join(' '));
+  };
+  const looksValid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const TYPOS = /^(gmial|gmal|gmai|gamil|gnail|gmaill|gmail?|gemail|g-mail|gmaul|gimail)\.(com|co|con|cm|om|de|cpm|vom)$|^gmail\.(co|con|cm|om|cpm|vom|comm|de)$/;
+  let warned = '', failures = 0;
+  const domainCheck = (v) => {
+    const at = v.lastIndexOf('@'), dom = v.slice(at + 1).toLowerCase();
+    if (dom === 'gmail.com' || dom === 'googlemail.com') return null;
+    if (TYPOS.test(dom)) return { typo: v.slice(0, at + 1) + 'gmail.com' };
+    return { other: true };
+  };
 
-  email.addEventListener('focus', () => mascot.classList.add('is-looking'));
+  // The Play Store hint shows on first focus and then stays, so nothing jumps under the pointer.
+  email.addEventListener('focus', () => { mascot.classList.add('is-looking'); form.classList.add('is-tipped'); });
   email.addEventListener('blur', () => mascot.classList.remove('is-looking'));
+  email.addEventListener('input', () => { if (!emailErr.hidden) { emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); } });
+  consent.addEventListener('change', () => { if (consent.checked) fieldError(consent, consentErr, ''); });
+  emailErr.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-fix]')) return;
+    email.value = emailErr.dataset.fix; warned = email.value;
+    emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); email.focus();
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const okMail = email.checkValidity();
-    email.toggleAttribute('aria-invalid', !okMail);
-    consent.toggleAttribute('aria-invalid', okMail && !consent.checked);
-    if (!okMail) { say(t('invalid'), true); email.focus(); return; }
-    if (!consent.checked) { say(t('consent'), true); consent.focus(); return; }
+    const v = email.value.trim();
+    emailErr.classList.remove('is-warn');
+    if (!looksValid(v)) { fieldError(email, emailErr, t('invalid')); email.focus(); return; }
+    const dc = domainCheck(v);
+    if (dc && warned !== v) {
+      warned = v;
+      emailErr.classList.add('is-warn');
+      if (dc.typo) { emailErr.dataset.fix = dc.typo; fieldError(email, emailErr, t('typo')(dc.typo)); }
+      else fieldError(email, emailErr, t('other'));
+      email.focus(); return;
+    }
+    fieldError(email, emailErr, '');
+    if (!consent.checked) { fieldError(consent, consentErr, t('consent')); consent.focus(); return; }
+    fieldError(consent, consentErr, '');
     if (!form.dataset.endpoint) { say(t('offline'), true); return; }
 
     button.setAttribute('aria-busy', 'true');
@@ -213,26 +258,38 @@
     button.textContent = t('sending');
     say('');
     try {
-      const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      if (navigator.onLine === false) throw new Error('net');
+      let res;
+      try { res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)) }); }
+      catch { throw new Error(navigator.onLine === false ? 'net' : 'failed'); }
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
-      const doneText = done.querySelector('[data-i18n-done]');
-      if (data.already) doneText.textContent = t('already');
-      else { doneText.innerHTML = t('done')(); doneText.querySelector('b').textContent = email.value.trim(); }
+      doneState = data.already ? 'already' : 'done';
+      renderDone();
       form.hidden = true;
       done.hidden = false;
       done.focus();
       mascot.classList.add('is-happy');
       hop();
-      openThanks(email.value.trim());
+      openThanks(v);
       if (typeof data.count === 'number') showCount(data.count);
     } catch (err) {
-      say(t(err.message === 'limit' ? 'limit' : 'failed'), true);
+      failures += 1;
+      const why = err.message === 'limit' ? 'limit' : err.message === 'net' ? 'net' : 'failed';
+      say(t(why) + (why !== 'limit' ? ' ' + t('mail') : ''), true);
+      const m = status.querySelector('[data-mailto]');
+      if (m) m.href = 'mailto:youligo.contact@proton.me?subject=' + encodeURIComponent('Nimby-Tester') + '&body=' + encodeURIComponent((lang === 'en' ? 'Please add me as a tester: ' : 'Bitte trag mich als Tester ein: ') + v);
       button.disabled = false;
       button.removeAttribute('aria-busy');
       button.textContent = label;
     }
   });
+  function renderDone() {
+    if (!doneState) return;
+    const doneText = done.querySelector('[data-i18n-done]');
+    if (doneState === 'already') doneText.textContent = t('already');
+    else { doneText.innerHTML = t('done')(); doneText.querySelector('b').textContent = email.value.trim(); }
+  }
 
 
   // ---------- motion ----------

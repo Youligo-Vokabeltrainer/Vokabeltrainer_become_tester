@@ -80,18 +80,21 @@
         <div class="card signup">
           <form class="signup__form" data-endpoint="" novalidate>
             <h2 class="signup__title" data-i18n="t4">Trag dich als Tester ein</h2>
-            <label class="field-label" for="email" data-i18n="t5">Deine Gmail-Adresse</label>
+            <label class="field-label" for="email" data-i18n="t5">Die E-Mail deines Google-Kontos</label>
             <div class="signup__row">
-              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="name@gmail.com" aria-describedby="email-tip email-note">
-              <p class="signup__tip" id="email-tip" data-i18n="t7b">Wichtig: Nimm dieselbe Gmail-Adresse, mit der du im Play Store angemeldet bist.</p>
-              <button class="btn btn--primary" type="submit" data-i18n="t6">Ich teste mit</button>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="deine.adresse@gmail.com" aria-describedby="email-tip email-note">
             </div>
-            <p class="field-note" id="email-note" data-i18n="t7">Die Adresse deines Google-Kontos im Play Store. Dorthin schicken wir dir die Anleitung mit dem Download-Link.</p>
+            <p class="field-error" id="email-error" hidden></p>
+            <p class="signup__tip" id="email-tip" data-i18n="t7b">Wichtig: Nimm dieselbe Adresse, mit der du im Play Store angemeldet bist (meist @gmail.com).</p>
+            <p class="field-note" id="email-note" data-i18n="t7">Dorthin schicken wir dir die Anleitung mit dem Download-Link.</p>
             <div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <label class="check">
-              <input type="checkbox" name="consent" value="ja" required>
+              <input type="checkbox" name="consent" value="ja" required aria-describedby="consent-error">
               <span data-i18n="t8">Meine Adresse darf für den Test gespeichert werden. <a href="rechtliches.html#datenschutz">Datenschutz</a></span>
             </label>
+            <p class="field-error" id="consent-error" hidden></p>
+            <button class="btn btn--primary signup__send" type="submit" data-i18n="t6">Ich teste mit</button>
+            <p class="field-note signup__req" data-i18n="t7c">Du brauchst ein Android-Handy ab Version 8. Nachsehen kannst du das unter Einstellungen › Über das Telefon.</p>
             <p class="signup__status" role="status" aria-live="polite"></p>
           </form>
           <div class="signup__done" tabindex="-1" hidden>
@@ -187,7 +190,7 @@
       <p class="figure" aria-hidden="true" data-reveal data-count="12">12</p>
       <div class="rule__text" data-reveal style="--i:2">
         <h2 id="rule-h" data-i18n="t10">Zwölf Leute, vierzehn Tage am Stück.</h2>
-        <p class="lead" data-i18n="t11">Mindestens so viele Tester verlangt Google, bevor eine neue App in den Play Store darf. Mit dir fehlt einer weniger.</p>
+        <p class="lead" data-i18n="t11">Mindestens so viele Tester verlangt Google, bevor eine neue App in den Play Store darf. Jeder, der mitmacht, bringt Nimby einen Schritt näher.</p>
       </div>
     </div>
     </div>
@@ -200,7 +203,7 @@
       <h2 data-reveal id="days-h" data-i18n="t12">Deine zwei Wochen mit Nimby</h2>
       <ol class="days__list">
         <li class="tile" data-reveal style="--i:1"><span class="tile__when" data-i18n="t13">Heute</span><h3 data-i18n="t14">E-Mail eintragen</h3><p data-i18n="t15">Gib oben deine Gmail-Adresse ein und setz den Haken beim Datenschutz.</p></li>
-        <li class="tile" data-reveal style="--i:2"><span class="tile__when" data-i18n="t16">Gleich danach</span><h3 data-i18n="t17">Mail bekommen</h3><p data-i18n="t18">Folge den Anweisungen der Mail: Tritt der Google-Gruppe bei, nimm den Test an und lade die App herunter.</p></li>
+        <li class="tile" data-reveal style="--i:2"><span class="tile__when" data-i18n="t16">Gleich danach</span><h3 data-i18n="t17">Mail bekommen</h3><p data-i18n="t18">Folge der Mail, das dauert etwa zwei Minuten: der Google-Gruppe beitreten, „Tester werden“ antippen und die App im Play Store laden.</p></li>
         <li class="tile" data-reveal style="--i:3"><span class="tile__when" data-i18n="t19">Tag 1 bis 14</span><h3 data-i18n="t20">Installiert lassen</h3><p data-i18n="t21">Ab und zu ein paar Wörter lernen. Gerne auch danach weiter.</p></li>
         <li class="tile" data-reveal style="--i:4"><span class="tile__when" data-i18n="t22">Danach</span><h3 data-i18n="t23">Sag, wie es war</h3><p data-i18n="t24">Antworte einfach auf meine Mail. Jede Rückmeldung zählt.</p></li>
       </ol>
@@ -221,7 +224,7 @@
       </div>
       <figure class="map" data-reveal style="--i:1">
         <div class="map__crop"><div class="map__stage" data-sprachkarte role="img" aria-label="Weltkarte: Die Länder mit einer Sprache aus der App leuchten." data-i18n-aria="World map: the countries with a language from the app light up."></div></div>
-        <figcaption class="map__cap"><span class="map__hint" data-i18n="tk1">Zeig auf ein Land. Die leuchtenden Länder sprechen eine Sprache aus der App.</span><span class="map__read" data-sprachkarte-read aria-live="polite"></span></figcaption>
+        <figcaption class="map__cap"><span class="map__hint" data-i18n="tk1">Zeig oder tippe auf ein Land. Die leuchtenden Länder sprechen eine Sprache aus der App.</span><span class="map__read" data-sprachkarte-read aria-live="polite"></span></figcaption>
       </figure>
       <div data-reveal style="--i:2" role="tabpanel" id="panel-de" aria-labelledby="tab-de" class="langs__panel">
         <ul class="langs__list" lang="de">
@@ -293,7 +296,7 @@
       <h2 data-reveal id="close-h" class="display-s" data-i18n="t48">Mach mit, jede Unterstützung zählt.</h2>
       <div class="close__act" data-reveal>
         <svg class="close__nimby" aria-hidden="true" data-close-nimby><use href="#nimby"/></svg>
-        <a class="btn btn--line" href="#mitmachen" data-i18n="t49">Zum Eintragen</a>
+        <a class="btn btn--primary close__btn" href="#mitmachen" data-i18n="t49">Zum Eintragen</a>
       </div>
     </div>
   </section>
