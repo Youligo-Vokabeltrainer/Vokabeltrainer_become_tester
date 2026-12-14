@@ -311,6 +311,15 @@
   document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); say(''); moveThumb(); }));
   let saved = null;
   try { saved = localStorage.getItem('nimby-lang'); } catch {}
-  const start = saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+  const asked = (location.search.match(/[?&]lang=(de|en)/) || location.hash.match(/^#(de|en)$/) || [])[1];
+  const start = asked || saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
   if (start !== 'de') { setLang(start); moveThumb(); }
+
+  // First visit: ask which language. The choice is remembered, so the window comes once.
+  const pick = document.getElementById('pick');
+  if (pick && !saved && !asked && typeof pick.showModal === 'function') {
+    pick.addEventListener('close', () => { const v = pick.returnValue === 'en' || pick.returnValue === 'de' ? pick.returnValue : start; setLang(v); moveThumb(); });
+    pick.showModal();
+    pick.querySelector(`button[value="${start}"]`).focus();
+  }
 })();

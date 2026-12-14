@@ -250,6 +250,16 @@
   <form method="dialog"><button class="btn btn--primary" type="submit" data-i18n="tm3">Alles klar</button></form>
 </dialog>
 
+<dialog class="thanks pick" id="pick" aria-labelledby="pick-h">
+  <svg class="thanks__nimby" viewBox="0 0 464 300" aria-hidden="true"><use href="#nimby" width="464" height="300"/></svg>
+  <h2 id="pick-h" class="thanks__title">Hallo! <span lang="en">Hi!</span></h2>
+  <p class="thanks__text">Welche Sprache möchtest du? <span lang="en">Which language do you prefer?</span></p>
+  <form method="dialog" class="pick__row">
+    <button class="btn btn--primary" type="submit" value="de" lang="de">Deutsch</button>
+    <button class="btn btn--primary" type="submit" value="en" lang="en">English</button>
+  </form>
+</dialog>
+
 <script src="site.js" defer></script>
 <script src="sprachkarte.js" defer></script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
