@@ -809,13 +809,28 @@ function mount({ stage, svg, read }, value) {
   });
   bag.add(B.unregister);
 
+  // Kleine Inseln sind schwer zu treffen: über dem Meer zählt die nächste Säule im Umkreis von SNAP.
+  const SNAP = 9;
+  function near(p) {
+    const ci = Math.floor(p[0] / CW), cj = Math.floor(p[1] / CH);
+    const hit = cell.get(ci + "," + cj);
+    if (hit) return hit;
+    let best = null, bd = SNAP;
+    for (let di = -4; di <= 4; di++) for (let dj = -2; dj <= 2; dj++) {
+      const c = cell.get((ci + di) + "," + (cj + dj));
+      if (!c) continue;
+      const d = Math.hypot((c.i + 0.5) * CW - p[0], (c.j + 0.5) * CH - p[1]);
+      if (d < bd) { bd = d; best = c; }
+    }
+    return best;
+  }
   function retarget() {
     for (const c of cols) {
       if (!over) { c.sp.t = c.h0; continue; }
       const dx = ((c.i + 0.5) * CW - over[0]) / CW, dy = ((c.j + 0.5) * CH - over[1]) / CH;
       c.sp.t = Math.max(c.h0, HMAX * falloff(Math.hypot(dx, dy) / R));
     }
-    const c = over && cell.get(Math.floor(over[0] / CW) + "," + Math.floor(over[1] / CH));
+    const c = over && near(over);
     read.textContent = !over ? "rest" : !c ? "Meer" : langsOf(c.k) ? NAMES[c.k] + " · " + langsOf(c.k) : NAMES[c.k];
     B.wake();
   }
