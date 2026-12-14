@@ -1,4 +1,4 @@
-// Der dezente Riss in der Startfläche: schlängelt sich von links unten nach rechts oben zwischen
+// Der Riss in der Startfläche: schlängelt sich von links unten nach rechts oben zwischen
 // Überschrift und Anmeldekarte, mit Papierkanten und leisen Wörtern aus den Sprachen der App.
 (() => {
   const svg = document.querySelector('[data-tear]');
@@ -56,7 +56,7 @@
     const { ux, uy, nx, ny } = best;
     window.nimbyTear = { nx, ny, mid: best.mid };   // sky.js parts the clouds along this line
     // A narrow, quiet tear: it opens a little in the middle and closes towards the corners.
-    const half = Math.max(14, Math.min(26, best.gap / 2 - 14));
+    const half = Math.max(18, Math.min(34, best.gap / 2 - 12));
     const amp = Math.max(0, Math.min(64, best.gap / 2 - half - 12));
     const len = Math.hypot(W, Ht) * 1.6;
     const c0 = [nx * best.mid - ux * len / 2, ny * best.mid - uy * len / 2];
@@ -94,7 +94,7 @@
     el('path', { d, class: 'tear__edge' }, svg);
     el('path', { d, class: 'tear__paper', filter: 'url(#tear-fray)' }, svg);
     const g = el('g', { 'clip-path': 'url(#tear-clip)', class: 'tear__words' }, svg);
-    const size = Math.round(Math.max(11, half * 0.62));
+    const size = Math.round(Math.max(12, half * 0.6));
     const t = el('text', { 'font-size': size, dy: size * 0.34 }, g);
     const tp = el('textPath', { href: '#tear-spine', startOffset: tc - len * 0.36 }, t);
     const words = ROWS[0].flatMap((w, i) => [w, ROWS[1][i]]);
