@@ -724,8 +724,21 @@ var HL = (() => {
     let text = '';
     const read = {
       get textContent() { return text; },
-      set textContent(v) { text = String(v); out.textContent = text === 'rest' ? '' : text; out.closest('.map').classList.toggle('is-reading', text !== 'rest'); },
+      set textContent(v) { if (String(v) === text) return; text = String(v); out.textContent = text === 'rest' ? '' : text; out.closest('.map').classList.toggle('is-reading', text !== 'rest'); light(text); },
     };
+    // Die Sprachen des Landes leuchten in der Liste darunter auf.
+    const EN = { Englisch: 'English', Deutsch: 'German', 'Französisch': 'French', Spanisch: 'Spanish', Italienisch: 'Italian', Portugiesisch: 'Portuguese', 'Niederländisch': 'Dutch', Schwedisch: 'Swedish', Finnisch: 'Finnish', Polnisch: 'Polish', Tschechisch: 'Czech', 'Rumänisch': 'Romanian', Russisch: 'Russian', Griechisch: 'Greek' };
+    const lists = [...document.querySelectorAll('.langs__list')];
+    function light(t) {
+      const part = t.split(' · ')[1];
+      const want = new Set();
+      if (part) part.split(', ').forEach((n) => { want.add(n); if (EN[n]) want.add(EN[n]); });
+      lists.forEach((ul) => {
+        let any = false;
+        ul.querySelectorAll('li').forEach((li) => { const on = want.has(li.textContent.trim()); li.classList.toggle('is-lit', on); any = any || on; });
+        ul.classList.toggle('is-dimmed', any);
+      });
+    }
     figure.mount({ stage, svg, read }, 6);
     read.textContent = 'rest';
   };

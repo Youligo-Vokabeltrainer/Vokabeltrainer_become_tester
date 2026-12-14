@@ -416,3 +416,7 @@ html:not(.js) .langswitch { display: none; }
 .map__cap { margin-top: var(--space-sm); min-height: 1.6em; font-size: var(--text-sm); color: var(--color-ink-2); }
 .map__read { font-weight: 700; color: var(--color-ink); }
 .map__read:empty, .map.is-reading .map__hint { display: none; }
+.langs__list li { transition: color var(--dur-short) var(--ease-out); }
+.langs__list.is-dimmed li { color: color-mix(in oklch, var(--color-ink) 30%, var(--color-paper)); }
+.langs__list.is-dimmed li.is-lit { color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { .langs__list li { transition: none; } }
