@@ -48,7 +48,7 @@
     "t12": "Your two weeks with Nimby",
     "t13": "Today",
     "t14": "Enter your email",
-    "t15": "One field, one tick. That’s all.",
+    "t15": "Enter your Gmail address at the top and tick the privacy box.",
     "t16": "Right after",
     "t17": "Get the email",
     "t18": "Join the group, accept the test, get the app. The email walks you through it.",
