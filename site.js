@@ -1,7 +1,7 @@
 // Nimby tester page: sign-up form, live tester count, language switcher, mascot moments.
 (() => {
   // The Apps Script web app URL goes here (see SETUP.md). Empty = nothing is sent.
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwmCiHqXbNiPjsuZndWaIMypTtXk2qCH_VFf9vdUNbXrELAAGmjSE8UnsbmHwEWI63K/exec';
 
   const form = document.querySelector('.signup__form');
   const done = document.querySelector('.signup__done');
