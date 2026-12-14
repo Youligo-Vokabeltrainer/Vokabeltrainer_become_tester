@@ -38,7 +38,6 @@
     "ta1": "A vocabulary trainer for Android that teaches you the words of a new language: with cards, quizzes and everyday sentences.",
     "ta2": "Nimby, the little cloud, learns with you. The app works offline and needs no account.",
     "t0": "Questions",
-    "t1": "Become a tester",
     "t2": "Help Nimby into the Play&nbsp;Store.",
     "tw": "The vocabulary trainer",
     "t3": "Try the new app Nimby for Android for 14 days before it launches.",
