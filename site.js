@@ -58,7 +58,7 @@
     "t18": "Follow the steps in the email: join the Google Group, accept the test and download the app.",
     "t19": "Days 1 to 14",
     "t20": "Keep it installed",
-    "t21": "Learn a few words now and then.",
+    "t21": "Learn a few words now and then. And keep going afterwards if you like.",
     "t22": "Afterwards",
     "t23": "Tell me how it went",
     "t24": "Just reply to the email. Every bit of feedback counts.",
