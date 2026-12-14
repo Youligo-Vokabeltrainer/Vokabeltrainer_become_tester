@@ -665,3 +665,16 @@ html:not(.js) .scr:not([data-scr="0"]) { display: none; }
 .flag--fi { background: linear-gradient(90deg, transparent 28%, var(--fl-fblue) 0 44%, transparent 0), linear-gradient(transparent 38%, var(--fl-fblue) 0 62%, transparent 0), var(--fl-white); }
 .flag--pt { background: radial-gradient(circle at 40% 50%, var(--fl-yellow) 0 0.3em, transparent 0.32em), linear-gradient(90deg, var(--fl-green) 40%, var(--fl-red) 0); }
 @media (prefers-reduced-motion: reduce) { .scr--packs.is-on * { animation: none !important; } .scr--packs.is-on .pk__num { display: inline-grid; } .pk__num > span { grid-area: 1 / 1; } .pk__n2 { opacity: 0; } }
+
+/* Nimby reaches out with one arm and pokes the sign-up title */
+.mascot { overflow: visible; }
+.n-arm { transform-box: fill-box; transform-origin: top right; transform: scale(0); }
+.n-arm__rim { stroke: var(--color-cheek); stroke-width: 26; stroke-linecap: round; fill: none; }
+.n-arm__limb { stroke: var(--color-cloud); stroke-width: 19; stroke-linecap: round; fill: none; }
+.n-arm__hand { fill: var(--color-cloud); stroke: var(--color-cheek); stroke-width: 3; }
+.js .n-arm { animation: n-poke 7s var(--ease-in-out) 2.4s infinite; }
+.js .signup__title { animation: title-poked 7s var(--ease-out) 2.4s infinite; transform-origin: left center; }
+@keyframes n-poke { 0%, 42% { transform: scale(0); } 54% { transform: scale(1); } 58% { transform: scale(1.12); } 62% { transform: scale(1); } 74% { transform: scale(1); } 84%, 100% { transform: scale(0); } }
+@keyframes title-poked { 0%, 57% { transform: none; } 60% { transform: translate(3px, 3px) rotate(1.5deg); } 64% { transform: translate(-1px, -1px) rotate(-0.5deg); } 68%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .n-arm, .js .signup__title { animation: none; } }
+@media (max-width: 60rem) { .n-arm { display: none; } .js .signup__title { animation: none; } }
