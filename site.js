@@ -49,7 +49,7 @@
     "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\">Privacy</a>",
     "t9": "Thanks, you’re in.",
     "t10": "Twelve people, fourteen days in a row.",
-    "t11": "That’s how many testers Google asks for before a new app may enter the Play Store. With you, one fewer is missing.",
+    "t11": "Google asks for at least that many testers before a new app may enter the Play Store. With you, one fewer is missing.",
     "t12": "Your two weeks with Nimby",
     "t13": "Today",
     "t14": "Enter your email",
