@@ -423,4 +423,5 @@ html:not(.js) .langswitch { display: none; }
 @media (prefers-reduced-motion: reduce) { .langs__list li { transition: none; } }
 .pick__row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }
 .pick__row .btn { min-width: 9rem; }
-.pick .thanks__text span, .pick .thanks__title span { display: block; }
+.pick .thanks__text span, .pick .thanks__title span, .pick .thanks__note span { display: block; }
+.pick .thanks__note span { margin-top: var(--space-2xs); }
