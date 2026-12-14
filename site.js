@@ -27,7 +27,7 @@
     "tb2": "Quiz",
     "tb3": "Pick the right translation from several answers. Done quickly in between.",
     "tb4": "Situations",
-    "tb5": "Practise words in everyday scenes, not just one by one.",
+    "tb5": "Practise words from real everyday situations.",
     "tb6": "Statistics",
     "tb7": "See how many words you already know for sure.",
     "ta1": "A vocabulary trainer for Android that teaches you the words of a new language: with cards, quizzes and everyday sentences.",
