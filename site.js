@@ -197,6 +197,7 @@
   const emailErr = form.querySelector('#email-error'), consentErr = form.querySelector('#consent-error');
   const fieldError = (input, box, html) => {
     box.innerHTML = html || ''; box.hidden = !html;
+    if (html && !still) { const tgt = input.type === 'checkbox' ? input.closest('.check') : input; tgt.classList.remove('is-shaking'); void tgt.offsetWidth; tgt.classList.add('is-shaking'); }
     if (html && box.classList.contains('is-warn') === false) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
     const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== box.id);
     if (html) ids.push(box.id);
@@ -255,12 +256,12 @@
       if (!data.ok) throw new Error(data.error || 'failed');
       doneState = data.already ? 'already' : 'done';
       renderDone();
-      form.hidden = true;
-      done.hidden = false;
-      done.focus();
+      await flyPlane(email, mascot);           // the address folds into a paper plane and flies to Nimby
       mascot.classList.add('is-happy');
       hop();
-      openThanks(v);
+      await swap(() => { form.hidden = true; done.hidden = false; });   // the card turns into the thank-you card
+      done.focus({ preventScroll: true });
+      setTimeout(() => openThanks(v), still ? 0 : 650);
       if (typeof data.count === 'number') showCount(data.count);
     } catch (err) {
       failures += 1;
@@ -273,6 +274,47 @@
       button.textContent = label;
     }
   });
+  // A question that closes fades its answer out first, instead of snapping shut.
+  document.querySelectorAll('.faq__list details').forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
+    const a = d.querySelector('.faq__a');
+    if (!d.open || still || !a) return;
+    e.preventDefault();
+    if (a.classList.contains('is-closing')) return;
+    a.classList.add('is-closing');
+    a.addEventListener('animationend', () => { a.classList.remove('is-closing'); d.open = false; }, { once: true });
+  }));
+  // One state change, morphed by a view transition where the browser has one.
+  function swap(change) {
+    if (still || !document.startViewTransition) { change(); return Promise.resolve(); }
+    return document.startViewTransition(change).finished.catch(() => {});
+  }
+  // The typed address lifts out of the field, folds into a paper plane and flies in an arc to Nimby.
+  function flyPlane(from, to) {
+    if (still || !to || !from.animate) return Promise.resolve();
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    const fly = document.createElement('div');
+    fly.className = 'plane'; fly.setAttribute('aria-hidden', 'true');
+    fly.innerHTML = '<span class="plane__text"></span><svg class="plane__svg" viewBox="0 0 48 48"><path d="M4 22 44 6 34 42 24 28Z"/><path d="M24 28 44 6M24 28l-2 12 7-8"/></svg>';
+    fly.querySelector('.plane__text').textContent = from.value;
+    fly.style.left = (a.left + 16) + 'px'; fly.style.top = (a.top + a.height / 2) + 'px';
+    document.body.append(fly);
+    const text = fly.querySelector('.plane__text'), svg = fly.querySelector('.plane__svg');
+    from.style.color = 'transparent';
+    const dx = b.left + b.width * 0.42 - (a.left + 16), dy = b.top + b.height * 0.3 - (a.top + a.height / 2);
+    const lift = -Math.min(110, innerHeight * 0.12);
+    const fold = text.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(0.2, 0.6)', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' });
+    svg.animate([{ transform: 'scale(0) rotate(-40deg)', opacity: 0 }, { transform: 'scale(1) rotate(0deg)', opacity: 1 }], { duration: 240, delay: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
+    const path = [];
+    for (let i = 0; i <= 8; i++) {
+      const k = i / 8, x = dx * k, y = dy * k + lift * 4 * k * (1 - k);
+      const k2 = Math.min(1, k + 0.05), tx = dx * k2 - x, ty = dy * k2 + lift * 4 * k2 * (1 - k2) - y;
+      const ang = i === 8 ? 10 : Math.atan2(ty, tx) * 180 / Math.PI;
+      path.push({ transform: `translate(${x}px, ${y}px) rotate(${ang}deg) scale(${1 - 0.45 * k})`, opacity: k > 0.92 ? 0 : 1 });
+    }
+    const trip = fly.animate(path, { duration: 900, delay: 380, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'both' });
+    void fold;
+    return trip.finished.then(() => { fly.remove(); from.style.color = ''; }, () => { fly.remove(); from.style.color = ''; });
+  }
   function renderDone() {
     if (!doneState) return;
     const doneText = done.querySelector('[data-i18n-done]');
@@ -450,7 +492,7 @@
   // Preview only: open the page with #vorschau to see the window without a backend.
   if (!ENDPOINT && location.hash === '#vorschau') setTimeout(() => openThanks('name@gmail.com'), 600);
 
-  document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); say(''); followLang(); }));
+  document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { swap(() => { setLang(b.dataset.lang); say(''); followLang(); }); }));
   let saved = null;
   try { saved = localStorage.getItem('nimby-lang'); } catch {}
   const asked = (location.search.match(/[?&]lang=(de|en)/) || location.hash.match(/^#(de|en)$/) || [])[1];

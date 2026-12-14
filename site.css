@@ -669,3 +669,31 @@ html:not(.js) .scr:not([data-scr="0"]) { display: none; }
 .is-tipped .signup__tip { display: block; animation: tip-in var(--dur-short) var(--ease-out); }
 @keyframes tip-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .is-tipped .signup__tip { animation: none; } }
+
+/* ---- animate pass: purposeful motion ---- */
+/* Sign-up success: the address becomes a paper plane that flies to Nimby. */
+.plane { position: fixed; z-index: 60; pointer-events: none; translate: 0 -50%; }
+.plane__text { display: block; color: var(--color-card-ink); font-size: var(--text-md); white-space: nowrap; transform-origin: left center; }
+.plane__svg { position: absolute; left: 0; top: 50%; width: 44px; height: 44px; translate: 0 -50%; fill: var(--color-card); stroke: var(--brand-1); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--brand-3) 25%, transparent)); }
+/* The form card morphs into the thank-you card; a language switch crossfades. */
+.hero__counter .card { view-transition-name: signup-card; }
+.hero__text { view-transition-name: hero-text; }
+.mascot-wrap { view-transition-name: hero-nimby; }
+::view-transition-group(signup-card), ::view-transition-group(hero-text), ::view-transition-group(hero-nimby) { animation-duration: var(--dur-long); animation-timing-function: var(--ease-out); }
+::view-transition-group(signup-card) { overflow: clip; border-radius: var(--radius-card); }
+::view-transition-old(signup-card), ::view-transition-new(signup-card) { height: auto; width: 100%; object-fit: none; object-position: top; }
+::view-transition-old(signup-card) { animation-duration: var(--dur-short); }
+::view-transition-old(hero-nimby), ::view-transition-old(hero-text) { display: none; }
+::view-transition-new(hero-nimby), ::view-transition-new(hero-text) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); }
+/* A field that is wrong shakes once, short and small. */
+.is-shaking { animation: shake 360ms var(--ease-out) 1; }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } 85% { transform: translateX(1px); } }
+/* Questions fade out before they close, as they rise in when they open. */
+.faq__a.is-closing { animation: sink var(--dur-short) var(--ease-in) both; }
+@keyframes sink { to { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .is-shaking { animation: none; }
+  .faq__a.is-closing { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
