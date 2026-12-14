@@ -400,7 +400,7 @@ html:not(.js) .langswitch { display: none; }
 .thanks[open]::backdrop { animation: fade-in var(--dur-long) var(--ease-out) both; }
 @keyframes thanks-in { from { opacity: 0; transform: scale(0.96) translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.thanks__nimby { width: 180px; height: auto; margin: calc(-1 * var(--space-3xl)) auto 0; animation: hop 900ms var(--ease-out) 300ms 1; }
+.thanks__nimby { width: 180px; height: auto; margin: calc(-1 * var(--space-3xl)) auto var(--space-md); animation: hop 900ms var(--ease-out) 300ms 1; }
 .thanks__title { font-size: var(--text-2xl); max-width: none; color: var(--brand-1); }
 .thanks__text { margin: var(--space-md) auto 0; color: var(--color-card-muted); max-width: 40ch; }
 .thanks__text b { color: var(--color-card-ink); }
@@ -410,10 +410,10 @@ html:not(.js) .langswitch { display: none; }
 .thanks__note { margin: var(--space-lg) auto 0; padding: var(--space-md) var(--space-lg); max-width: 44ch; border-radius: var(--radius-control); background: var(--color-peach); color: var(--color-card-ink); text-align: left; }
 
 /* ---------- Sprachkarte: the Hairline world map in the language section ---------- */
-.map { margin: var(--space-xl) 0 0; }
+.map { margin: var(--space-sm) 0 0; }
 .langs__head { position: relative; z-index: 2; }
-.map__crop { display: flow-root; clip-path: inset(-60% 0 0 0); aspect-ratio: 400 / 170; min-height: 0; }
-.map__crop > .map__stage[data-hairline] { margin-top: -25%; }
+.map__crop { display: flow-root; clip-path: inset(-60% 0 0 0); aspect-ratio: 400 / 162; min-height: 0; }
+.map__crop > .map__stage[data-hairline] { margin-top: -28%; }
 .map__stage { --hairline-plate: var(--color-paper); --hairline-hi: var(--color-accent); --hairline-edge: color-mix(in oklch, var(--color-ink) 42%, var(--color-paper)); --hairline-mid: color-mix(in oklch, var(--color-ink) 26%, var(--color-paper)); --hairline-lo: color-mix(in oklch, var(--color-ink) 16%, var(--color-paper)); --hairline-stroke: 0.8; }
 .map__cap { margin-top: var(--space-sm); min-height: 1.6em; font-size: var(--text-sm); color: var(--color-ink-2); }
 .map__read { font-weight: 700; color: var(--color-ink); }
