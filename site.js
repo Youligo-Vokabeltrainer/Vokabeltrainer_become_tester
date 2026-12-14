@@ -40,7 +40,7 @@
     "t0": "Questions",
     "t2": "Help Nimby into the Play&nbsp;Store.",
     "tw": "The vocabulary trainer",
-    "t3": "Try the new app Nimby for Android for 14 days before it launches.",
+    "t3": "Try the new app Nimby for Android for 14&nbsp;days before it launches.",
     "t4": "Sign up as a tester",
     "t5": "The email of your Google account",
     "t6": "Count me in",

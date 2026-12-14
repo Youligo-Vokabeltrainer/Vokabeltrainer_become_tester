@@ -709,3 +709,13 @@ html:not(.js) .scr:not([data-scr="0"]) { display: none; }
 @keyframes say-out { to { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .say.is-on { animation: none; } }
 @media (max-width: 40rem) { .say { left: 66%; top: -18%; } .say::before { left: var(--space-lg); bottom: calc(-1 * var(--space-xs)); border: var(--space-xs) solid transparent; border-bottom: 0; border-top-color: var(--color-card); } }
+
+/* ---- typeset pass ---- */
+/* Body runs in the weight that is actually loaded (Manrope 500): a touch sturdier on the purple, no faux fallback. */
+body { font-weight: 500; }
+/* Measures: the hero sentence breaks in two or three even lines; FAQ answers stay under 65 characters. */
+.hero__text .lead { max-width: 34ch; }
+.faq__a { max-width: 60ch; }
+/* Long German compounds in narrow columns hyphenate instead of leaving ragged gaps. */
+@media (max-width: 40rem) { p, .lead { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; } }
+.nobr { white-space: nowrap; }
