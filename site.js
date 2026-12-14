@@ -69,7 +69,7 @@
     "t33": "Account",
     "t34": "None needed, no tracking",
     "t35": "Languages",
-    "t36": "14 languages, from German or English",
+    "t36": "24 language packs, from German or English",
     "t37": "Questions before you join",
     "t38": "Why a Gmail address?",
     "t39": "Google unlocks tests for Google accounts. Use the address from your Play Store.",
