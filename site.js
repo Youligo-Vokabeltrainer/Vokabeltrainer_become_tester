@@ -58,6 +58,7 @@
     "t22": "Afterwards",
     "t23": "Tell me how it went",
     "t24": "Just reply to the email. Every bit of feedback counts.",
+    "tk1": "Point at a country. The ones that light up speak a language from the app.",
     "t25": "24 language packs to try",
     "t26": "What’s inside Nimby",
     "t27": "Words",

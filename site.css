@@ -407,3 +407,12 @@ html:not(.js) .langswitch { display: none; }
 .thanks .btn--primary:focus-visible { outline: 3px solid var(--color-card-ink); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .thanks[open], .thanks[open]::backdrop, .thanks__nimby { animation: none; } }
 .thanks__note { margin: var(--space-lg) auto 0; padding: var(--space-md) var(--space-lg); max-width: 44ch; border-radius: var(--radius-control); background: var(--color-peach); color: var(--color-card-ink); text-align: left; }
+
+/* ---------- Sprachkarte: the Hairline world map in the language section ---------- */
+.map { margin: var(--space-2xl) 0 0; }
+.map__crop { display: flow-root; overflow: clip; aspect-ratio: 400 / 225; min-height: 0; }
+.map__crop > .map__stage[data-hairline] { margin-top: -11.25%; }
+.map__stage { --hairline-plate: var(--color-paper); --hairline-hi: var(--color-accent); --hairline-edge: color-mix(in oklch, var(--color-ink) 42%, var(--color-paper)); --hairline-mid: color-mix(in oklch, var(--color-ink) 26%, var(--color-paper)); --hairline-lo: color-mix(in oklch, var(--color-ink) 16%, var(--color-paper)); --hairline-stroke: 0.8; }
+.map__cap { margin-top: var(--space-sm); min-height: 1.6em; font-size: var(--text-sm); color: var(--color-ink-2); }
+.map__read { font-weight: 700; color: var(--color-ink); }
+.map__read:empty, .map.is-reading .map__hint { display: none; }

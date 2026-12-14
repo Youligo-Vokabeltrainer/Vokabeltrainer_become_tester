@@ -147,6 +147,10 @@
           <button type="button" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="false" tabindex="-1">I speak English</button>
         </div>
       </div>
+      <figure class="map" data-reveal style="--i:1">
+        <div class="map__crop"><div class="map__stage" data-sprachkarte role="img" aria-label="Weltkarte: Die Länder mit einer Sprache aus der App leuchten." data-i18n-aria="World map: the countries with a language from the app light up."></div></div>
+        <figcaption class="map__cap"><span class="map__hint" data-i18n="tk1">Zeig auf ein Land. Die leuchtenden Länder sprechen eine Sprache aus der App.</span><span class="map__read" data-sprachkarte-read aria-live="polite"></span></figcaption>
+      </figure>
       <div data-reveal style="--i:2" role="tabpanel" id="panel-de" aria-labelledby="tab-de" class="langs__panel">
         <ul class="langs__list" lang="de">
           <li>Englisch</li><li>Französisch</li><li>Spanisch</li><li>Italienisch</li><li>Portugiesisch</li><li>Niederländisch</li><li>Schwedisch</li><li>Polnisch</li><li>Tschechisch</li><li>Russisch</li><li>Griechisch</li>
@@ -247,6 +251,7 @@
 </dialog>
 
 <script src="site.js" defer></script>
+<script src="sprachkarte.js" defer></script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
