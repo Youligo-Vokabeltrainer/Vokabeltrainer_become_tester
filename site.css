@@ -444,7 +444,12 @@ html[lang="en"] .store img[lang="en"] { display: block; }
 /* Nimby stands off the card: a darker rim under the cloud reads as depth. */
 .n-depth { fill: var(--color-cheek); }
 .mascot { filter: var(--shadow-nimby); }
-@media (min-width: 60rem) { .hero__counter { translate: var(--space-lg) var(--space-xl); } }
+@media (min-width: 60rem) {
+  /* Text up, card down: the tear opens between them. */
+  .hero__grid { align-items: start; }
+  .hero__text { align-self: start; margin-bottom: 0; }
+  .hero__counter { align-self: end; translate: var(--space-lg) 0; margin-top: calc(var(--space-4xl) * 2.2); }
+}
 
 /* ---------- Was ist Nimby: a phone floats in front of a soft panel and plays the app while the steps scroll ---------- */
 :root {

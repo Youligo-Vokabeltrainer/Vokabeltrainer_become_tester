@@ -23,12 +23,20 @@
     if (W < 960) return;
     const local = (r) => [[r.left - H.left, r.top - H.top], [r.right - H.left, r.top - H.top], [r.left - H.left, r.bottom - H.top], [r.right - H.left, r.bottom - H.top]];
     const above = boxes('.hero__text h1, .hero__text .lead').flatMap(local);
-    // The strip runs behind the card and Nimby; it only keeps clear of the heading and the lead.
-    const a = 31 * Math.PI / 180, ux = Math.cos(a), uy = -Math.sin(a), nx = Math.sin(a), ny = Math.cos(a);
-    const proj = ([x, y]) => x * nx + y * ny;
-    const half = Math.max(56, Math.min(92, W * 0.05));
-    const textEdge = Math.max(...above.map(proj));
-    const best = { mid: textEdge + 28 + half };
+    // The strip tears the purple open between the text (above left) and the card with Nimby (below right).
+    const below = rectOf('.hero__counter .card, .mascot').flatMap(local);
+    let best = null;
+    for (let deg = 12; deg <= 48; deg += 1) {
+      const a = deg * Math.PI / 180, ux = Math.cos(a), uy = -Math.sin(a), nx = Math.sin(a), ny = Math.cos(a);
+      const proj = ([x, y]) => x * nx + y * ny;
+      const hi = Math.max(...above.map(proj)), lo = Math.min(...below.map(proj));
+      // Prefer a real diagonal: a small bonus for angles near 30 degrees.
+      const score = lo - hi - Math.abs(deg - 30) * 1.5;
+      if (!best || score > best.score) best = { score, gap: lo - hi, mid: (lo + hi) / 2, ux, uy, nx, ny };
+    }
+    if (!best || best.gap < 70) return;
+    const { ux, uy, nx, ny } = best;
+    const half = Math.max(34, Math.min(92, best.gap / 2 - 10));
     // Start beyond the left or bottom edge so the strip crosses the whole hero.
     const len = Math.hypot(W, Ht) * 2;
     const c0 = [nx * best.mid - ux * len / 2, ny * best.mid - uy * len / 2];
