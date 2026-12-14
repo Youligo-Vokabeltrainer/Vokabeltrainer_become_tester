@@ -47,7 +47,7 @@
     "t11": "That’s how many testers Google asks for before a new app may enter the Play Store. With you, one fewer is missing.",
     "t12": "Your two weeks with Nimby",
     "t13": "Today",
-    "t14": "Enter your address",
+    "t14": "Enter your email",
     "t15": "One field, one tick. That’s all.",
     "t16": "Right after",
     "t17": "Get the email",
