@@ -81,13 +81,26 @@
     const words = ROWS[0].flatMap((w, i) => [w, ROWS[1][i]]);
     words.forEach((w, i) => { const s = el('tspan', { class: 'tear__w' + (i % 2 + 1) }, tp); s.textContent = w + '   '; });
   }
-  // Scroll drives the tear: --rip goes from 0 at the top to 1 after about a sixth of a screen.
+  // The tear opens first: at the top of the page, scrolling down tears the hero open (--rip 0 to 1)
+  // and only then the page scrolls. Scrolling up at the very top closes it again.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pending = false;
-  const rip = () => { pending = false; const k = still ? 1 : Math.min(1, Math.max(0, scrollY / (innerHeight * 0.16)));
-    hero.style.setProperty('--rip', k.toFixed(3)); };
-  if (!still) addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(rip); } }, { passive: true });
-  rip();
+  const wide = () => innerWidth >= 960;
+  let target = still || scrollY > 0 ? 1 : 0, cur = target, raf = 0;
+  const paint = () => { raf = 0; cur += (target - cur) * 0.18; if (Math.abs(target - cur) < 0.002) cur = target;
+    hero.style.setProperty('--rip', cur.toFixed(3)); if (cur !== target) raf = requestAnimationFrame(paint); };
+  const nudge = (dy) => { target = Math.min(1, Math.max(0, target + dy)); if (!raf) raf = requestAnimationFrame(paint); };
+  const holds = (dy) => !still && wide() && scrollY <= 0 && ((dy > 0 && target < 1) || (dy < 0 && target > 0));
+  addEventListener('wheel', (e) => { const dy = e.deltaY * (e.deltaMode === 1 ? 32 : 1); if (holds(dy)) { e.preventDefault(); nudge(dy / 500); } }, { passive: false });
+  let ty = null;
+  addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { if (ty === null) return; const y = e.touches[0].clientY, dy = ty - y; ty = y;
+    if (holds(dy)) { e.preventDefault(); nudge(dy / 300); } }, { passive: false });
+  addEventListener('keydown', (e) => { const k = { ArrowDown: 0.25, PageDown: 1, ' ': 1, ArrowUp: -0.25, PageUp: -1 }[e.key];
+    if (k === undefined || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+    if (holds(k)) { e.preventDefault(); nudge(k); } });
+  // Jumping down by a link or by the scrollbar leaves the tear open.
+  addEventListener('scroll', () => { if (scrollY > 0 && target < 1) nudge(1); }, { passive: true });
+  hero.style.setProperty('--rip', cur);
   const run = () => requestAnimationFrame(draw);
   addEventListener('resize', run);
   if (document.fonts) document.fonts.ready.then(run); else run();

@@ -44,7 +44,7 @@
     "t4": "Sign up as a tester",
     "t5": "Your Gmail address",
     "t6": "Count me in",
-    "t7": "The Google account you use in the Play Store. The instructions and download link go there right away.",
+    "t7": "The Google account you use in the Play Store. The instructions and download link will be sent to you there.",
     "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\">Privacy</a>",
     "t9": "Thanks, you’re in.",
     "t10": "Twelve people, fourteen days in a row.",
