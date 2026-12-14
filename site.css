@@ -736,3 +736,40 @@ body { font-weight: 500; }
   }
 }
 @keyframes quiet-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+/* ---- critique round 2 fixes ---- */
+/* Form: the result of sending sits right under the button; the next steps follow as one quiet line. */
+.signup__status:empty { display: none; }
+.signup__next { margin-top: var(--space-sm); }
+.signup__next + .signup__req { margin-top: var(--space-2xs); }
+/* Done card: what happens next, the 14-day rule kept in view, share and start over. */
+.done__steps { margin: var(--space-md) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-2xs); color: var(--color-card-ink); }
+.done__steps li::marker { color: var(--brand-1); font-weight: 700; }
+.done__steps li:last-child { font-weight: 700; }
+.done__share { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-card-rule, color-mix(in oklab, var(--color-card-muted) 30%, transparent)); display: grid; gap: var(--space-sm); justify-items: start; }
+.signup__done .done__share p { margin: 0; color: var(--color-card-ink); }
+.done__again { margin-top: var(--space-md); color: var(--color-card-muted); }
+/* Nimby looks down and stops smiling when sending failed. */
+.mascot.is-worried .n-look { transform: translate(0, 10px); }
+/* Phone tour: inactive steps dim their heading by colour, the text stays readable. */
+.js .show__step { opacity: 1; }
+.js .show__step:not(.is-on) h3 { color: color-mix(in oklch, var(--brand-1) 45%, var(--color-light)); }
+.js .show__step:not(.is-on) p { color: var(--color-light-muted); }
+/* Map hint: on touch screens no "point at a country" (the countries are too small to tap). */
+.hint--touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .hint--fine { display: none; } .hint--touch { display: inline; } }
+@media (max-width: 60rem) {
+  .show__step { min-height: 36vh; }
+  .show__step:first-child, .show__step:last-child { min-height: 40vh; }
+}
+/* Phones: keep the questions link, smaller Nimby so the button is on the first screen. */
+@media (max-width: 40rem) {
+  .nav__link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-xs); }
+  .hero__counter { padding-top: 84px; }
+  .mascot-wrap { width: 176px; }
+  .spots { margin-top: var(--space-md); }
+  .hero__counter .card { padding-top: var(--space-xl); }
+  .hero__text .lead { margin-top: var(--space-md); }
+}
+
+.langs__count { margin-bottom: var(--space-md); font-weight: 700; color: var(--color-ink-2); }

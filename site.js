@@ -46,17 +46,27 @@
     "t6": "Count me in",
     "t7b": "Important: use the same address you are signed in with on the Play Store (usually @gmail.com).",
     "t7c": "You need an Android phone with version 8 or newer. You can check under Settings › About phone.",
-    "t7": "We will send the instructions and the download link there.",
-    "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\">Privacy</a>",
+    "t7": "I will send the instructions and the download link there.",
+    "t7d": "Next: open the email, join the Google Group, get the app. It takes about two minutes.",
+    "td1": "Open the email and follow the link",
+    "td2": "Join the Google Group and tap “Become a tester”",
+    "td3": "Keep the app installed for 14 days in a row",
+    "td4": "Know someone with an Android phone? Every extra tester helps Nimby.",
+    "td5": "Share the link",
+    "td6": "Use a different address",
+    "tk2": "The countries that light up speak a language from the app.",
+    "tl1": "11 languages to learn from German",
+    "tl2": "13 languages to learn from English",
+    "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\" target=\"_blank\" rel=\"noopener\">Privacy</a>",
     "t9": "Thanks, you’re in.",
     "t10": "Twelve people, fourteen days in a row.",
     "t11": "Google asks for at least that many testers before a new app may enter the Play Store. Everyone who joins brings Nimby one step closer.",
     "t13": "Today",
     "t14": "Enter your email",
-    "t15": "Enter your Gmail address at the top and tick the privacy box.",
-    "t16": "Right after",
+    "t15": "Enter the email of your Google account at the top and tick the privacy box.",
+    "t16": "A few minutes later",
     "t17": "Get the email",
-    "t18": "Follow the email, it takes about two minutes: join the Google Group, tap “Become a tester” and get the app from the Play Store.",
+    "t18": "Follow the email, it takes about two minutes: join the Google Group, tap “Become a tester” and get the app from the Play Store. The group only unlocks the test for you.",
     "t19": "Days 1 to 14",
     "t20": "Keep it installed",
     "t21": "Learn a few words now and then. And keep going afterwards if you like.",
@@ -117,7 +127,7 @@
     "t26": "What is inside the app?",
     "t28": "3,000 to 4,900 core words per language. You learn offline, with no account and no tracking.",
     "t37": "Questions before you join",
-    "t38": "Why a Gmail address?",
+    "t38": "Why the email of my Google account?",
     "t39": "Google unlocks tests for Google accounts. Use the address from your Play Store.",
     "t40": "Which phone do I need?",
     "t41": "An Android phone with version 8 or newer. Nimby isn’t on iPhone yet.",
@@ -140,6 +150,9 @@
     de: {
       title: 'Nimby – Der Vokabeltrainer: jetzt testen',
       invalid: 'Die Adresse ist unvollständig. Schreib sie so: name@gmail.com.',
+      empty: 'Trag hier die E-Mail deines Google-Kontos ein.',
+      copied: 'Link kopiert',
+      shareText: 'Hilf Nimby in den Play Store: 14 Tage eine neue Vokabel-App für Android testen.',
       consent: 'Setz bitte den Haken, damit ich deine Adresse speichern darf.',
       offline: 'Nichts gesendet: Das Formular ist noch nicht verbunden.',
       sending: 'Wird gesendet…',
@@ -155,6 +168,9 @@
     en: {
       title: 'Nimby – the vocabulary trainer: test it now',
       invalid: 'That address looks incomplete. Write it as name@gmail.com.',
+      empty: 'Enter the email of your Google account here.',
+      copied: 'Link copied',
+      shareText: 'Help Nimby into the Play Store: test a new vocabulary app for Android for 14 days.',
       consent: 'Please tick the box so I may store your address.',
       offline: 'Nothing was sent: this form is not connected yet.',
       sending: 'Sending…',
@@ -187,6 +203,7 @@
     try { localStorage.setItem('nimby-lang', lang); } catch {}
     fixSpotsWord();
     renderDone();
+    if (typeof rerenderErrors === 'function') rerenderErrors();
   }
   function fixSpotsWord() {
     const c = document.querySelector('[data-spots-count]'), w = document.querySelector('[data-spots-word]');
@@ -203,6 +220,20 @@
     if (html) ids.push(box.id);
     input.setAttribute('aria-describedby', ids.join(' '));
   };
+  // Errors remember their message key, so a language switch can say them again in the new language.
+  const msg = (key, arg) => { const m = t(key); return typeof m === 'function' ? m(arg) : m; };
+  const errKey = (input, box, key, arg) => { box.dataset.key = key || ''; box.dataset.arg = arg || ''; fieldError(input, box, key ? msg(key, arg) : ''); };
+  let lastWhy = '', lastAddr = '';
+  function renderStatus() {
+    if (!lastWhy) { say(''); return; }
+    say(t(lastWhy) + (lastWhy !== 'limit' ? ' ' + t('mail') : ''), true);
+    const m = status.querySelector('[data-mailto]');
+    if (m) m.href = 'mailto:youligo.contact@proton.me?subject=' + encodeURIComponent('Nimby-Tester') + '&body=' + encodeURIComponent((lang === 'en' ? 'Please add me as a tester: ' : 'Bitte trag mich als Tester ein: ') + lastAddr);
+  }
+  function rerenderErrors() {
+    [emailErr, consentErr].forEach((box) => { if (!box.hidden && box.dataset.key) box.innerHTML = msg(box.dataset.key, box.dataset.arg); });
+    renderStatus();
+  }
   const looksValid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const TYPOS = /^(gmial|gmal|gmai|gamil|gnail|gmaill|gmail?|gemail|g-mail|gmaul|gimail)\.(com|co|con|cm|om|de|cpm|vom)$|^gmail\.(co|con|cm|om|cpm|vom|comm|de)$/;
   let warned = '', failures = 0;
@@ -220,7 +251,7 @@
   consent.addEventListener('change', () => { if (consent.checked) fieldError(consent, consentErr, ''); });
   emailErr.addEventListener('click', (e) => {
     if (!e.target.closest('[data-fix]')) return;
-    email.value = emailErr.dataset.fix; warned = email.value;
+    email.value = emailErr.dataset.fix; warned = email.value; mascot.classList.toggle('is-happy', looksValid(email.value));
     emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); email.focus();
   });
 
@@ -228,25 +259,26 @@
     e.preventDefault();
     const v = email.value.trim();
     emailErr.classList.remove('is-warn');
-    if (!looksValid(v)) { fieldError(email, emailErr, t('invalid')); email.focus(); return; }
+    if (!v) { errKey(email, emailErr, 'empty'); email.focus(); return; }
+    if (!looksValid(v)) { errKey(email, emailErr, 'invalid'); email.focus(); return; }
     const dc = domainCheck(v);
     if (dc && warned !== v) {
       warned = v;
       emailErr.classList.add('is-warn');
-      if (dc.typo) { emailErr.dataset.fix = dc.typo; fieldError(email, emailErr, t('typo')(dc.typo)); }
-      else fieldError(email, emailErr, t('other'));
+      if (dc.typo) { emailErr.dataset.fix = dc.typo; errKey(email, emailErr, 'typo', dc.typo); }
+      else errKey(email, emailErr, 'other');
       email.focus(); return;
     }
     fieldError(email, emailErr, '');
-    if (!consent.checked) { fieldError(consent, consentErr, t('consent')); consent.focus(); return; }
+    if (!consent.checked) { errKey(consent, consentErr, 'consent'); consent.focus(); return; }
     fieldError(consent, consentErr, '');
-    if (!form.dataset.endpoint) { say(t('offline'), true); return; }
+    if (!form.dataset.endpoint) { lastWhy = ''; say(t('offline'), true); return; }
 
     button.setAttribute('aria-busy', 'true');
     button.disabled = true;
     const label = button.textContent;
     button.textContent = t('sending');
-    say('');
+    lastWhy = ''; say('');
     try {
       if (navigator.onLine === false) throw new Error('net');
       let res;
@@ -259,16 +291,18 @@
       await flyPlane(email, mascot);           // the address folds into a paper plane and flies to Nimby
       mascot.classList.add('is-happy');
       hop();
-      await swap(() => { form.hidden = true; done.hidden = false; });   // the card turns into the thank-you card
+      mascot.classList.remove('is-worried');
+      const formH = form.offsetHeight;
+      await swap(() => { form.hidden = true; done.hidden = false; if (matchMedia('(min-width: 60rem)').matches) done.style.minHeight = formH + 'px'; });   // the card turns into the thank-you card
       done.focus({ preventScroll: true });
       setTimeout(() => openThanks(v), still ? 0 : 650);
       if (typeof data.count === 'number') showCount(data.count);
     } catch (err) {
       failures += 1;
-      const why = err.message === 'limit' ? 'limit' : err.message === 'net' ? 'net' : 'failed';
-      say(t(why) + (why !== 'limit' ? ' ' + t('mail') : ''), true);
-      const m = status.querySelector('[data-mailto]');
-      if (m) m.href = 'mailto:youligo.contact@proton.me?subject=' + encodeURIComponent('Nimby-Tester') + '&body=' + encodeURIComponent((lang === 'en' ? 'Please add me as a tester: ' : 'Bitte trag mich als Tester ein: ') + v);
+      lastWhy = err.message === 'limit' ? 'limit' : err.message === 'net' ? 'net' : 'failed';
+      lastAddr = v;
+      renderStatus();
+      mascot.classList.remove('is-happy'); mascot.classList.add('is-worried');   // Nimby does not smile at a failure
       button.disabled = false;
       button.removeAttribute('aria-busy');
       button.textContent = label;
@@ -315,6 +349,21 @@
     void fold;
     return trip.finished.then(() => { fly.remove(); from.style.color = ''; }, () => { fly.remove(); from.style.color = ''; });
   }
+  // After signing up: share the page with someone who has an Android phone, or start over with another address.
+  const SHARE_URL = 'https://youligo-vokabeltrainer.github.io/Vokabeltrainer_become_tester/';
+  const shareBtn = done.querySelector('[data-share]'), againBtn = done.querySelector('[data-again]');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const data = { title: t('title'), text: t('shareText'), url: SHARE_URL };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(SHARE_URL); } catch { const ta = document.createElement('textarea'); ta.value = SHARE_URL; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); }
+    const label = shareBtn.textContent; shareBtn.textContent = t('copied');
+    setTimeout(() => { shareBtn.textContent = label; }, 2200);
+  });
+  if (againBtn) againBtn.addEventListener('click', () => swap(() => {
+    done.hidden = true; done.style.minHeight = ''; form.hidden = false; doneState = '';
+    const b = form.querySelector('.signup__send'); b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = (lang === 'en' ? EN : DE).t6;
+    email.select(); email.focus();
+  }));
   function renderDone() {
     if (!doneState) return;
     const doneText = done.querySelector('[data-i18n-done]');
@@ -514,7 +563,7 @@
   // Preview only: open the page with #vorschau to see the window without a backend.
   if (!ENDPOINT && location.hash === '#vorschau') setTimeout(() => openThanks('name@gmail.com'), 600);
 
-  document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { swap(() => { setLang(b.dataset.lang); say(''); followLang(); }); }));
+  document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { swap(() => { setLang(b.dataset.lang); followLang(); }); }));
   let saved = null;
   try { saved = localStorage.getItem('nimby-lang'); } catch {}
   const asked = (location.search.match(/[?&]lang=(de|en)/) || location.hash.match(/^#(de|en)$/) || [])[1];

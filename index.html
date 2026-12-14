@@ -73,7 +73,7 @@
           </g></g></g>
           <path class="n-mouth n-mouth--calm" d="M216.6,310.6 Q254,348 291.4,310.6"/>
           <path class="n-mouth n-mouth--happy" d="M206,302 Q254,372 302,302"/>
-        </svg><button class="mascot-hit" type="button" data-greet aria-label="Nimby grüßt dich" data-i18n-aria="Nimby says hello"></button><p class="say" role="status" aria-live="polite" hidden><b data-say-word></b><span data-say-lang></span></p></div>
+        </svg><button class="mascot-hit" type="button" tabindex="-1" data-greet aria-label="Nimby grüßt dich" data-i18n-aria="Nimby says hello"></button><p class="say" role="status" aria-live="polite" hidden><b data-say-word></b><span data-say-lang></span></p></div>
 
         <div class="card signup">
           <form class="signup__form" data-endpoint="" novalidate>
@@ -84,20 +84,31 @@
             </div>
             <p class="field-error" id="email-error" hidden></p>
             <p class="signup__tip" id="email-tip" data-i18n="t7b">Wichtig: Nimm dieselbe Adresse, mit der du im Play Store angemeldet bist (meist @gmail.com).</p>
-            <p class="field-note" id="email-note" data-i18n="t7">Dorthin schicken wir dir die Anleitung mit dem Download-Link.</p>
+            <p class="field-note" id="email-note" data-i18n="t7">Dorthin schicke ich dir die Anleitung mit dem Download-Link.</p>
             <div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <label class="check">
               <input type="checkbox" name="consent" value="ja" required aria-describedby="consent-error">
-              <span data-i18n="t8">Meine Adresse darf für den Test gespeichert werden. <a href="rechtliches.html#datenschutz">Datenschutz</a></span>
+              <span data-i18n="t8">Meine Adresse darf für den Test gespeichert werden. <a href="rechtliches.html#datenschutz" target="_blank" rel="noopener">Datenschutz</a></span>
             </label>
             <p class="field-error" id="consent-error" hidden></p>
             <button class="btn btn--primary signup__send" type="submit" data-i18n="t6">Ich teste mit</button>
-            <p class="field-note signup__req" data-i18n="t7c">Du brauchst ein Android-Handy ab Version 8. Nachsehen kannst du das unter Einstellungen › Über das Telefon.</p>
             <p class="signup__status" role="status" aria-live="polite"></p>
+            <p class="field-note signup__next" data-i18n="t7d">Danach: Mail öffnen, der Google-Gruppe beitreten, App laden. Das dauert etwa zwei Minuten.</p>
+            <p class="field-note signup__req" data-i18n="t7c">Du brauchst ein Android-Handy ab Version 8. Nachsehen kannst du das unter Einstellungen › Über das Telefon.</p>
           </form>
           <div class="signup__done" tabindex="-1" hidden>
             <h2 class="signup__title" data-i18n="t9">Danke, du bist dabei.</h2>
             <p class="signup__done-text" data-i18n-done>Die Mail mit der Anleitung für die weiteren Schritte ist unterwegs an <b></b>. Schau auch in deinem Spam-Ordner nach.</p>
+            <ol class="done__steps">
+              <li data-i18n="td1">Mail öffnen und dem Link folgen</li>
+              <li data-i18n="td2">Der Google-Gruppe beitreten und „Tester werden“ antippen</li>
+              <li data-i18n="td3">Die App 14 Tage am Stück installiert lassen</li>
+            </ol>
+            <div class="done__share">
+              <p data-i18n="td4">Kennst du jemanden mit Android-Handy? Jeder weitere Tester hilft Nimby.</p>
+              <button type="button" class="btn btn--primary" data-share data-i18n="td5">Link teilen</button>
+            </div>
+            <button type="button" class="link-btn done__again" data-again data-i18n="td6">Andere Adresse eintragen</button>
           </div>
         </div>
       </div>
@@ -192,8 +203,8 @@
     </div>
     <div class="container">
       <ol class="days__list" aria-label="Deine zwei Wochen mit Nimby" data-i18n-aria="Your two weeks with Nimby">
-        <li class="tile" data-reveal style="--i:1"><span class="tile__when" data-i18n="t13">Heute</span><h3 data-i18n="t14">E-Mail eintragen</h3><p data-i18n="t15">Gib oben deine Gmail-Adresse ein und setz den Haken beim Datenschutz.</p></li>
-        <li class="tile" data-reveal style="--i:2"><span class="tile__when" data-i18n="t16">Gleich danach</span><h3 data-i18n="t17">Mail bekommen</h3><p data-i18n="t18">Folge der Mail, das dauert etwa zwei Minuten: der Google-Gruppe beitreten, „Tester werden“ antippen und die App im Play Store laden.</p></li>
+        <li class="tile" data-reveal style="--i:1"><span class="tile__when" data-i18n="t13">Heute</span><h3 data-i18n="t14">E-Mail eintragen</h3><p data-i18n="t15">Gib oben die E-Mail deines Google-Kontos ein und setz den Haken beim Datenschutz.</p></li>
+        <li class="tile" data-reveal style="--i:2"><span class="tile__when" data-i18n="t16">Nach ein paar Minuten</span><h3 data-i18n="t17">Mail bekommen</h3><p data-i18n="t18">Folge der Mail, das dauert etwa zwei Minuten: der Google-Gruppe beitreten, „Tester werden“ antippen und die App im Play Store laden. Die Gruppe dient nur der Freischaltung für den Test.</p></li>
         <li class="tile" data-reveal style="--i:3"><span class="tile__when" data-i18n="t19">Tag 1 bis 14</span><h3 data-i18n="t20">Installiert lassen</h3><p data-i18n="t21">Ab und zu ein paar Wörter lernen. Gerne auch danach weiter.</p></li>
         <li class="tile" data-reveal style="--i:4"><span class="tile__when" data-i18n="t22">Danach</span><h3 data-i18n="t23">Sag, wie es war</h3><p data-i18n="t24">Antworte einfach auf meine Mail. Jede Rückmeldung zählt.</p></li>
       </ol>
@@ -214,14 +225,16 @@
       </div>
       <figure class="map" data-reveal style="--i:1">
         <div class="map__crop"><div class="map__stage" data-sprachkarte role="img" aria-label="Weltkarte: Die Länder mit einer Sprache aus der App leuchten." data-i18n-aria="World map: the countries with a language from the app light up."></div></div>
-        <figcaption class="map__cap"><span class="map__hint" data-i18n="tk1">Zeig oder tippe auf ein Land. Die leuchtenden Länder sprechen eine Sprache aus der App.</span><span class="map__read" data-sprachkarte-read aria-live="polite"></span></figcaption>
+        <figcaption class="map__cap"><span class="map__hint"><span class="hint--fine" data-i18n="tk1">Zeig oder tippe auf ein Land. Die leuchtenden Länder sprechen eine Sprache aus der App.</span><span class="hint--touch" data-i18n="tk2">Die leuchtenden Länder sprechen eine Sprache aus der App.</span></span><span class="map__read" data-sprachkarte-read aria-live="polite"></span></figcaption>
       </figure>
       <div data-reveal style="--i:2" role="tabpanel" id="panel-de" aria-labelledby="tab-de" class="langs__panel">
+        <p class="langs__count" data-i18n="tl1">11 Sprachen zum Lernen aus dem Deutschen</p>
         <ul class="langs__list" lang="de">
           <li>Englisch</li><li>Französisch</li><li>Spanisch</li><li>Italienisch</li><li>Portugiesisch</li><li>Niederländisch</li><li>Schwedisch</li><li>Polnisch</li><li>Tschechisch</li><li>Russisch</li><li>Griechisch</li>
         </ul>
       </div>
       <div role="tabpanel" id="panel-en" aria-labelledby="tab-en" class="langs__panel" data-js-hidden>
+        <p class="langs__count" data-i18n="tl2">13 Sprachen zum Lernen aus dem Englischen</p>
         <ul class="langs__list" lang="en">
           <li>German</li><li>French</li><li>Spanish</li><li>Italian</li><li>Portuguese</li><li>Dutch</li><li>Swedish</li><li>Finnish</li><li>Polish</li><li>Czech</li><li>Romanian</li><li>Russian</li><li>Greek</li>
         </ul>
@@ -236,7 +249,7 @@
       <h2 data-reveal id="faq-h" data-i18n="t37">Fragen vor dem Mitmachen</h2>
       <div class="faq__list" data-reveal style="--i:2">
         <details>
-          <summary><h3 data-i18n="t38">Warum eine Gmail-Adresse?</h3></summary>
+          <summary><h3 data-i18n="t38">Warum die E-Mail meines Google-Kontos?</h3></summary>
           <div class="faq__a"><p data-i18n="t39">Google gibt Tests für Google-Konten frei. Nimm die Adresse aus deinem Play Store.</p></div>
         </details>
         <details>
