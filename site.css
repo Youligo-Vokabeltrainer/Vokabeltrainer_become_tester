@@ -719,3 +719,20 @@ body { font-weight: 500; }
 /* Long German compounds in narrow columns hyphenate instead of leaving ragged gaps. */
 @media (max-width: 40rem) { p, .lead { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; } }
 .nobr { white-space: nowrap; }
+
+/* ---- quieter (Julian 2026-12-14): the 12 band only ---- */
+/* A smaller figure, the four steps as a flat line-separated row instead of filled purple cards. */
+.figure { font-size: clamp(7rem, 13vw, 12rem); }
+.days__list { gap: var(--space-xl); }
+.tile { background: none; border-radius: 0; padding: var(--space-lg) 0 0; border-top: var(--rule-hair) solid var(--color-rule); gap: var(--space-xs); }
+.tile__when { order: -1; font: 700 var(--text-sm)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-accent); padding-bottom: 0; }
+.tile h3 { font-size: var(--text-xl); }
+.tile p { color: var(--color-muted); }
+/* Gentle fades instead of fly-ins; no Nimby sailing across, no spinning 12. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    .rule__fly { display: none; }
+    .rule .figure, .rule__text, .days__list .tile { animation-name: quiet-rise; }
+  }
+}
+@keyframes quiet-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
