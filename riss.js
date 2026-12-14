@@ -1,5 +1,5 @@
-// Der weiße Riss in der Startfläche: ein gezackter Streifen von links unten nach rechts oben,
-// zwischen Überschrift und Anmeldekarte gelegt, mit Wörtern aus den Sprachen der App.
+// Der dezente Riss in der Startfläche: schlängelt sich von links unten nach rechts oben zwischen
+// Überschrift und Anmeldekarte, mit Papierkanten und leisen Wörtern aus den Sprachen der App.
 (() => {
   const svg = document.querySelector('[data-tear]');
   if (!svg) return;
@@ -36,34 +36,50 @@
     }
     if (!best || best.gap < 70) return;
     const { ux, uy, nx, ny } = best;
-    const half = Math.max(34, Math.min(92, best.gap / 2 - 10));
-    // Start beyond the left or bottom edge so the strip crosses the whole hero.
-    const len = Math.hypot(W, Ht) * 2;
+    // A narrow, quiet tear: it opens a little in the middle and closes towards the corners.
+    const half = Math.max(12, Math.min(26, best.gap / 7));
+    const amp = Math.max(0, Math.min(64, best.gap / 2 - half - 12));
+    const len = Math.hypot(W, Ht) * 1.6;
     const c0 = [nx * best.mid - ux * len / 2, ny * best.mid - uy * len / 2];
     const centre = [W / 2, Ht / 2];
     const tc = (centre[0] - c0[0]) * ux + (centre[1] - c0[1]) * uy;
     c0[0] += ux * (tc - len / 2); c0[1] += uy * (tc - len / 2);
     svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
 
-    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const edge = (sign) => { const pts = []; for (let t = 0, i = 0; t <= len; t += 14 + rnd() * 16, i++) {
-      const off = sign * (half + (i % 2 ? 1 : -1) * (6 + rnd() * 12));
-      pts.push([c0[0] + ux * t + nx * off, c0[1] + uy * t + ny * off]); } return pts; };
-    const pts = edge(-1).concat(edge(1).reverse());
+    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    // Smooth noise from a few sines with random phases: no zigzag, an uneven paper edge.
+    const wave = (k) => { const ph = [rnd(), rnd(), rnd(), rnd()].map((v) => v * 6.283);
+      return (t) => (Math.sin(t / 61 + ph[0]) * 0.5 + Math.sin(t / 23 + ph[1]) * 0.3 + Math.sin(t / 9 + ph[2]) * 0.14 + Math.sin(t / 3.7 + ph[3]) * 0.06) * k; };
+    const wa = wave(1), wb = wave(1);
+    // The spine winds: two gentle bends between the corners.
+    const spine = (t) => { const off = amp * Math.sin((t - tc) / 150) + wa(t) * 3;
+      return [c0[0] + ux * t + nx * off, c0[1] + uy * t + ny * off]; };
+    const open = (t) => { const m = 1 - Math.min(1, Math.abs(t - tc) / (len * 0.42)); return half * (0.35 + 0.65 * Math.sqrt(Math.max(0, m))); };
+    const side = (sign, w) => { const pts = []; for (let t = 0; t <= len; t += 3) {
+      const [x, y] = spine(t), [x2, y2] = spine(t + 1); const dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy) || 1;
+      const o = sign * (open(t) + w(t) * 5 + (rnd() - 0.5) * 1.4);
+      pts.push([x - dy / l * o, y + dx / l * o]); } return pts; };
+    const pts = side(-1, wa).concat(side(1, wb).reverse());
     const d = 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z';
-    const clip = el('clipPath', { id: 'tear-clip' }, el('defs', {}, svg));
+    const sp = []; for (let t = 0; t <= len; t += 6) sp.push(spine(t));
+    const ds = 'M' + sp.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L');
+
+    const defs = el('defs', {}, svg);
+    const f = el('filter', { id: 'tear-fray', x: '-5%', y: '-5%', width: '110%', height: '110%' }, defs);
+    el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.9', numOctaves: '2', seed: '3', result: 'n' }, f);
+    el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: '3.5', result: 'd' }, f);
+    el('feGaussianBlur', { in: 'd', stdDeviation: '0.7' }, f);
+    const clip = el('clipPath', { id: 'tear-clip' }, defs);
     el('path', { d }, clip);
+    el('path', { id: 'tear-spine', d: ds }, defs);
     el('path', { d, class: 'tear__edge' }, svg);
-    el('path', { d, class: 'tear__paper' }, svg);
-    const g = el('g', { 'clip-path': 'url(#tear-clip)' }, svg);
-    const ang = Math.atan2(uy, ux) * 180 / Math.PI;
-    const size = Math.round(half * 0.36);
-    ROWS.forEach((words, r) => {
-      const off = (r ? 0.55 : -0.2) * half;
-      const x = c0[0] + nx * off, y = c0[1] + ny * off;
-      const t = el('text', { x, y, class: 'tear__w' + (r + 1), transform: `rotate(${ang} ${x} ${y})`, 'font-size': size }, g);
-      t.textContent = words.concat(words, words).join('  ');
-    });
+    el('path', { d, class: 'tear__paper', filter: 'url(#tear-fray)' }, svg);
+    const g = el('g', { 'clip-path': 'url(#tear-clip)', class: 'tear__words' }, svg);
+    const size = Math.round(Math.max(11, half * 0.62));
+    const t = el('text', { 'font-size': size, dy: size * 0.34 }, g);
+    const tp = el('textPath', { href: '#tear-spine', startOffset: tc - len * 0.36 }, t);
+    const words = ROWS[0].flatMap((w, i) => [w, ROWS[1][i]]);
+    words.forEach((w, i) => { const s = el('tspan', { class: 'tear__w' + (i % 2 + 1) }, tp); s.textContent = w + '   '; });
   }
   const run = () => requestAnimationFrame(draw);
   addEventListener('resize', run);

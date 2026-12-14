@@ -435,9 +435,11 @@ html[lang="en"] .store img[lang="en"] { display: block; }
 .hero { position: relative; overflow: clip; isolation: isolate; }
 .hero__grid { position: relative; z-index: var(--z-base); }
 .tear { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.tear { opacity: 0.82; }
 .tear__paper { fill: var(--color-card); }
-.tear__edge { fill: var(--brand-3); transform: translate(0, 7px); }
-.tear text { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
+.tear__edge { fill: var(--brand-3); opacity: 0.55; transform: translate(0, 4px); filter: blur(3px); }
+.tear text { font-family: var(--font-body); font-weight: 600; }
+.tear__words { opacity: 0.6; }
 .tear__w1 { fill: var(--brand-1); }
 .tear__w2 { fill: var(--color-accent-2); }
 @media (max-width: 60rem) { .tear { display: none; } }
