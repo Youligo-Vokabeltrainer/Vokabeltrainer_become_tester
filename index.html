@@ -33,7 +33,6 @@
   </symbol>
 </svg>
 
-<div class="spine" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i18n="tskip">Zum Inhalt</a>
 
 <header class="nav">
@@ -116,7 +115,6 @@
       </div>
       <div class="show" data-show>
         <div class="show__stage">
-          <div class="show__glow" aria-hidden="true"></div>
           <div class="phone" role="img" aria-label="Nimby auf dem Handy: Sprachpakete, Karten, Quiz, Situationen und Statistik" data-i18n-aria="Nimby on a phone: language packs, cards, quiz, situations and statistics">
             <div class="phone__screen" aria-hidden="true">
               <section class="scr scr--packs is-on" data-scr="0">
@@ -193,15 +191,8 @@
         <p class="lead" data-i18n="t11">Mindestens so viele Tester verlangt Google, bevor eine neue App in den Play Store darf. Jeder, der mitmacht, bringt Nimby einen Schritt näher.</p>
       </div>
     </div>
-    </div>
-  </section>
-
-  <!-- The 14 days as a timetable -->
-  <section class="pin is-light is-peach days" aria-labelledby="days-h">
-  <div class="pin__pane">
     <div class="container">
-      <h2 data-reveal id="days-h" data-i18n="t12">Deine zwei Wochen mit Nimby</h2>
-      <ol class="days__list">
+      <ol class="days__list" aria-label="Deine zwei Wochen mit Nimby" data-i18n-aria="Your two weeks with Nimby">
         <li class="tile" data-reveal style="--i:1"><span class="tile__when" data-i18n="t13">Heute</span><h3 data-i18n="t14">E-Mail eintragen</h3><p data-i18n="t15">Gib oben deine Gmail-Adresse ein und setz den Haken beim Datenschutz.</p></li>
         <li class="tile" data-reveal style="--i:2"><span class="tile__when" data-i18n="t16">Gleich danach</span><h3 data-i18n="t17">Mail bekommen</h3><p data-i18n="t18">Folge der Mail, das dauert etwa zwei Minuten: der Google-Gruppe beitreten, „Tester werden“ antippen und die App im Play Store laden.</p></li>
         <li class="tile" data-reveal style="--i:3"><span class="tile__when" data-i18n="t19">Tag 1 bis 14</span><h3 data-i18n="t20">Installiert lassen</h3><p data-i18n="t21">Ab und zu ein paar Wörter lernen. Gerne auch danach weiter.</p></li>
@@ -240,28 +231,6 @@
     </div>
   </section>
 
-  <!-- What is inside the app, beside a screenshot slot -->
-  <section class="pin is-light is-lav inside" aria-labelledby="inside-h">
-  <div class="pin__pane">
-    <div class="container inside__grid">
-      <div data-reveal data-from="left">
-        <h2 id="inside-h" data-i18n="t26">Was in Nimby steckt</h2>
-        <table class="facts">
-          <tbody>
-            <tr><th scope="row" data-i18n="t27">Wörter</th><td data-i18n="t28">3.000 bis 4.900 Grundwörter je Sprache</td></tr>
-            <tr><th scope="row" data-i18n="t31">Internet</th><td data-i18n="t32">Gelernt wird offline</td></tr>
-            <tr><th scope="row" data-i18n="t33">Konto</th><td data-i18n="t34">Keins nötig, kein Tracking</td></tr>
-            <tr><th scope="row" data-i18n="t35">Sprachen</th><td data-i18n="t36">24 Sprachpakete, von Deutsch oder Englisch aus</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <figure data-reveal data-from="right" style="--i:3" class="shot" data-slot="screenshot" data-kind="product" data-alt="Nimby auf dem Handy: eine Vokabelkarte">
-        <svg class="shot__stand" aria-hidden="true" data-keep><use href="#nimby"/></svg>
-      </figure>
-    </div>
-    </div>
-  </section>
-
   <!-- Questions -->
   <section class="is-light faq" id="fragen" aria-labelledby="faq-h">
     <div class="container faq__grid">
@@ -274,6 +243,10 @@
         <details>
           <summary><h3 data-i18n="t40">Welches Handy brauche ich?</h3></summary>
           <div class="faq__a"><p data-i18n="t41">Ein Android-Handy ab Version 8. Für iPhones gibt es Nimby noch nicht.</p></div>
+        </details>
+        <details>
+          <summary><h3 data-i18n="t26">Was steckt in der App?</h3></summary>
+          <div class="faq__a"><p data-i18n="t28">3.000 bis 4.900 Grundwörter je Sprache. Gelernt wird offline, ohne Konto und ohne Tracking.</p></div>
         </details>
         <details>
           <summary><h3 data-i18n="t42">Kostet der Test etwas?</h3></summary>
