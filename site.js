@@ -58,6 +58,55 @@
     "t22": "Afterwards",
     "t23": "Tell me how it went",
     "t24": "Just reply to the email. Every bit of feedback counts.",
+    "pn1": "Home",
+    "pn2": "Learn",
+    "pn3": "Words",
+    "pn4": "Statistics",
+    "pt1": "Cards",
+    "pt2": "Quiz",
+    "pt3": "Situations",
+    "pf1": "sorgfältig",
+    "pf2": "/ˈzɔʁkfɛltɪç/",
+    "pf3": "adjective",
+    "pf4": "Listen",
+    "pf5": "widerwillig",
+    "pf6": "/ˈviːdɐvɪlɪç/",
+    "pf7": "meticulous, careful, thorough",
+    "pf8": "<em>Sie arbeitet sehr sorgfältig.</em>She works very carefully.",
+    "pf9": "Easy",
+    "pf10": "Hard &larr; Swipe &rarr; Easy",
+    "pq0": "What does this mean …",
+    "pq1": "widerwillig",
+    "pq2": "/ˈviːdɐvɪlɪç/",
+    "pq3": "reluctant, unwilling, grudging",
+    "pq4": "reliable, dependable",
+    "pq5": "exhausted, weary",
+    "pq6": "curious, inquisitive",
+    "pq7": "Next",
+    "psk": "40 cards",
+    "pw0": "Learned this week",
+    "pw1": "Daily goal: 20",
+    "pw2": "New",
+    "pw3": "Learning",
+    "pw4": "Known",
+    "pw5": "Daily goal",
+    "ps0": "Work and applications",
+    "ps1": "Doctor and emergencies",
+    "ps2": "Paperwork",
+    "ps3": "Shopping",
+    "ps4": "Bank and money",
+    "ps5": "Restaurant",
+    "ps6": "Getting to know people",
+    "ps7": "University",
+    "ps8": "Accommodation",
+    "ps9": "Travel and transport",
+    "pd0": "Tue",
+    "pd1": "Wed",
+    "pd2": "Thu",
+    "pd3": "Fri",
+    "pd4": "Sat",
+    "pd5": "Sun",
+    "pd6": "Mon",
     "tk1": "Point at a country. The ones that light up speak a language from the app.",
     "t25": "24 language packs to try",
     "t26": "What’s inside Nimby",
@@ -84,7 +133,7 @@
     "t47": "Yes. But Google only counts 14 days in a row.",
     "t48": "Join in, every bit of support counts.",
     "t49": "Sign up",
-    "t50": "<b>Nimby</b> is a vocabulary app for Android by Youligo. The dictionaries come from Wiktionary (CC BY-SA 4.0).",
+    "t50": "<b>Nimby</b> is a vocabulary app for Android by Youligo.",
     "t51": "Legal notice",
     "tfoot": "Privacy",
     "tskip": "Skip to content",
@@ -271,6 +320,8 @@
     thumb.style.transform = 'translate(' + on.offsetLeft + 'px, ' + (on.offsetTop - 4) + 'px)';
   };
   tabs.forEach((t) => t.addEventListener('click', moveThumb));
+  // The page language picks the matching list: the English page starts on "I speak English".
+  const followLang = () => { select(tabs[document.documentElement.lang === 'en' ? 1 : 0]); moveThumb(); };
   tabs.forEach((t) => t.addEventListener('keyup', moveThumb));
   addEventListener('resize', moveThumb);
   document.fonts && document.fonts.ready.then(moveThumb);
@@ -305,20 +356,54 @@
     thanks.querySelector('button').focus();
   }
   thanks.addEventListener('click', (e) => { if (e.target === thanks) thanks.close(); });   // click on the backdrop closes
+  // "Was ist Nimby": the phone shows the screen of the step nearest the middle of the window.
+  const show = document.querySelector('[data-show]');
+  if (show) {
+    const steps = [...show.querySelectorAll('.show__step')];
+    const screens = [...show.querySelectorAll('.scr')];
+    let cur = -1;
+    const countTo = (scr) => scr.querySelectorAll('[data-to]').forEach((b) => {
+      const to = Number(b.dataset.to);
+      if (still) { b.textContent = to; return; }
+      const t0 = performance.now();
+      const tick = (now) => { const k = Math.min(1, (now - t0) / 1400); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    const pick = () => {
+      const line = innerHeight * (matchMedia('(max-width: 60rem)').matches ? 0.78 : 0.5);
+      let best = 0, bd = Infinity;
+      steps.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs((r.top + r.bottom) / 2 - line); if (d < bd) { bd = d; best = i; } });
+      if (best === cur) return;
+      cur = best;
+      steps.forEach((s, i) => s.classList.toggle('is-on', i === best));
+      screens.forEach((s, i) => {
+        const on = i === best;
+        if (on && !s.classList.contains('is-on')) { s.classList.remove('is-on'); void s.offsetWidth; }
+        s.classList.toggle('is-on', on);
+      });
+      if (screens[best]) countTo(screens[best]);
+    };
+    let queued = false;
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } }, { passive: true });
+    addEventListener('resize', pick);
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show.classList.add('is-near'); }), { rootMargin: '0px 0px -15% 0px' }).observe(show);
+    pick();
+  }
+
   // Preview only: open the page with #vorschau to see the window without a backend.
   if (!ENDPOINT && location.hash === '#vorschau') setTimeout(() => openThanks('name@gmail.com'), 600);
 
-  document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); say(''); moveThumb(); }));
+  document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); say(''); followLang(); }));
   let saved = null;
   try { saved = localStorage.getItem('nimby-lang'); } catch {}
   const asked = (location.search.match(/[?&]lang=(de|en)/) || location.hash.match(/^#(de|en)$/) || [])[1];
   const start = asked || saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
-  if (start !== 'de') { setLang(start); moveThumb(); }
+  if (start !== 'de') { setLang(start); followLang(); }
 
   // First visit: ask which language. The choice is remembered, so the window comes once.
   const pick = document.getElementById('pick');
   if (pick && !saved && !asked && typeof pick.showModal === 'function') {
-    pick.addEventListener('close', () => { const v = pick.returnValue === 'en' || pick.returnValue === 'de' ? pick.returnValue : start; setLang(v); moveThumb(); });
+    pick.addEventListener('close', () => { const v = pick.returnValue === 'en' || pick.returnValue === 'de' ? pick.returnValue : start; setLang(v); followLang(); });
     pick.showModal();
     pick.querySelector(`button[value="${start}"]`).focus();
   }

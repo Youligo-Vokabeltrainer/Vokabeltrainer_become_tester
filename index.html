@@ -46,6 +46,7 @@
 <main id="main">
   <!-- Hero: the sign-up is the visual -->
   <section class="hero" id="top">
+    <svg class="tear" aria-hidden="true" data-tear></svg>
     <div class="container hero__grid">
       <div class="hero__text">
         <h1 data-i18n="t2">Hilf Nimby in den Play&nbsp;Store.</h1>
@@ -54,7 +55,8 @@
       </div>
 
       <div class="hero__counter" id="mitmachen">
-        <div class="mascot-wrap"><svg class="mascot" viewBox="24 76 464 300" aria-hidden="true" data-mascot>
+        <div class="mascot-wrap"><svg class="mascot" viewBox="24 76 464 314" aria-hidden="true" data-mascot>
+          <path class="n-depth" transform="translate(0 13)" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
           <path class="n-body" d="M106,370 A76,76 0 1,1 124.03,220.17 A93,93 0 0,1 293.91,145.96 A66,66 0 0,1 383.91,218.97 A76,76 0 1,1 396,370 Z"/>
           <circle class="n-cheek" cx="124.8" cy="307.2" r="27.2"/><circle class="n-cheek" cx="383.2" cy="307.2" r="27.2"/>
           <g class="n-eyes"><g class="n-look"><g class="n-blink">
@@ -98,12 +100,64 @@
         <p class="about__big" data-i18n="ta1">Ein Vokabeltrainer für Android, mit dem du die Wörter einer neuen Sprache lernst: mit Karten, Quiz und Sätzen aus dem Alltag.</p>
         <p class="lead" data-i18n="ta2">Nimby, die kleine Wolke, lernt mit dir. Die App läuft offline und braucht kein Konto.</p>
       </div>
-      <ul class="about__list">
-        <li data-reveal style="--i:1"><figure class="store"><img lang="de" src="bilder/de-karten.webp" width="540" height="960" loading="lazy" alt="Karteikarten in Nimby: ein Wort, seine Übersetzung und ein Beispielsatz"><img lang="en" src="bilder/en-karten.webp" width="540" height="960" loading="lazy" alt="Flashcards in Nimby: a word, its translation and an example sentence"></figure><h3 data-i18n="tb0">Karten</h3><p data-i18n="tb1">Lerne Vokabeln mit Karteikarten. Nimby fragt jedes Wort erneut ab, kurz bevor du es vergessen würdest.</p></li>
-        <li data-reveal style="--i:2"><figure class="store"><img lang="de" src="bilder/de-quiz.webp" width="540" height="960" loading="lazy" alt="Das Quiz in Nimby: vier Antworten zur Auswahl"><img lang="en" src="bilder/en-quiz.webp" width="540" height="960" loading="lazy" alt="The quiz in Nimby: four answers to choose from"></figure><h3 data-i18n="tb2">Quiz</h3><p data-i18n="tb3">Wähle aus mehreren Antworten die richtige Übersetzung. Schnell zwischendurch gemacht.</p></li>
-        <li data-reveal style="--i:3"><figure class="store"><img lang="de" src="bilder/de-situationen.webp" width="540" height="960" loading="lazy" alt="Die Situationen in Nimby: Themen wie Arzt, Behörden und Restaurant"><img lang="en" src="bilder/en-situationen.webp" width="540" height="960" loading="lazy" alt="Situations in Nimby: topics like doctor, paperwork and restaurant"></figure><h3 data-i18n="tb4">Situationen</h3><p data-i18n="tb5">Übe Wörter aus konkreten Alltagssituationen.</p></li>
-        <li data-reveal style="--i:4"><figure class="store"><img lang="de" src="bilder/de-statistik.webp" width="540" height="960" loading="lazy" alt="Die Statistik in Nimby: gelernte Wörter der Woche und Wortschatz nach Niveau"><img lang="en" src="bilder/en-statistik.webp" width="540" height="960" loading="lazy" alt="Statistics in Nimby: words learned this week and vocabulary by level"></figure><h3 data-i18n="tb6">Statistik</h3><p data-i18n="tb7">Sehen, wie viele Wörter du schon sicher kannst.</p></li>
-      </ul>
+      <div class="show" data-show>
+        <div class="show__stage">
+          <div class="show__glow" aria-hidden="true"></div>
+          <div class="phone" role="img" aria-label="Nimby auf dem Handy: Karten, Quiz, Situationen und Statistik" data-i18n-aria="Nimby on a phone: cards, quiz, situations and statistics">
+            <div class="phone__screen" aria-hidden="true">
+              <section class="scr scr--cards is-on" data-scr="0">
+                <div class="ph__status"><span>9:41</span><i class="ic ic--bat"></i></div><div class="ph__tabs"><span class=" is-on" data-i18n="pt1">Karten</span><span class="" data-i18n="pt2">Quiz</span><span class="" data-i18n="pt3">Situationen</span></div>
+                <div class="ph__prog"><i style="--p:.6"></i><span>18 / 30</span></div>
+                <div class="fc__deck">
+                  <div class="fc fc--next"><div class="fc__face"><b class="fc__word" data-i18n="pf5">reluctant</b><span class="fc__ipa" data-i18n="pf6">/rɪˈlʌktənt/</span></div></div>
+                  <div class="fc fc--top">
+                    <span class="fc__badge" data-i18n="pf9">Einfach</span>
+                    <div class="fc__flip">
+                      <div class="fc__face fc__front"><span class="fc__lvl">B1–B2</span><b class="fc__word" data-i18n="pf1">meticulous</b><span class="fc__ipa" data-i18n="pf2">/mɪˈtɪkjʊləs/</span><span class="fc__pos" data-i18n="pf3">Adjektiv</span><span class="fc__listen" data-i18n="pf4">Anhören</span></div>
+                      <div class="fc__face fc__back"><b class="fc__word fc__word--s" data-i18n="pf1">meticulous</b><span class="fc__tr" data-i18n="pf7">sorgfältig, minutiös, akkurat</span><span class="fc__ex" data-i18n="pf8"><em>He is meticulous about his work.</em>Er ist sehr sorgfältig bei seiner Arbeit.</span></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="ph__hint" data-i18n="pf10">Schwer &larr; Swipen &rarr; Einfach</p>
+                <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class="is-on"><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class=""><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
+              </section>
+              <section class="scr scr--quiz" data-scr="1">
+                <div class="ph__status"><span>9:41</span><i class="ic ic--bat"></i></div><div class="ph__tabs"><span class="" data-i18n="pt1">Karten</span><span class=" is-on" data-i18n="pt2">Quiz</span><span class="" data-i18n="pt3">Situationen</span></div>
+                <div class="ph__prog"><i style="--p:.53"></i><span>8 / 15</span></div>
+                <div class="qz__card"><small data-i18n="pq0">Was bedeutet …</small><b data-i18n="pq1">reluctant</b><span class="fc__ipa" data-i18n="pq2">/rɪˈlʌktənt/</span><span class="fc__listen" data-i18n="pf4">Anhören</span></div>
+                <ol class="qz__opts">
+                  <li class="qz__ok" data-i18n="pq3">widerwillig, zögernd, ungern</li>
+                  <li data-i18n="pq4">zuverlässig, verlässlich</li>
+                  <li class="qz__bad" data-i18n="pq5">erschöpft, müde, matt</li>
+                  <li data-i18n="pq6">neugierig, wissbegierig</li>
+                </ol>
+                <span class="qz__next" data-i18n="pq7">Weiter</span>
+                <i class="qz__tap"></i>
+                <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class="is-on"><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class=""><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
+              </section>
+              <section class="scr scr--sit" data-scr="2">
+                <div class="ph__status"><span>9:41</span><i class="ic ic--bat"></i></div><div class="ph__tabs"><span class="" data-i18n="pt1">Karten</span><span class="" data-i18n="pt2">Quiz</span><span class=" is-on" data-i18n="pt3">Situationen</span></div>
+                <div class="sit__view"><ul class="sit__list"><li><i class="ph__dot ph__dot--0"></i><span><b data-i18n="ps0">Arbeit und Bewerbung</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--1"></i><span><b data-i18n="ps1">Arzt und Notfall</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--2"></i><span><b data-i18n="ps2">Behörden</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--3"></i><span><b data-i18n="ps3">Einkaufen</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--4"></i><span><b data-i18n="ps4">Bank und Geld</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--0"></i><span><b data-i18n="ps5">Restaurant</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--1"></i><span><b data-i18n="ps6">Kennenlernen</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--2"></i><span><b data-i18n="ps7">Universität</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--3"></i><span><b data-i18n="ps8">Unterkunft</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li><li><i class="ph__dot ph__dot--4"></i><span><b data-i18n="ps9">Verkehr und Reisen</b><small data-i18n="psk">40 Karten</small></span><i class="ph__chev"></i></li></ul></div>
+                <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class="is-on"><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class=""><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
+              </section>
+              <section class="scr scr--stats" data-scr="3">
+                <div class="ph__status"><span>9:41</span><i class="ic ic--bat"></i></div>
+                <b class="st__title" data-i18n="pn4">Statistik</b>
+                <div class="st__card"><b data-i18n="pw0">Diese Woche gelernt</b><ol class="st__bars"><li style="--v:0.581;--n:0"><i></i><b>18</b><small data-i18n="pd0">Di</small></li><li style="--v:0.903;--n:1"><i></i><b>28</b><small data-i18n="pd1">Mi</small></li><li style="--v:0.742;--n:2"><i></i><b>23</b><small data-i18n="pd2">Do</small></li><li style="--v:0.968;--n:3"><i></i><b>30</b><small data-i18n="pd3">Fr</small></li><li style="--v:0.387;--n:4"><i></i><b>12</b><small data-i18n="pd4">Sa</small></li><li style="--v:1.000;--n:5"><i></i><b>31</b><small data-i18n="pd5">So</small></li><li style="--v:0.806;--n:6"><i></i><b>25</b><small data-i18n="pd6">Mo</small></li></ol><small data-i18n="pw1">Tagesziel: 20</small></div>
+                <div class="st__nums"><span><b data-to="2282">2282</b><small data-i18n="pw2">Neu</small></span><span class="st__mid"><b data-to="381">381</b><small data-i18n="pw3">In Arbeit</small></span><span class="st__ok"><b data-to="1100">1100</b><small data-i18n="pw4">Gelernt</small></span></div>
+                <div class="st__card st__goal"><b data-i18n="pw5">Tagesziel</b><div class="ph__prog"><i style="--p:1"></i><span>21/20</span></div></div>
+                <nav class="ph__nav"><span><i class="ic ic--home"></i><b data-i18n="pn1">Start</b></span><span class=""><i class="ic ic--learn"></i><b data-i18n="pn2">Lernen</b></span><span><i class="ic ic--book"></i><b data-i18n="pn3">Wörter</b></span><span class="is-on"><i class="ic ic--stats"></i><b data-i18n="pn4">Statistik</b></span></nav>
+              </section>
+            </div>
+          </div>
+        </div>
+        <ol class="show__steps">
+          <li class="show__step is-on" data-step="0"><h3 data-i18n="tb0">Karten</h3><p data-i18n="tb1">Lerne Vokabeln mit Karteikarten. Nimby fragt jedes Wort erneut ab, kurz bevor du es vergessen würdest.</p></li>
+          <li class="show__step" data-step="1"><h3 data-i18n="tb2">Quiz</h3><p data-i18n="tb3">Wähle aus mehreren Antworten die richtige Übersetzung. Schnell zwischendurch gemacht.</p></li>
+          <li class="show__step" data-step="2"><h3 data-i18n="tb4">Situationen</h3><p data-i18n="tb5">Übe Wörter aus konkreten Alltagssituationen.</p></li>
+          <li class="show__step" data-step="3"><h3 data-i18n="tb6">Statistik</h3><p data-i18n="tb7">Sehen, wie viele Wörter du schon sicher kannst.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -229,7 +283,7 @@
 
 <footer class="foot">
   <div class="container foot__row">
-    <p class="foot__text" data-i18n="t50"><b>Nimby – Der Vokabeltrainer</b> ist eine Vokabel-App von Youligo für Android. Die Wörterbücher stammen aus Wiktionary (CC BY-SA 4.0).</p>
+    <p class="foot__text" data-i18n="t50"><b>Nimby – Der Vokabeltrainer</b> ist eine Vokabel-App von Youligo für Android.</p>
     <p class="foot__links"><a href="rechtliches.html#impressum" data-i18n="t51">Impressum</a> <a href="rechtliches.html#datenschutz" data-i18n="tfoot">Datenschutz</a></p>
   </div>
 </footer>
@@ -263,6 +317,7 @@
 
 <script src="site.js" defer></script>
 <script src="sprachkarte.js" defer></script>
+<script src="riss.js" defer></script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
