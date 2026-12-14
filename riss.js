@@ -37,7 +37,7 @@
     if (!best || best.gap < 70) return;
     const { ux, uy, nx, ny } = best;
     // A narrow, quiet tear: it opens a little in the middle and closes towards the corners.
-    const half = Math.max(12, Math.min(26, best.gap / 7));
+    const half = Math.max(16, Math.min(34, best.gap / 5.5));
     const amp = Math.max(0, Math.min(64, best.gap / 2 - half - 12));
     const len = Math.hypot(W, Ht) * 1.6;
     const c0 = [nx * best.mid - ux * len / 2, ny * best.mid - uy * len / 2];
@@ -55,9 +55,9 @@
     const spine = (t) => { const off = amp * Math.sin((t - tc) / 150) + wa(t) * 3;
       return [c0[0] + ux * t + nx * off, c0[1] + uy * t + ny * off]; };
     const open = (t) => { const m = 1 - Math.min(1, Math.abs(t - tc) / (len * 0.42)); return half * (0.35 + 0.65 * Math.sqrt(Math.max(0, m))); };
-    const side = (sign, w) => { const pts = []; for (let t = 0; t <= len; t += 3) {
+    const side = (sign, w) => { const pts = []; for (let t = 0; t <= len; t += 4) {
       const [x, y] = spine(t), [x2, y2] = spine(t + 1); const dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy) || 1;
-      const o = sign * (open(t) + w(t) * 5 + (rnd() - 0.5) * 1.4);
+      const o = sign * (open(t) + w(t) * 6.5 + (rnd() - 0.5) * 5);
       pts.push([x - dy / l * o, y + dx / l * o]); } return pts; };
     const pts = side(-1, wa).concat(side(1, wb).reverse());
     const d = 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z';
@@ -67,7 +67,7 @@
     const defs = el('defs', {}, svg);
     const f = el('filter', { id: 'tear-fray', x: '-5%', y: '-5%', width: '110%', height: '110%' }, defs);
     el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.9', numOctaves: '2', seed: '3', result: 'n' }, f);
-    el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: '3.5', result: 'd' }, f);
+    el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: '5', result: 'd' }, f);
     el('feGaussianBlur', { in: 'd', stdDeviation: '0.7' }, f);
     const clip = el('clipPath', { id: 'tear-clip' }, defs);
     el('path', { d }, clip);
