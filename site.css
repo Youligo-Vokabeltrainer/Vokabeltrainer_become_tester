@@ -90,7 +90,7 @@
 .days { padding-block: var(--section-gap); }
 .days__list { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
 .tile { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-xl) var(--space-lg); min-height: 280px; display: flex; flex-direction: column; gap: var(--space-sm); }
-.tile__when { font: var(--display-weight) var(--text-2xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); margin-bottom: auto; padding-bottom: var(--space-xl); }
+.tile__when { font: var(--display-weight) var(--text-2xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); padding-bottom: var(--space-2xl); }
 .tile h3 { font-size: var(--text-title); }
 .tile p { color: var(--color-ink); }
 
