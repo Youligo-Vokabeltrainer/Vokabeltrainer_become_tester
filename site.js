@@ -20,7 +20,7 @@
     "tm1": "In a few minutes an email with all steps and the download link arrives at <b data-thanks-email></b>.",
     "tm2": "No email? Check your spam folder.",
     "tm3": "Got it",
-    "tm4": "<b>Important:</b> Afterwards, keep the app installed for 14 days in a row without uninstalling it, and open it a few times in between. Only then does the test count for Google.",
+    "tm4": "<b>Important:</b> Afterwards, keep the app installed for 14 days in a row without uninstalling it, and open it a few times in between. Only then does the test count for Google. Thank you so much!",
     "ta0": "What is Nimby?",
     "tb0": "Cards",
     "tb1": "Learn vocabulary with flashcards. Nimby asks each word again just before you would forget it.",
