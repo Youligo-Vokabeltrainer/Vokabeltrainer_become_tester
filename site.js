@@ -25,7 +25,7 @@
     "tb0": "Cards",
     "tb1": "Learn vocabulary with a flashcard system. Nimby asks each word again just before you would forget it.",
     "tb2": "Quiz",
-    "tb3": "Several answers, one is right. Done quickly in between.",
+    "tb3": "Pick the right translation from several answers. Done quickly in between.",
     "tb4": "Situations",
     "tb5": "Practise words in everyday scenes, not just one by one.",
     "tb6": "Statistics",
