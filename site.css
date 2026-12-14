@@ -400,7 +400,7 @@ html:not(.js) .langswitch { display: none; }
 .thanks[open]::backdrop { animation: fade-in var(--dur-long) var(--ease-out) both; }
 @keyframes thanks-in { from { opacity: 0; transform: scale(0.96) translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.thanks__nimby { width: 180px; height: auto; margin: calc(-1 * var(--space-3xl)) auto var(--space-md); animation: hop 900ms var(--ease-out) 300ms 1; }
+.thanks__nimby { width: 180px; height: auto; margin: calc(-1 * var(--space-3xl)) auto 0; animation: hop 900ms var(--ease-out) 300ms 1; }
 .thanks__title { font-size: var(--text-2xl); max-width: none; color: var(--brand-1); }
 .thanks__text { margin: var(--space-md) auto 0; color: var(--color-card-muted); max-width: 40ch; }
 .thanks__text b { color: var(--color-card-ink); }
