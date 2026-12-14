@@ -143,7 +143,7 @@
     "tfoot": "Privacy",
     "tskip": "Skip to content",
     "tspots1": "Already in:",
-    "tspots2": "of 12"
+    "tspots2": "testers"
   };
   const MSG = {
     de: {
@@ -186,6 +186,11 @@
     langField.value = lang;
     document.querySelectorAll('[data-thanks-email]').forEach((b) => { b.textContent = email.value.trim() || 'name@gmail.com'; });
     try { localStorage.setItem('nimby-lang', lang); } catch {}
+    fixSpotsWord();
+  }
+  function fixSpotsWord() {
+    const c = document.querySelector('[data-spots-count]'), w = document.querySelector('[data-spots-word]');
+    if (c && w && lang === 'en') w.textContent = c.textContent.trim() === '1' ? 'tester' : 'testers';
   }
 
   const say = (text, bad) => { status.textContent = text; status.classList.toggle('is-error', !!bad); };
@@ -287,7 +292,7 @@
 
   // Live count of testers, only when the backend answers with a real number.
   const spots = document.querySelector('[data-spots]');
-  function showCount(n) { spots.querySelector('[data-spots-count]').textContent = String(n); spots.hidden = false; }
+  function showCount(n) { spots.querySelector('[data-spots-count]').textContent = String(n); fixSpotsWord(); spots.hidden = false; }
   if (ENDPOINT) fetch(ENDPOINT).then((r) => r.json()).then((d) => { if (typeof d.count === 'number') showCount(d.count); }).catch(() => {});
 
   // Language switcher: arrow keys move between tabs; without script both lists show.
