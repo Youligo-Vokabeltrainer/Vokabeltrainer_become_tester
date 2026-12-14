@@ -23,7 +23,7 @@
     "tm4": "<b>Important:</b> Afterwards, keep the app installed for 14 days in a row without uninstalling it, and open it a few times in between. Only then does the test count for Google.",
     "ta0": "What is Nimby?",
     "tb0": "Cards",
-    "tb1": "Learn vocabulary with a flashcard system. Nimby asks each word again just before you would forget it.",
+    "tb1": "Learn vocabulary with flashcards. Nimby asks each word again just before you would forget it.",
     "tb2": "Quiz",
     "tb3": "Pick the right translation from several answers. Done quickly in between.",
     "tb4": "Situations",
