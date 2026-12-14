@@ -81,7 +81,7 @@
     "t45": "It sits in a private list only I can see. One email and I delete it. <a href=\"rechtliches.html#datenschutz\">Privacy notice</a>",
     "t46": "Can I leave early?",
     "t47": "Yes. But Google only counts 14 days in a row.",
-    "t48": "Join in, there is still room.",
+    "t48": "Join in, every bit of support counts.",
     "t49": "Sign up",
     "t50": "<b>Nimby</b> is a vocabulary app for Android by Youligo. The dictionaries come from Wiktionary (CC BY-SA 4.0).",
     "t51": "Legal notice",
