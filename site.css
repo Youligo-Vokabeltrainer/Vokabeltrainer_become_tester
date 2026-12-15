@@ -932,7 +932,8 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 }
 @media (prefers-reduced-motion: reduce) { .nav__cta { transition: none; transform: none; } }
 /* Danke-Fenster: Teilen ist der Hauptknopf, „Alles klar" schließt leise. */
-.thanks__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-sm) var(--space-lg); }
+.thanks__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
+.share-rank:not([hidden]) + .thanks__actions { margin-top: var(--space-sm); }
 .thanks__actions form { margin: 0; }
 /* Anfang: Einleitung bricht ruhig um. */
 .hero .lead { text-wrap: pretty; }
