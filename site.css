@@ -852,6 +852,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 @media (max-width: 40rem) {
   .map__crop { clip-path: none; aspect-ratio: auto; }
   .map__crop > .map__stage[data-hairline] { margin-top: 0; }
+  .map__stage[data-hairline="globus"] { aspect-ratio: 1; margin-inline: calc(-1 * var(--gutter)); }
   .map__hint .hint--fine, .map__hint .hint--touch { display: none; }
   .hint--globe { display: inline; }
 }

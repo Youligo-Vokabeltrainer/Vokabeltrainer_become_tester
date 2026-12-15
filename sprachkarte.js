@@ -855,10 +855,12 @@ function mount({ stage, svg, read }, value) {
 // Auf dem Handy: ein Globus aus Landpunkten. Wischen quer über die Kugel dreht ihn,
 // er rastet am nächsten Land mit einer App-Sprache ein.
 function mountGlobe({ stage, svg, read }, value) {
-  const { tween, tset, tval, tdone, poly, rad } = HL;
+  const { tween, tset, tval, tdone, poly, rad, reducedMotion } = HL;
   const bag = disposer();
   const RB = 60, ZC = 96, TILT = rad(23.5);
-  const C = Cam(45, 0.5, 2.1);
+  // Auf dem Handy füllt die Kugel die ganze Breite: eine quadratische Bühne.
+  svg.setAttribute("viewBox", "0 -40 400 400");
+  const C = Cam(45, 0.5, 3.12);
   fit(C, [[0, 0, ZC - RB], [0, 0, ZC + RB], [-RB, RB, ZC], [RB, -RB, ZC]], 200, 160);
   const P = proj(C);
   // Die Blickrichtung: die eine Richtung, die P nicht sieht.
@@ -901,8 +903,8 @@ function mountGlobe({ stage, svg, read }, value) {
   const [cx, cy] = P(0, 0, ZC), rs = Math.hypot(rim[0][0] - cx, rim[0][1] - cy);
 
   const span = rad(300);
-  let chosen = home, drawn = NaN, th = home.th;
-  const tw0 = tween(home.th);
+  const NONE = { k: -1 }, SPIN = 0.16;
+  let chosen = NONE, drawn = NaN, th = home.th, tw0 = null;
   function draw() {
     if (th === drawn) return;
     drawn = th;
@@ -914,22 +916,32 @@ function mountGlobe({ stage, svg, read }, value) {
       q.el.setAttribute("cx", (P(RB * w[0], RB * w[1], ZC + RB * w[2])[0]).toFixed(1));
       q.el.setAttribute("cy", (P(RB * w[0], RB * w[1], ZC + RB * w[2])[1]).toFixed(1));
       const cls = (langsOf(q.k) ? "dot" : "dot off") + (q.k === chosen.k ? " is-on" : "");
-      if (cls !== q.cls) { q.cls = cls; q.el.setAttribute("class", cls); q.el.setAttribute("r", q.k === chosen.k ? 2 : 1.25); }
+      if (cls !== q.cls) { q.cls = cls; q.el.setAttribute("class", cls); q.el.setAttribute("r", q.k === chosen.k ? 1.9 : 1.15); }
     }
   }
-  const B = register(stage, (dt, now) => { th = tval(tw0, now); draw(); return !tdone(tw0, now); });
+  // Unberührt dreht sich der Globus langsam; die Schleife schläft außerhalb des Bildschirms.
+  const B = register(stage, (dt, now) => {
+    if (tw0) { th = tval(tw0, now); draw(); return !tdone(tw0, now); }
+    if (reducedMotion()) { draw(); return false; }
+    th += SPIN * dt; draw(); return true;
+  });
   bag.add(B.unregister);
   draw();
 
   let over = null;
   function aim() {
-    let d = home;
-    if (over && Math.abs(over[1] - cy) < rs * 1.2 && Math.abs(over[0] - cx) < rs * 1.4) {
+    let d = NONE;
+    if (over && Math.abs(over[1] * 1.25 - 40 - cy) < rs * 1.2 && Math.abs(over[0] - cx) < rs * 1.4) {
       d = nearest(home.th - Math.max(-1, Math.min(1, (over[0] - cx) / rs)) * span / 2);
+      if (!tw0) home = nearest(th);
       read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
     } else read.textContent = "rest";
-    const now = performance.now(), cur = tval(tw0, now);
-    if (d !== chosen) { chosen = d; drawn = NaN; tset(tw0, cur + wrap(d.th - cur), now, 0); }
+    const now = performance.now();
+    if (d !== chosen) {
+      chosen = d; drawn = NaN;
+      if (d === NONE) tw0 = null;
+      else { const cur = tw0 ? tval(tw0, now) : th; tw0 = tween(cur); tset(tw0, cur + wrap(d.th - cur), now, 0); }
+    }
     B.wake();
   }
   stage.sprachen = (from) => { active = new Set(FROM[from] || FROM.de); detents(); chosen = null; drawn = NaN; aim(); };
