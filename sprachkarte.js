@@ -785,6 +785,11 @@ const FROM = {
 };
 let active = new Set(FROM.de);
 const LANG_EN = { Englisch: "English", Deutsch: "German", "Französisch": "French", Spanisch: "Spanish", Italienisch: "Italian", Portugiesisch: "Portuguese", "Niederländisch": "Dutch", Schwedisch: "Swedish", Finnisch: "Finnish", Polnisch: "Polish", Tschechisch: "Czech", "Rumänisch": "Romanian", Russisch: "Russian", Griechisch: "Greek" };
+// Englische Seite: Länder- und Sprachnamen auf Englisch (intern bleiben die deutschen Namen der Schlüssel).
+const NAMES_EN = ["Canada", "Greenland", "Russia", "United States", "Norway", "Sweden", "Finland", "Iceland", "United Kingdom", "Denmark", "Latvia", "Estonia", "Ireland", "Netherlands", "Germany", "Poland", "Lithuania", "Belarus", "Kazakhstan", "China", "France", "Belgium", "Luxembourg", "Czechia", "Slovakia", "Ukraine", "Mongolia", "Italy", "Switzerland", "Austria", "Croatia", "Hungary", "Bosnia and Herzegovina", "Serbia", "Romania", "Moldova", "Uzbekistan", "Japan", "Spain", "Portugal", "Albania", "Bulgaria", "North Macedonia", "Greece", "Turkey", "Georgia", "Armenia", "Azerbaijan", "Turkmenistan", "Kyrgyzstan", "North Korea", "Algeria", "Tunisia", "Iraq", "Iran", "Afghanistan", "Tajikistan", "South Korea", "Morocco", "Malta", "Libya", "Cyprus", "Israel", "Syria", "Pakistan", "India", "Mexico", "Egypt", "Saudi Arabia", "Jordan", "Nepal", "Bahamas", "Mauritania", "United Arab Emirates", "Bhutan", "Bangladesh", "Myanmar", "Taiwan", "Cuba", "Western Sahara", "Mali", "Niger", "Chad", "Sudan", "Oman", "Laos", "Vietnam", "Belize", "Jamaica", "Haiti", "Dominican Republic", "Eritrea", "Yemen", "Thailand", "Philippines", "Guatemala", "El Salvador", "Honduras", "Nicaragua", "Cape Verde", "Senegal", "Gambia", "Burkina Faso", "Nigeria", "Ethiopia", "Djibouti", "Cambodia", "Costa Rica", "Panama", "Colombia", "Venezuela", "Trinidad and Tobago", "Guinea-Bissau", "Guinea", "Sierra Leone", "Côte d’Ivoire", "Ghana", "Benin", "Togo", "Cameroon", "Central African Republic", "South Sudan", "Somaliland", "Somalia", "Sri Lanka", "Guyana", "Suriname", "Liberia", "DR Congo", "Kenya", "Indonesia", "Malaysia", "Ecuador", "Brazil", "São Tomé and Príncipe", "Equatorial Guinea", "Gabon", "Republic of the Congo", "Uganda", "Singapore", "Peru", "Rwanda", "Burundi", "Tanzania", "Papua New Guinea", "Angola", "Seychelles", "Bolivia", "Zambia", "Mozambique", "Comoros", "Timor-Leste", "Solomon Islands", "Malawi", "Madagascar", "Australia", "Australia", "Chile", "Namibia", "Botswana", "Zimbabwe", "Vanuatu", "Fiji", "Argentina", "Paraguay", "South Africa", "New Caledonia", "Eswatini", "Uruguay", "Lesotho", "New Zealand", "Falkland Islands"];
+const isEn = () => document.documentElement.lang === "en";
+const nameOf = (k) => (isEn() ? NAMES_EN[k] : NAMES[k]);
+const langsSay = (k) => (isEn() ? langsOf(k).split(", ").map((n) => LANG_EN[n] || n).join(", ") : langsOf(k));
 const langsOf = (k) => (LANGS[k] ? LANGS[k].split(", ").filter((n) => active.has(n)).join(", ") : "");
 
 function mount({ stage, svg, read }, value) {
@@ -849,7 +854,7 @@ function mount({ stage, svg, read }, value) {
       c.sp.t = Math.max(c.h0, HMAX * falloff(Math.hypot(dx, dy) / R));
     }
     const c = over && near(over);
-    read.textContent = !over ? "rest" : !c ? "Meer" : langsOf(c.k) ? NAMES[c.k] + " · " + langsOf(c.k) : NAMES[c.k];
+    read.textContent = !over ? "rest" : !c ? (isEn() ? "Sea" : "Meer") : langsOf(c.k) ? nameOf(c.k) + " · " + langsSay(c.k) : nameOf(c.k);
     B.wake();
   }
   // Klick auf eine Sprache in der Liste: ihre Länder steigen und pulsieren ein paar Sekunden orange, der Rest tritt ins Dunkel.
@@ -1071,7 +1076,7 @@ function mountGlobe({ stage, svg, read }, value) {
     Rpx = (SLOT * N) / TAU;
     knob.setAttribute("aria-valuemax", String(N - 1));
     words.replaceChildren();
-    for (const it of ring) { const t = document.createElementNS(NS, "text"); t.setAttribute("text-anchor", "middle"); t.textContent = NAMES[it.d.k]; it.el = t; words.append(t); }
+    for (const it of ring) { const t = document.createElementNS(NS, "text"); t.setAttribute("text-anchor", "middle"); t.textContent = nameOf(it.d.k); it.el = t; words.append(t); }
     fNow = fOf(th); lastV = -1; layout();
   }
   // Globuswinkel → Ringstelle und zurück, stückweise linear zwischen den Ländern, ohne Anschlag.
@@ -1146,9 +1151,13 @@ function mountGlobe({ stage, svg, read }, value) {
     }
     ticks.setAttribute("d", d);
     const v = ((near % N) + N) % N;
-    if (v !== lastV) { lastV = v; if (SKALA) { nameT.textContent = NAMES[ring[v].d.k]; langT.textContent = langsOf(ring[v].d.k); } knob.setAttribute("aria-valuenow", String(v)); knob.setAttribute("aria-valuetext", NAMES[ring[v].d.k] + " · " + langsOf(ring[v].d.k)); }
+    if (v !== lastV) { lastV = v; if (SKALA) { nameT.textContent = nameOf(ring[v].d.k); langT.textContent = langsSay(ring[v].d.k); } knob.setAttribute("aria-valuenow", String(v)); knob.setAttribute("aria-valuetext", NAMES[ring[v].d.k] + " · " + langsOf(ring[v].d.k)); }
   }
-  const say = (d) => { read.textContent = NAMES[d.k] + " · " + langsOf(d.k); };
+  const say = (d) => { read.textContent = nameOf(d.k) + " · " + langsSay(d.k); };
+  // Sprache der Seite gewechselt: Namen am Regler und in der Lesezeile neu setzen.
+  const relang = new MutationObserver(() => { for (const it of ring) if (it.el) it.el.textContent = nameOf(it.d.k); lastV = -1; sync(true); if (chosen.k >= 0) say(chosen); });
+  relang.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  bag.add(() => relang.disconnect());
   const goTo = (f, ms) => {
     let i, to;
     if (SKALA) { const a = thOf(f); i = nearIdx(a); to = a + wrapA(ring[i].t - a); }
@@ -1169,7 +1178,8 @@ function mountGlobe({ stage, svg, read }, value) {
     clearTimeout(idleT);
     if (reducedMotion()) return;
     idleT = setTimeout(() => {
-      if (drag || gd) return rest();
+      if (drag || (gd && gd.on)) return rest();
+      gd = null;
       held = false; tw0 = null; dial = false; pick(NONE); read.textContent = "rest";
       document.dispatchEvent(new CustomEvent("globe:idle"));
       B.wake();
