@@ -603,4 +603,20 @@
     pick.showModal();
     pick.querySelector(`button[value="${start}"]`).focus();
   }
+  // Computer: kommt die Sprachkarte nach dem Scrollen in die Nähe ihres Platzes, zieht die Seite sie sanft ganz ins Bild (Überschrift oben, Liste darunter sichtbar).
+  const snapHead = document.querySelector('.langs__head');
+  const wide = matchMedia('(min-width: 40.01rem)');
+  if (snapHead) {
+    let t = 0, busy = false;
+    const settle = () => {
+      if (!wide.matches || busy) return;
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const d = snapHead.getBoundingClientRect().top - pad;
+      if (Math.abs(d) < 3 || Math.abs(d) > innerHeight * 0.4) return;
+      busy = true;
+      scrollBy({ top: d, behavior: still ? 'auto' : 'smooth' });
+      setTimeout(() => { busy = false; }, 700);
+    };
+    addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(settle, 140); }, { passive: true });
+  }
 })();
