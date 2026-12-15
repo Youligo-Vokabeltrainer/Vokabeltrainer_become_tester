@@ -1,5 +1,8 @@
 // Nimby tester page: sign-up form, live tester count, language switcher, mascot moments.
 (() => {
+  // Beim Aufrufen und Neuladen immer oben anfangen (der Browser würde sonst die alte Scrollposition wiederherstellen); Links mit #Anker bleiben.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) { scrollTo(0, 0); addEventListener('load', () => scrollTo(0, 0), { once: true }); }
   // The Apps Script web app URL goes here (see SETUP.md). Empty = nothing is sent.
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwmCiHqXbNiPjsuZndWaIMypTtXk2qCH_VFf9vdUNbXrELAAGmjSE8UnsbmHwEWI63K/exec';
 
