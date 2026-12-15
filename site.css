@@ -948,3 +948,6 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 .share-rank { margin: 0 0 var(--space-2xs); font: var(--display-weight) var(--text-xl)/1.15 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent-deep); text-wrap: balance; }
 .thanks .share-rank { margin: var(--space-md) 0 var(--space-sm); text-align: center; }
 .done__share .share-rank { color: var(--color-accent-deep); }
+
+/* Handy: Luft zwischen dem Play-Store-Hinweis und der Notiz darunter, damit beide als eigene Zeilen lesbar bleiben. */
+@media (max-width: 40rem) { .signup__tip + .field-note { margin-top: var(--space-sm); } }
