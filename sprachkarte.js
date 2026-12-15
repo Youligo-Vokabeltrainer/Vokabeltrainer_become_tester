@@ -987,30 +987,71 @@ function mountGlobe({ stage, svg, read }, value) {
   }
   // Unberührt dreht sich der Globus langsam; die Schleife schläft außerhalb des Bildschirms.
   // Der Drehregler unter der Kugel: dreht den Globus von Hand und folgt ihm, wenn er sich selbst dreht.
-  const BASE = home.th;
-  let dial = false;
-  const knob = document.createElement("input");
-  Object.assign(knob, { type: "range", min: 0, max: 359, step: 1, className: "globe-dial" });
+  // Der Drehregler ist ein endloses Skalenband unter einer festen Marke: man zieht das Band, der Globus dreht mit, ohne Anschlag.
+  const BASE = home.th, PX = 2, DIR = -1, TICK = 9;
+  let dial = false, lastV = -1;
+  const knob = document.createElement("div");
+  knob.className = "globe-dial";
+  knob.tabIndex = 0;
+  knob.setAttribute("role", "slider");
+  knob.setAttribute("aria-valuemin", "0");
+  knob.setAttribute("aria-valuemax", "359");
   const label = () => knob.setAttribute("aria-label", document.documentElement.lang === "en" ? "Turn the globe" : "Globus drehen");
   label();
   (stage.closest(".map__crop") || stage).after(knob);
-  const sync = () => { if (!dial) knob.value = String(Math.round(((((th - BASE) * 180) / Math.PI) % 360 + 360) % 360)); };
+  const degNow = () => ((th - BASE) * 180) / Math.PI;
+  const sync = () => {
+    const d = degNow();
+    knob.style.setProperty("--off", ((((DIR * d * PX) % TICK) + TICK) % TICK).toFixed(2) + "px");
+    const v = Math.round(((d % 360) + 360) % 360);
+    if (v !== lastV) { lastV = v; knob.setAttribute("aria-valuenow", String(v)); }
+  };
   sync();
-  bag.on(knob, "focus", label);
-  bag.on(knob, "input", () => {
-    dial = true; tw0 = null;
-    th = BASE + rad(Number(knob.value));
+  const turn = (a) => {
+    dial = true; tw0 = null; th = a;
     const d = nearest(th);
-    pick(d);
-    drawn = NaN;
+    pick(d); drawn = NaN;
     read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
-    B.wake();
+    sync(); B.wake();
+  };
+  // Loslassen: der Schwung trägt das Band weiter, dann rastet es beim nächsten Sprachland ein.
+  const release = (extra) => {
+    const d = nearest(th + extra);
+    dial = false;
+    if (d === NONE) { B.wake(); return; }
+    pick(d);
+    read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
+    tw0 = tween(th, extra ? 900 : 700); tset(tw0, th + wrap(d.th - th), performance.now(), 0); B.wake();
+  };
+  let drag = null;
+  bag.on(knob, "focus", label);
+  bag.on(knob, "pointerdown", (e) => {
+    if (e.button !== 0) return;
+    knob.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, a: th, hist: [[e.clientX, e.timeStamp]] };
+    knob.classList.add("is-grab");
   });
-  bag.on(knob, "change", () => {
-    if (chosen === NONE) return;
-    const now = performance.now();
-    tw0 = tween(th); tset(tw0, th + wrap(chosen.th - th), now, 0); dial = false; B.wake();
+  bag.on(knob, "pointermove", (e) => {
+    if (!drag) return;
+    drag.hist.push([e.clientX, e.timeStamp]); if (drag.hist.length > 5) drag.hist.shift();
+    turn(drag.a + DIR * rad((e.clientX - drag.x) / PX));
   });
+  const end = (e) => {
+    if (!drag) return;
+    const h = drag.hist, [x0, t0] = h[0], [x1, t1] = h[h.length - 1];
+    const v = t1 - t0 > 0 && e.timeStamp - t1 < 80 ? ((x1 - x0) / (t1 - t0)) * 1000 : 0;
+    const throwPx = reducedMotion() ? 0 : (v / 1000) * 0.998 / (1 - 0.998);
+    drag = null; knob.classList.remove("is-grab");
+    release(DIR * rad(throwPx / PX));
+  };
+  bag.on(knob, "pointerup", end);
+  bag.on(knob, "pointercancel", end);
+  bag.on(knob, "keydown", (e) => {
+    const step = { ArrowRight: 6, ArrowUp: 6, ArrowLeft: -6, ArrowDown: -6, PageUp: 30, PageDown: -30 }[e.key];
+    if (!step) return;
+    e.preventDefault(); turn(th + rad(step));
+  });
+  bag.on(knob, "keyup", (e) => { if (/^(Arrow|Page)/.test(e.key)) release(0); });
   bag.add(() => knob.remove());
 
   const B = register(stage, (dt, now) => {
