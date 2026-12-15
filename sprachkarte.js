@@ -1169,7 +1169,7 @@ function mountGlobe({ stage, svg, read }, value) {
   let drag = null;
   // Dreht jemand selbst, hält das Sprachband über dem Globus an (globe:hand). Nach IDLE ohne Eingabe
   // dreht der Globus wieder von allein und das Band läuft weiter (globe:idle).
-  const IDLE = 5000; let idleT = 0, held = false;
+  const IDLE = 3000; let idleT = 0, held = false;
   const hand = () => {
     clearTimeout(idleT);
     if (!held) { held = true; document.dispatchEvent(new CustomEvent("globe:hand")); }
