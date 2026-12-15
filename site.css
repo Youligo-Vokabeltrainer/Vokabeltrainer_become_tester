@@ -150,6 +150,8 @@ html:not(.js) .langs__panel + .langs__panel { margin-top: var(--space-xl); }
 .foot a:hover, .check a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- smaller screens ---------- */
+/* the four steps keep two columns until each column is wide enough for the longest step text */
+@media (max-width: 70rem) { .days__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 60rem) {
   .hero { min-height: 0; }
   .hero__grid, .rule__grid, .faq__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
@@ -238,7 +240,8 @@ html:not(.js) .langswitch { display: none; }
   .langswitch__btn { min-width: 44px; padding: 0 var(--space-xs); }
   .nav .btn--small { padding: 0 var(--space-sm); }
 }
-@media (max-width: 40rem) {
+/* small tablets (40–50rem): the name and its subtitle stack, so the bar fits Fragen, Eintragen and DE/EN */
+@media (max-width: 50rem) {
   .wordmark { display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-xs); row-gap: var(--space-3xs); line-height: 1; }
   .wordmark__cloud { grid-row: span 2; }
   .wordmark:not(:has(.wordmark__cloud)) { grid-template-columns: auto; }
