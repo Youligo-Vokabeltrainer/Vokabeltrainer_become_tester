@@ -624,4 +624,30 @@
   if (ctaTarget && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => document.documentElement.classList.toggle('show-cta', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(ctaTarget);
   }
+
+  // Handy: die Sprachen über dem Globus laufen langsam von rechts nach links, ohne Ende.
+  // Die Liste wird einmal verdoppelt (die Kopie ist für Screenreader versteckt), damit der Lauf nahtlos weitergeht.
+  if (!still && matchMedia('(max-width: 40rem)').matches) {
+    const SPEED = 28; // px pro Sekunde
+    document.querySelectorAll('.langs__list').forEach((ul) => {
+      const orig = [...ul.children];
+      if (!orig.length) return;
+      orig.forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('is-clone'); ul.append(c); });
+      ul.classList.add('is-marquee'); ul.scrollLeft = 0;
+      const first = ul.children[orig.length];
+      let loop = 0, pos = 0, last = 0, seen = false, raf = 0;
+      const measure = () => { loop = first.offsetLeft - orig[0].offsetLeft; };
+      new ResizeObserver(measure).observe(ul);
+      const tick = (t) => {
+        const dt = last ? Math.min(t - last, 64) : 0; last = t;
+        if (loop > 0) { pos = (pos + SPEED * dt / 1000) % loop; ul.style.setProperty('--mq', (-pos).toFixed(1) + 'px'); }
+        raf = seen ? requestAnimationFrame(tick) : 0;
+      };
+      // Nur laufen, solange das Band zu sehen ist.
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (seen && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+      }).observe(ul);
+    });
+  }
 })();

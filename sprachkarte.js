@@ -737,10 +737,11 @@ var HL = (() => {
         let any = false;
         ul.querySelectorAll('li').forEach((li) => { const on = want.has(li.textContent.trim()); li.classList.toggle('is-lit', on); any = any || on; });
         ul.classList.toggle('is-dimmed', any);
-        // Auf dem Handy ist die Liste ein Band über dem Globus: die leuchtende Sprache rückt in die Mitte.
+        // Auf dem Handy ist die Liste ein Band über dem Globus. Läuft es (is-marquee), leuchtet die Sprache im Vorbeiziehen;
+        // ohne Lauf (weniger Bewegung) rückt die leuchtende Sprache in die Mitte.
         // Mehrere Sprachen (z. B. Englisch und Französisch für Kanada): die ganze Gruppe steht mittig über dem Globus.
         const lit = ul.querySelectorAll('li.is-lit'), li = lit[0];
-        if (li && ul.scrollWidth > ul.clientWidth + 1) {
+        if (li && !ul.classList.contains('is-marquee') && ul.scrollWidth > ul.clientWidth + 1) {
           const end = lit[lit.length - 1], mid = (li.offsetLeft + end.offsetLeft + end.offsetWidth) / 2;
           const left = mid - ul.clientWidth / 2;
           ul.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

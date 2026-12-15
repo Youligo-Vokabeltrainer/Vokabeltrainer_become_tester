@@ -879,6 +879,9 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .langs__list { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: var(--text-2xl); gap: var(--space-lg); padding: var(--space-2xs) 40%; mask-image: linear-gradient(90deg, transparent, var(--color-night) 14%, var(--color-night) 86%, transparent); }
   .langs__list::-webkit-scrollbar { display: none; }
   .langs__list li, .langs__list li:nth-child(n), .langs__panel.is-swapping li { flex: none; animation: none; }
+  /* Laufband: die Namen ziehen langsam nach links (site.js setzt --mq). */
+  .langs__list.is-marquee { overflow: hidden; padding-inline: 0; }
+  .langs__list.is-marquee li { transform: translateX(var(--mq, 0px)); }
 }
 
 /* Handy-Tour: das Telefon klebt ganz oben (die Leiste scrollt hier mit), der Text gleitet weich darunter, kürzere Pausen zwischen den Schritten. */
