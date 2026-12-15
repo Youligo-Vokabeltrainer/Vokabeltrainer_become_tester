@@ -1027,3 +1027,6 @@ dialog { overscroll-behavior: contain; }
 .langs__list.is-marquee { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .thanks.is-tall { max-height: calc(100svh - 2 * var(--space-md)); overflow-y: auto; }
 .thanks.is-tall .thanks__nimby { margin-top: 0; }
+
+/* Tippfehler-Hinweis: bricht ein Link-Knopf um, bleibt sein Text linksbündig wie der Satz drumherum. */
+.field-error .link-btn { text-align: start; }

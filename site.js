@@ -151,7 +151,7 @@
       invalid: 'Die Adresse ist unvollständig. Schreib sie so: name@gmail.com.',
       empty: 'Trag hier die E-Mail deines Google-Kontos ein.',
       copied: 'Link kopiert',
-      rank: (n) => `Du bist Tester Nr.&nbsp;${n}. Hol Nr.&nbsp;${n + 1} dazu!`,
+      rank: (n) => `Du bist Tester Nr.&nbsp;${fmt(n)}. Hol Nr.&nbsp;${fmt(n + 1)} dazu!`,
       shareText: 'Hilf Nimby in den Play Store: 14 Tage eine neue Vokabel-App für Android testen.',
       consent: 'Setz bitte den Haken, damit ich deine Adresse speichern darf.',
       offline: 'Nichts gesendet: Das Formular ist noch nicht verbunden.',
@@ -170,7 +170,7 @@
       invalid: 'That address looks incomplete. Write it as name@gmail.com.',
       empty: 'Enter the email of your Google account here.',
       copied: 'Link copied',
-      rank: (n) => `You are tester no.&nbsp;${n}. Bring in no.&nbsp;${n + 1}!`,
+      rank: (n) => `You are tester no.&nbsp;${fmt(n)}. Bring in no.&nbsp;${fmt(n + 1)}!`,
       shareText: 'Help Nimby into the Play Store: test a new vocabulary app for Android for 14 days.',
       consent: 'Please tick the box so I may store your address.',
       offline: 'Nothing was sent: this form is not connected yet.',
@@ -208,9 +208,12 @@
     renderDone();
     if (typeof rerenderErrors === 'function') rerenderErrors();
   }
+  // Große Zahlen mit Tausenderpunkt (de 1.234) bzw. -komma (en 1,234).
+  const fmt = (n) => Number(n).toLocaleString(lang === 'en' ? 'en' : 'de');
   function fixSpotsWord() {
     const c = document.querySelector('[data-spots-count]'), w = document.querySelector('[data-spots-word]');
-    if (c && w && lang === 'en') w.textContent = c.textContent.trim() === '1' ? 'tester' : 'testers';
+    if (c && c.dataset.n) c.textContent = fmt(c.dataset.n);
+    if (c && w && lang === 'en') w.textContent = c.dataset.n === '1' ? 'tester' : 'testers';
   }
 
   const say = (html, bad) => { status.innerHTML = html; status.classList.toggle('is-error', !!bad); };
@@ -380,13 +383,18 @@
     email.select(); email.focus();
   }));
   let rankN = 0;
+  // Lange Adressen dürfen nach @ und Punkten umbrechen statt mitten im Wort.
+  function breakable(el, text) {
+    el.textContent = '';
+    text.split(/(?<=[@.])/).forEach((part, i) => { if (i) el.append(document.createElement('wbr')); el.append(part); });
+  }
   function renderDone() {
     if (!doneState) return;
     // Höhepunkt nach dem Eintragen: die eigene Nummer und die Bitte, die nächste dazuzuholen.
     document.querySelectorAll('[data-rank]').forEach((el) => { el.hidden = !rankN; if (rankN) el.innerHTML = t('rank')(rankN); });
     const doneText = done.querySelector('[data-i18n-done]');
     if (doneState === 'already') doneText.textContent = t('already');
-    else { doneText.innerHTML = t('done')(); doneText.querySelector('b').textContent = email.value.trim(); }
+    else { doneText.innerHTML = t('done')(); breakable(doneText.querySelector('b'), email.value.trim()); }
   }
 
 
@@ -469,7 +477,7 @@
 
   // Live count of testers, only when the backend answers with a real number.
   const spots = document.querySelector('[data-spots]');
-  function showCount(n) { spots.querySelector('[data-spots-count]').textContent = String(n); fixSpotsWord(); spots.hidden = false; }
+  function showCount(n) { spots.querySelector('[data-spots-count]').dataset.n = String(n); fixSpotsWord(); spots.hidden = false; }
   if (ENDPOINT) fetch(ENDPOINT).then((r) => r.json()).then((d) => { if (typeof d.count === 'number') showCount(d.count); }).catch(() => {});
 
   // Language switcher: arrow keys move between tabs; without script both lists show.
