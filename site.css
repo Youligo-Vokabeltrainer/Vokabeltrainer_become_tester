@@ -875,3 +875,16 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .globe-dial:active::-webkit-slider-thumb { transform: scale(1.12); }
   .globe-dial:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-pill); }
 }
+
+/* Handy: die Sprachen laufen als Band über dem Globus, damit man sie beim Drehen sieht. */
+@media (max-width: 40rem) {
+  .langs .container { display: flex; flex-direction: column; }
+  .langs__head { order: 0; }
+  .langs__panel { order: 1; margin: var(--space-sm) calc(-1 * var(--gutter)) var(--space-sm); padding: 0; }
+  .langs .map { order: 2; }
+  .langs__count { padding-inline: var(--gutter); margin-bottom: var(--space-2xs); }
+  .langs__list { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: var(--text-2xl); gap: var(--space-lg); padding: var(--space-2xs) 40%; mask-image: linear-gradient(90deg, transparent, var(--color-night) 14%, var(--color-night) 86%, transparent); }
+  .langs__list::-webkit-scrollbar { display: none; }
+  .langs__list li, .langs__list li:nth-child(n), .langs__panel.is-swapping li { flex: none; animation: none; }
+}
+

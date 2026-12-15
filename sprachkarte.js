@@ -737,6 +737,12 @@ var HL = (() => {
         let any = false;
         ul.querySelectorAll('li').forEach((li) => { const on = want.has(li.textContent.trim()); li.classList.toggle('is-lit', on); any = any || on; });
         ul.classList.toggle('is-dimmed', any);
+        // Auf dem Handy ist die Liste ein Band über dem Globus: die leuchtende Sprache rückt in die Mitte.
+        const li = ul.querySelector('li.is-lit');
+        if (li && ul.scrollWidth > ul.clientWidth + 1) {
+          const left = li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2;
+          ul.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
       });
     }
     figure.mount({ stage, svg, read }, 6);
