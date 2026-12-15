@@ -920,17 +920,44 @@ function mountGlobe({ stage, svg, read }, value) {
     }
   }
   // Unberührt dreht sich der Globus langsam; die Schleife schläft außerhalb des Bildschirms.
+  // Der Drehregler unter der Kugel: dreht den Globus von Hand und folgt ihm, wenn er sich selbst dreht.
+  const BASE = home.th;
+  let dial = false;
+  const knob = document.createElement("input");
+  Object.assign(knob, { type: "range", min: 0, max: 359, step: 1, className: "globe-dial" });
+  const label = () => knob.setAttribute("aria-label", document.documentElement.lang === "en" ? "Turn the globe" : "Globus drehen");
+  label();
+  (stage.closest(".map__crop") || stage).after(knob);
+  const sync = () => { if (!dial) knob.value = String(Math.round(((((th - BASE) * 180) / Math.PI) % 360 + 360) % 360)); };
+  sync();
+  bag.on(knob, "focus", label);
+  bag.on(knob, "input", () => {
+    dial = true; tw0 = null;
+    th = BASE + rad(Number(knob.value));
+    const d = nearest(th);
+    if (d !== chosen) { chosen = d; drawn = NaN; }
+    drawn = NaN;
+    read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
+    B.wake();
+  });
+  bag.on(knob, "change", () => {
+    if (chosen === NONE) return;
+    const now = performance.now();
+    tw0 = tween(th); tset(tw0, th + wrap(chosen.th - th), now, 0); dial = false; B.wake();
+  });
+  bag.add(() => knob.remove());
+
   const B = register(stage, (dt, now) => {
-    if (tw0) { th = tval(tw0, now); draw(); return !tdone(tw0, now); }
-    if (reducedMotion()) { draw(); return false; }
-    th += SPIN * dt; draw(); return true;
+    if (tw0) { th = tval(tw0, now); draw(); sync(); return !tdone(tw0, now); }
+    if (dial || reducedMotion()) { draw(); return false; }
+    th += SPIN * dt; draw(); sync(); return true;
   });
   bag.add(B.unregister);
   draw();
 
   let over = null;
   function aim() {
-    let d = NONE;
+    let d = NONE; dial = false;
     if (over && Math.abs(over[1] * 1.25 - 40 - cy) < rs * 1.2 && Math.abs(over[0] - cx) < rs * 1.4) {
       d = nearest(home.th - Math.max(-1, Math.min(1, (over[0] - cx) / rs)) * span / 2);
       if (!tw0) home = nearest(th);

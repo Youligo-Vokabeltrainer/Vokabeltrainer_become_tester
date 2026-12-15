@@ -55,7 +55,7 @@
     "td5": "Share the link",
     "td6": "Use a different address",
     "tk2": "The countries that light up speak a language from the app.",
-    "tk3": "Swipe across the globe. The countries that light up speak a language from the app.",
+    "tk3": "Swipe across the globe or turn the dial. The countries that light up speak a language from the app.",
     "tl1": "11 languages to learn from German",
     "tl2": "13 languages to learn from English",
     "t8": "My address may be stored for the test. <a href=\"rechtliches.html#datenschutz\" target=\"_blank\" rel=\"noopener\">Privacy</a>",

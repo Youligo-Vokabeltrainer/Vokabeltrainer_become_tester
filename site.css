@@ -848,11 +848,18 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .wordmark__sub { display: none; }
 }
 /* Phones: the map becomes a globe (sprachkarte.js), shown whole, with its own hint. */
-.hint--globe { display: none; }
+.hint--globe, .globe-dial { display: none; }
 @media (max-width: 40rem) {
   .map__crop { clip-path: none; aspect-ratio: auto; }
   .map__crop > .map__stage[data-hairline] { margin-top: 0; }
   .map__stage[data-hairline="globus"] { aspect-ratio: 1; margin-inline: calc(-1 * var(--gutter)); }
   .map__hint .hint--fine, .map__hint .hint--touch { display: none; }
   .hint--globe { display: inline; }
+  .globe-dial { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: var(--space-sm) 0 0; background: transparent; cursor: grab; touch-action: pan-y; }
+  .globe-dial::-webkit-slider-runnable-track { height: 28px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--hairline-mid, var(--color-rule)) 0 1px, transparent 1px 9px) center / calc(100% - 28px) 12px no-repeat, var(--color-night); }
+  .globe-dial::-moz-range-track { height: 28px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--color-rule) 0 1px, transparent 1px 9px) center / calc(100% - 28px) 12px no-repeat, var(--color-night); }
+  .globe-dial::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; margin-top: calc(-1 * var(--space-2xs)); border-radius: 50%; background: var(--color-accent); border: 3px solid var(--color-night); transition: transform var(--dur-micro) var(--ease-out); }
+  .globe-dial::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: var(--color-accent); border: 3px solid var(--color-night); }
+  .globe-dial:active::-webkit-slider-thumb { transform: scale(1.12); }
+  .globe-dial:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-pill); }
 }
