@@ -974,6 +974,32 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .globe-dial::after { width: 24px; height: 24px; margin: -12px 0 0 -12px; border-width: 2px; }
 }
 
+/* Drehring unter dem Globus (nach GooseUI Rotary Dial): ein Ringbogen mit den Sprachländern unter einer festen Marke. */
+@media (max-width: 40rem) {
+  .globe-dial.globe-ring { width: 100%; height: 64px; margin: var(--space-xs) 0 0; }
+  .globe-ring::before, .globe-ring::after { content: none; }
+  .globe-ring svg { display: block; width: 100%; height: 100%; overflow: visible; -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-night) 18%, var(--color-night) 82%, transparent); mask-image: linear-gradient(90deg, transparent, var(--color-night) 18%, var(--color-night) 82%, transparent); }
+  .ring-track { fill: none; stroke: color-mix(in oklch, var(--color-night) 70%, transparent); stroke-width: 34; stroke-linecap: round; transform: translateY(0); }
+  .ring-ticks { fill: none; stroke: color-mix(in oklch, var(--color-ink) 30%, var(--color-night)); stroke-width: 1; }
+  .ring-word { font: 500 var(--text-sm)/1 var(--font-body); fill: color-mix(in oklch, var(--color-ink) 55%, var(--color-night)); dominant-baseline: middle; }
+  .ring-word.is-on { fill: var(--color-accent); font-weight: 700; }
+  .ring-mark { fill: var(--color-accent); }
+  .globe-ring:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-md, 12px); }
+}
+
 /* Offenes Fenster (Sprachwahl): die Seite dahinter scrollt nicht mit. */
 html:has(dialog[open]) { overflow: hidden; }
 dialog { overscroll-behavior: contain; }
+@media (max-width: 40rem) {
+  .globe-ring.is-skala { height: 126px; }
+  .ring-lang { font: 500 var(--text-sm)/1 var(--font-body); fill: var(--color-ink-2); dominant-baseline: middle; }
+  .globe-ring.is-skala .ring-track { stroke-width: 18; }
+  .globe-ring.is-skala .ring-fine { fill: none; stroke: color-mix(in oklch, var(--color-ink) 28%, var(--color-night)); stroke-width: 1; }
+  .globe-ring.is-skala .ring-ticks { stroke: color-mix(in oklch, var(--color-ink) 60%, var(--color-night)); stroke-width: 1.5; stroke-linecap: round; }
+  .globe-ring.is-skala .ring-mark { stroke: var(--color-night); stroke-width: 2; }
+}
+@media (max-width: 40rem) {
+  /* Das Land steht im Band unter dem Pfeil, die Sprache leuchtet oben im Namenband: die Zeile darunter fällt weg. */
+  .map:has(.globe-ring.is-skala) .map__cap { display: none; }
+}
+@media (max-width: 40rem) { .map__stage[data-hairline="globus"] { touch-action: pan-y; cursor: grab; } }

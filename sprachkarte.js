@@ -948,7 +948,10 @@ function mountGlobe({ stage, svg, read }, value) {
   const halo = STYLE === "glow" ? mk("g", {}, g) : null;
   // Jedes Landfeld ist eine kleine Säule, die aus der Kugel steht, wie auf der Desktop-Karte.
   const pg = mk("g", {}, g);
-  for (const q of pts) { q.el = mk(STYLE === "saeulen" ? "path" : "circle", { class: "st sil" }, pg); q.cls = ""; q.vis = true; if (halo) { q.h = mk("circle", { class: "gv halo", r: 0 }, halo); } }
+  // Kacheln: alle Punkte einer Farbe sind EIN Pfad. Hunderte Kreise mit cx/cy hätten bei jedem Bild Hunderte Stil-Neuberechnungen ausgelöst.
+  const TL = STYLE === "tiles" ? { land: mk("path", { class: "gv land" }, pg), lang: mk("path", { class: "gv lang" }, pg), dim: mk("path", { class: "gv lang dim" }, pg), on: mk("path", { class: "gv on" }, pg) } : null;
+  if (TL) for (const q of pts) { q.vis = true; }
+  else for (const q of pts) { q.el = mk(STYLE === "saeulen" ? "path" : "circle", { class: "st sil" }, pg); q.cls = ""; q.vis = true; if (halo) { q.h = mk("circle", { class: "gv halo", r: 0 }, halo); } }
   const pin = STYLE === "pins" ? { line: mk("path", { class: "gv pinline" }, g), head: mk("circle", { class: "gv pinhead", r: 0 }, g) } : null;
   const [cx, cy] = P(0, 0, ZC), rs = Math.hypot(rim[0][0] - cx, rim[0][1] - cy);
 
@@ -969,7 +972,20 @@ function mountGlobe({ stage, svg, read }, value) {
   }
   const toW = (la, lo) => { const l = lo + th, c = Math.cos(la); return tw(c * Math.cos(l), c * Math.sin(l), Math.sin(la)); };
   const S = (w, k = 1) => P(RB * k * w[0], RB * k * w[1], ZC + RB * k * w[2]);
+  function drawTiles(rv) {
+    const out = { land: "", lang: "", dim: "", on: "" };
+    for (const q of pts) {
+      const w = toW(q.la, q.lo), z = dotV(w);
+      if (z <= 0.03) continue;
+      const on = q.k === chosen.k, p = S(w);
+      const key = on ? "on" : langsOf(q.k) ? (chosen.k < 0 ? "lang" : "dim") : "land";
+      const r = 2.9 * (0.3 + 0.7 * z) * (on ? 1 + 0.6 * rv : 1), x = p[0] - r;
+      out[key] += `M${x.toFixed(1)} ${p[1].toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`;
+    }
+    for (const k in out) TL[k].setAttribute("d", out[k]);
+  }
   function drawAlt(rv) {
+    if (TL) { drawTiles(rv); return; }
     let sx = 0, sy = 0, n = 0, top = 1e9;
     for (const q of pts) {
       const w = toW(q.la, q.lo), z = dotV(w), vis = z > 0.03;
@@ -1019,55 +1035,144 @@ function mountGlobe({ stage, svg, read }, value) {
     if (frame++ % 8 === 0 || rv < 1) { order.sort((a, b) => a.z - b.z); for (const q of order) pg.appendChild(q.el); }
   }
   // Unberührt dreht sich der Globus langsam; die Schleife schläft außerhalb des Bildschirms.
-  // Der Drehregler unter der Kugel: dreht den Globus von Hand und folgt ihm, wenn er sich selbst dreht.
-  // Der Drehregler ist ein endloses Skalenband unter einer festen Marke: man zieht das Band, der Globus dreht mit, ohne Anschlag.
-  const BASE = home.th, PX = 2, DIR = -1, TICK = 9;
-  let dial = false, lastV = -1;
+  // Der Drehring unter der Kugel (nach dem Rotary Dial von GooseUI, MIT): ein großer Ring mit den
+  // Sprachländern, von dem man den oberen Bogen sieht. Die feste Marke oben zeigt das gewählte Land.
+  // Man zieht den Ring, der Globus dreht mit; dreht sich der Globus selbst, läuft der Ring mit.
+  const TAU = 2 * Math.PI, SKALA = (window.__ringMode || "skala") === "skala", SLOT = SKALA ? 58 : 118, RH = SKALA ? 126 : 64, TOP = SKALA ? 60 : 24, K = SKALA ? -1 : 1;
+  let dial = false, ring = [], N = 1, fNow = 0, lastV = -1, Rpx = 300;
   const knob = document.createElement("div");
-  knob.className = "globe-dial";
+  knob.className = "globe-dial globe-ring" + (SKALA ? " is-skala" : "");
   knob.tabIndex = 0;
   knob.setAttribute("role", "slider");
   knob.setAttribute("aria-valuemin", "0");
-  knob.setAttribute("aria-valuemax", "359");
   const label = () => knob.setAttribute("aria-label", document.documentElement.lang === "en" ? "Turn the globe" : "Globus drehen");
   label();
+  const NS = "http://www.w3.org/2000/svg";
+  const rs0 = document.createElementNS(NS, "svg");
+  rs0.setAttribute("aria-hidden", "true");
+  knob.append(rs0);
+  const track = document.createElementNS(NS, "path"); track.setAttribute("class", "ring-track");
+  const ticks = document.createElementNS(NS, "path"); ticks.setAttribute("class", "ring-ticks");
+  const words = document.createElementNS(NS, "g");
+  const mark = document.createElementNS(NS, "path"); mark.setAttribute("class", "ring-mark");
+  const fineP = document.createElementNS(NS, "path"); fineP.setAttribute("class", "ring-fine");
+  const nameT = document.createElementNS(NS, "text"); nameT.setAttribute("class", "ring-word is-on"); nameT.setAttribute("text-anchor", "middle");
+  rs0.append(track, fineP, ticks, words, mark);
+  const langT = document.createElementNS(NS, "text"); langT.setAttribute("class", "ring-lang"); langT.setAttribute("text-anchor", "middle");
+  if (SKALA) rs0.append(nameT, langT);
   (stage.closest(".map__crop") || stage).after(knob);
-  const degNow = () => ((th - BASE) * 180) / Math.PI;
-  const sync = () => {
-    const d = degNow();
-    knob.style.setProperty("--off", ((((DIR * d * PX) % TICK) + TICK) % TICK).toFixed(2) + "px");
-    const v = Math.round(((d % 360) + 360) % 360);
-    if (v !== lastV) { lastV = v; knob.setAttribute("aria-valuenow", String(v)); }
-  };
-  sync();
-  const turn = (a) => {
-    dial = true; tw0 = null; th = a;
-    const d = nearest(th);
-    pick(d); drawn = NaN;
-    read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
-    sync(); B.wake();
-  };
-  // Loslassen: der Schwung trägt das Band weiter, dann rastet es beim nächsten Sprachland ein.
-  const release = (extra) => {
-    const d = nearest(th + extra);
-    dial = false;
-    if (d === NONE) { B.wake(); return; }
-    pick(d);
-    read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
-    tw0 = tween(th, extra ? 900 : 700); tset(tw0, th + wrap(d.th - th), performance.now(), 0); B.wake();
+  // Die Ringplätze: alle Sprachländer, nach ihrer Lage auf dem Globus geordnet, in gleichen Abständen.
+  const s0 = () => ring.length ? ring[0].t : 0;
+  function build() {
+    const m = (a) => ((a % TAU) + TAU) % TAU;
+    ring = det.map((d) => ({ d, t: m(d.th) })).sort((a, b) => a.t - b.t);
+    N = Math.max(ring.length, 1);
+    Rpx = (SLOT * N) / TAU;
+    knob.setAttribute("aria-valuemax", String(N - 1));
+    words.replaceChildren();
+    for (const it of ring) { const t = document.createElementNS(NS, "text"); t.setAttribute("text-anchor", "middle"); t.textContent = NAMES[it.d.k]; it.el = t; words.append(t); }
+    fNow = fOf(th); lastV = -1; layout();
+  }
+  // Globuswinkel → Ringstelle und zurück, stückweise linear zwischen den Ländern, ohne Anschlag.
+  // Skalenband: das Band läuft gleichmäßig mit dem Globus (ein Grad Globus = ein Grad Band), die langen Striche sitzen an der echten Lage der Länder.
+  const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  function nearIdx(a) { let bi = 0, bd = Infinity; ring.forEach((it, i) => { const g = Math.abs(wrapA(it.t - a)); if (g < bd) { bd = g; bi = i; } }); return bi; }
+  function fOf(a) {
+    if (SKALA) return ((a - s0()) * N) / TAU;
+    const c = Math.floor((a - s0()) / TAU), t = a - c * TAU;
+    let i = 0; while (i < N - 1 && ring[i + 1].t <= t) i++;
+    const a0 = ring[i].t, a1 = i < N - 1 ? ring[i + 1].t : ring[0].t + TAU;
+    let f = c * N + i + (t - a0) / Math.max(a1 - a0, 1e-6);
+    return f + Math.round((fNow - f) / N) * N;
+  }
+  function thOf(f) {
+    if (SKALA) return s0() + (f * TAU) / N;
+    const c = Math.floor(f / N), r = f - c * N, i = Math.floor(r), fr = r - i;
+    const a0 = ring[i].t, a1 = i < N - 1 ? ring[i + 1].t : ring[0].t + TAU;
+    const t = a0 + fr * (a1 - a0) + c * TAU;
+    return t + Math.round((th - t) / TAU) * TAU;
+  }
+  let W = 0;
+  function layout() {
+    W = knob.clientWidth || 300;
+    rs0.setAttribute("viewBox", `0 0 ${W} ${RH}`);
+    const cx = W / 2, cy = TOP + K * Rpx, A = Math.min(1.2, (W / 2 + 20) / Rpx);
+    const p = (a, r) => [cx + r * Math.sin(a), cy - K * r * Math.cos(a)];
+    const [x0, y0] = p(-A, Rpx), [x1, y1] = p(A, Rpx);
+    track.setAttribute("d", `M${x0.toFixed(1)} ${y0.toFixed(1)}A${Rpx} ${Rpx} 0 0 ${K > 0 ? 1 : 0} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+    mark.setAttribute("d", SKALA ? `M${cx} ${TOP - 11}l-7 -10h14Z` : `M${cx} ${TOP - 9}l-6 -9h12Z`);
+    if (SKALA) { nameT.setAttribute("x", cx); nameT.setAttribute("y", (TOP + 26).toFixed(1)); langT.setAttribute("x", cx); langT.setAttribute("y", (TOP + 48).toFixed(1)); }
+    sync(true);
+  }
+  function sync(force) {
+    const f = fOf(th);
+    if (!force && Math.abs(f - fNow) < 1e-4 && W) return;
+    fNow = f;
+    const step = TAU / N, cx = W / 2, cy = TOP + K * Rpx, A = (W / 2 + 40) / Rpx;
+    let d = "";
+    const near = SKALA ? nearIdx(th) : Math.round(f);
+    ring.forEach((it, i) => {
+      let a = (i - f) * step; a -= Math.round(a / TAU) * TAU;
+      if (Math.abs(a) > A) { if (it.vis !== false) { it.el.setAttribute("display", "none"); it.vis = false; } }
+      else {
+        if (it.vis !== true) { it.el.removeAttribute("display"); it.vis = true; }
+        const deg = (a * 180) / Math.PI;
+        it.el.setAttribute("x", cx); it.el.setAttribute("y", (TOP + 1).toFixed(1));
+        it.el.setAttribute("transform", `rotate(${deg.toFixed(2)} ${cx} ${cy.toFixed(1)})`);
+        const on = ((near % N) + N) % N === i;
+        if (it.on !== on) { it.on = on; it.el.setAttribute("class", on ? "ring-word is-on" : "ring-word"); }
+      }
+      if (SKALA) {
+        // Skalenband: an jedem Sprachland ein langer Strich.
+        if (it.vis !== false) { it.el.setAttribute("display", "none"); it.vis = false; }
+        const b = wrapA(it.t - th);
+        if (Math.abs(b) <= A) { const s = Math.sin(b), c = Math.cos(b), r0 = Rpx - 7, r1 = Rpx + 7; d += `M${(cx + r0 * s).toFixed(1)} ${(cy - K * r0 * c).toFixed(1)}L${(cx + r1 * s).toFixed(1)} ${(cy - K * r1 * c).toFixed(1)}`; }
+        return;
+      }
+      for (const h of [-0.5]) {
+        let b = (i + h - f) * step; b -= Math.round(b / TAU) * TAU;
+        if (Math.abs(b) > A) continue;
+        const s = Math.sin(b), c = Math.cos(b), r0 = Rpx - 4, r1 = Rpx + 4;
+        d += `M${(cx + r0 * s).toFixed(1)} ${(cy - K * r0 * c).toFixed(1)}L${(cx + r1 * s).toFixed(1)} ${(cy - K * r1 * c).toFixed(1)}`;
+      }
+    });
+    if (SKALA) {
+      // Feine Striche alle 9 px Bogen, die mit dem Band laufen.
+      let fine = "";
+      const off = (((f * SLOT) % 9) + 9) % 9;
+      for (let x = -W / 2 - 40 - off; x <= W / 2 + 40; x += 9) { const b = x / Rpx, s = Math.sin(b), c = Math.cos(b), r0 = Rpx - 3.5, r1 = Rpx + 3.5; fine += `M${(cx + r0 * s).toFixed(1)} ${(cy - K * r0 * c).toFixed(1)}L${(cx + r1 * s).toFixed(1)} ${(cy - K * r1 * c).toFixed(1)}`; }
+      words.dataset.fine = "1"; fineP.setAttribute("d", fine);
+    }
+    ticks.setAttribute("d", d);
+    const v = ((near % N) + N) % N;
+    if (v !== lastV) { lastV = v; if (SKALA) { nameT.textContent = NAMES[ring[v].d.k]; langT.textContent = langsOf(ring[v].d.k); } knob.setAttribute("aria-valuenow", String(v)); knob.setAttribute("aria-valuetext", NAMES[ring[v].d.k] + " · " + langsOf(ring[v].d.k)); }
+  }
+  const say = (d) => { read.textContent = NAMES[d.k] + " · " + langsOf(d.k); };
+  const goTo = (f, ms) => {
+    let i, to;
+    if (SKALA) { const a = thOf(f); i = nearIdx(a); to = a + wrapA(ring[i].t - a); }
+    else { i = ((Math.round(f) % N) + N) % N; to = thOf(Math.round(f)); }
+    const d = ring[i].d;
+    dial = false; pick(d); say(d);
+    tw0 = tween(th, ms || 520); tset(tw0, to, performance.now(), 0); B.wake();
   };
   let drag = null;
   bag.on(knob, "focus", label);
+  bag.on(window, "resize", () => layout());
   bag.on(knob, "pointerdown", (e) => {
     if (e.button !== 0) return;
     knob.setPointerCapture(e.pointerId);
-    drag = { x: e.clientX, a: th, hist: [[e.clientX, e.timeStamp]] };
+    drag = { x: e.clientX, f: fOf(th), hist: [[e.clientX, e.timeStamp]] };
     knob.classList.add("is-grab");
   });
   bag.on(knob, "pointermove", (e) => {
     if (!drag) return;
     drag.hist.push([e.clientX, e.timeStamp]); if (drag.hist.length > 5) drag.hist.shift();
-    turn(drag.a + DIR * rad((e.clientX - drag.x) / PX));
+    // Der Ring klebt am Finger: ein Pixel Weg ist ein Pixel Bogen.
+    const f = drag.f - ((e.clientX - drag.x) / Rpx) * (N / TAU);
+    dial = true; tw0 = null; th = thOf(f);
+    const d = ring[SKALA ? nearIdx(th) : ((Math.round(f) % N) + N) % N].d; pick(d); say(d);
+    drawn = NaN; B.wake();
   });
   const end = (e) => {
     if (!drag) return;
@@ -1075,52 +1180,66 @@ function mountGlobe({ stage, svg, read }, value) {
     const v = t1 - t0 > 0 && e.timeStamp - t1 < 80 ? ((x1 - x0) / (t1 - t0)) * 1000 : 0;
     const throwPx = reducedMotion() ? 0 : (v / 1000) * 0.998 / (1 - 0.998);
     drag = null; knob.classList.remove("is-grab");
-    release(DIR * rad(throwPx / PX));
+    goTo(fOf(th) - (throwPx / Rpx) * (N / TAU), throwPx ? 900 : 520);
   };
   bag.on(knob, "pointerup", end);
   bag.on(knob, "pointercancel", end);
   bag.on(knob, "keydown", (e) => {
-    // Pfeiltasten springen zum nächsten Sprachland in diese Richtung (sonst rastet ein kleiner Schritt wieder zurück).
     const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     if (!dir) return;
     e.preventDefault();
-    const from = tw0 ? tw0.to : th;
-    let best = null, bd = Infinity;
-    for (const d of det) { const g = wrap(d.th - from) * dir; if (g > 0.01 && g < bd) { bd = g; best = d; } }
-    if (!best) return;
-    dial = false; pick(best);
-    read.textContent = NAMES[best.k] + " · " + langsOf(best.k);
-    tw0 = tween(th); tset(tw0, th + wrap(best.th - th), performance.now(), 0); B.wake();
+    const from = tw0 ? fOf(tw0.to) : fOf(th);
+    if (SKALA) {
+      // Zum nächsten Sprachland in diese Richtung, nicht zum nächsten Ringplatz.
+      const a = thOf(from); let bi = -1, bd = Infinity;
+      ring.forEach((it, i) => { const g = wrapA(it.t - a) * dir; if (g > 0.01 && g < bd) { bd = g; bi = i; } });
+      if (bi >= 0) goTo(fOf(a + dir * bd));
+      return;
+    }
+    goTo(Math.round(from) + dir);
   });
   bag.add(() => knob.remove());
+  build();
 
   const B = register(stage, (dt, now) => {
     const rising = !tdone(riseTw, now);
     if (tw0) { th = tval(tw0, now); draw(); sync(); return !tdone(tw0, now) || rising; }
-    if (dial || reducedMotion()) { draw(); return rising; }
+    if (dial || reducedMotion()) { draw(); sync(); return rising; }
     th += SPIN * dt; draw(); sync(); return true;
   });
   bag.add(B.unregister);
   draw();
 
-  let over = null;
-  function aim() {
-    let d = NONE; dial = false;
-    if (over && Math.abs(over[1] * 1.25 - 40 - cy) < rs * 1.2 && Math.abs(over[0] - cx) < rs * 1.4) {
-      if (!tw0) home = nearest(th);
-      d = nearest(home.th - Math.max(-1, Math.min(1, (over[0] - cx) / rs)) * span / 2);
-      read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
-    } else read.textContent = "rest";
-    const now = performance.now();
-    if (d !== chosen) {
-      pick(d);
-      if (d === NONE) tw0 = null;
-      else { const cur = tw0 ? tval(tw0, now) : th; tw0 = tween(cur); tset(tw0, cur + wrap(d.th - cur), now, 0); }
+  // Den Globus selbst anfassen: er dreht sich 1:1 mit dem Finger; ein Tipp ohne Wischen lässt ihn, wo er ist.
+  let gd = null;
+  const ballPx = () => { const r = svg.getBoundingClientRect(); return (rs * r.width) / 400 || 120; };
+  bag.on(stage, "pointerdown", (e) => {
+    if (e.button !== 0) return;
+    gd = { x: e.clientX, y: e.clientY, a: th, on: false, id: e.pointerId, hist: [[e.clientX, e.timeStamp]] };
+  });
+  bag.on(stage, "pointermove", (e) => {
+    if (!gd || e.pointerId !== gd.id) return;
+    const dx = e.clientX - gd.x, dy = e.clientY - gd.y;
+    if (!gd.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { gd = null; return; }   // senkrecht: die Seite scrollt
+      if (Math.abs(dx) < 8) return;
+      gd.on = true; gd.x = e.clientX; gd.a = th; stage.setPointerCapture?.(e.pointerId);
     }
-    B.wake();
-  }
-  stage.sprachen = (from) => { active = new Set(FROM[from] || FROM.de); detents(); chosen = { k: -2 }; drawn = NaN; aim(); };
-  bag.add(pointer(stage, { move: (p) => { over = p; aim(); }, leave: () => { over = null; aim(); } }));
+    gd.hist.push([e.clientX, e.timeStamp]); if (gd.hist.length > 5) gd.hist.shift();
+    dial = true; tw0 = null; th = gd.a - (e.clientX - gd.x) / ballPx();
+    const d = ring[nearIdx(th)].d; pick(d); say(d); drawn = NaN; B.wake();
+  });
+  const gEnd = (e) => {
+    if (!gd || e.pointerId !== gd.id) return;
+    const was = gd; gd = null;
+    if (!was.on) return;
+    const h = was.hist, [x0, t0] = h[0], [x1, t1] = h[h.length - 1];
+    const v = t1 - t0 > 0 && e.timeStamp - t1 < 80 ? ((x1 - x0) / (t1 - t0)) * 1000 : 0;
+    const throwPx = reducedMotion() ? 0 : (v / 1000) * 0.998 / (1 - 0.998);
+    goTo(fOf(th - throwPx / ballPx()), throwPx ? 900 : 520);
+  };
+  bag.on(stage, "pointerup", gEnd);
+  bag.on(stage, "pointercancel", gEnd);
   bag.add(() => svg.replaceChildren());
   return { set: () => {}, destroy: bag.dispose };
 }

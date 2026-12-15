@@ -539,7 +539,8 @@
   // The nav turns into a translucent layer once content slides under it.
   const navBar = document.querySelector('.nav');
   if (navBar) {
-    const onScroll = () => navBar.classList.toggle('is-floating', window.scrollY > 8);
+    let floating = null;
+    const onScroll = () => { const f = window.scrollY > 8; if (f !== floating) { floating = f; navBar.classList.toggle('is-floating', f); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -557,11 +558,8 @@
       const tick = (now) => { const k = Math.min(1, (now - t0) / 1400); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     });
-    const pick = () => {
-      const line = innerHeight * (matchMedia('(max-width: 60rem)').matches ? 0.78 : 0.5);
-      let best = 0, bd = Infinity;
-      steps.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs((r.top + r.bottom) / 2 - line); if (d < bd) { bd = d; best = i; } });
-      if (best === cur) return;
+    const choose = (best) => {
+      if (best === cur || best < 0) return;
       cur = best;
       steps.forEach((s, i) => s.classList.toggle('is-on', i === best));
       screens.forEach((s, i) => {
@@ -571,11 +569,22 @@
       });
       if (screens[best]) countTo(screens[best]);
     };
-    let queued = false;
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } }, { passive: true });
-    addEventListener('resize', pick);
+    // Eine dünne Linie im Fenster (Handy 78 %, Computer 50 %): der Schritt, der sie kreuzt, ist dran.
+    // Ein IntersectionObserver statt Messen bei jedem Scrollbild: so muss der Browser beim Scrollen kein Layout erzwingen.
+    let io = null;
+    const watch = () => {
+      if (io) io.disconnect();
+      const pct = matchMedia('(max-width: 60rem)').matches ? 78 : 50;
+      io = new IntersectionObserver((es) => {
+        const hit = es.filter((e) => e.isIntersecting).pop();
+        if (hit) choose(steps.indexOf(hit.target));
+      }, { rootMargin: `-${pct}% 0px -${99.5 - pct}% 0px` });
+      steps.forEach((s) => io.observe(s));
+    };
+    watch();
+    matchMedia('(max-width: 60rem)').addEventListener('change', watch);
     new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show.classList.add('is-near'); }), { rootMargin: '0px 0px -15% 0px' }).observe(show);
-    pick();
+    choose(0);
   }
 
   // Preview only: open the page with #vorschau to see the window without a backend.
