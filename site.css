@@ -653,11 +653,14 @@ html:not(.js) .scr:not([data-scr="0"]) { display: none; }
 .n-arm__limb { fill: none; stroke: var(--color-eye); stroke-width: 11; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
 .n-arm__hand { fill: var(--color-cloud); stroke: var(--color-eye); stroke-width: 5; transform-box: fill-box; transform-origin: center; transform: scale(0); }
 .n-arm { transform-box: fill-box; transform-origin: top right; }
-.js .n-arm__limb { animation: n-reach 7s var(--ease-in-out) 2.4s 2; }
-.js .n-arm__hand { animation: n-hand 7s var(--ease-in-out) 2.4s 2; }
-.js .n-arm { animation: n-poke 7s var(--ease-in-out) 2.4s 2; }
+.js .n-arm__limb { animation: n-reach 7s var(--ease-in-out) 2.4s infinite; }
+.js .n-arm__hand { animation: n-hand 7s var(--ease-in-out) 2.4s infinite; }
+.js .n-arm { animation: n-poke 7s var(--ease-in-out) 2.4s infinite; }
 .hero__counter:focus-within .n-arm, .hero__counter:focus-within .n-arm__limb, .hero__counter:focus-within .n-arm__hand, .hero__counter:focus-within .signup__title { animation: none; }
-.js .signup__title { animation: title-poked 7s var(--ease-out) 2.4s 2; transform-origin: left center; }
+/* Nimby tippt so lange, bis eine Adresse im Feld steht oder man eingetragen ist. */
+.hero__counter:has(#email:not(:placeholder-shown)) :is(.n-arm, .n-arm__limb, .n-arm__hand, .signup__title),
+.hero__counter:has(.signup__done:not([hidden])) :is(.n-arm, .n-arm__limb, .n-arm__hand, .signup__title) { animation: none; }
+.js .signup__title { animation: title-poked 7s var(--ease-out) 2.4s infinite; transform-origin: left center; }
 @keyframes n-reach { 0%, 40% { stroke-dashoffset: 100; } 52%, 76% { stroke-dashoffset: 0; } 88%, 100% { stroke-dashoffset: 100; } }
 @keyframes n-hand { 0%, 48% { transform: scale(0); } 53%, 76% { transform: scale(1); } 80%, 100% { transform: scale(0); } }
 @keyframes n-poke { 0%, 54% { transform: none; } 58% { transform: translate(3px, 5px); } 62%, 100% { transform: none; } }
