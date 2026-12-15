@@ -43,7 +43,8 @@
     "t0": "Questions",
     "t2": "Help Nimby into the Play&nbsp;Store.",
     "tw": "The vocabulary trainer",
-    "t3": "Try the new app Nimby for Android for 14&nbsp;days before it launches.",
+    "t3": "Try the new vocabulary app on your Android phone for 14&nbsp;days before it launches.",
+    "tcta": "Sign up",
     "t4": "Sign up as a tester",
     "t5": "The email of your Google account",
     "t6": "Count me in",
@@ -156,6 +157,7 @@
       invalid: 'Die Adresse ist unvollständig. Schreib sie so: name@gmail.com.',
       empty: 'Trag hier die E-Mail deines Google-Kontos ein.',
       copied: 'Link kopiert',
+      rank: (n) => `Du bist Tester Nr.&nbsp;${n}. Hol Nr.&nbsp;${n + 1} dazu!`,
       shareText: 'Hilf Nimby in den Play Store: 14 Tage eine neue Vokabel-App für Android testen.',
       consent: 'Setz bitte den Haken, damit ich deine Adresse speichern darf.',
       offline: 'Nichts gesendet: Das Formular ist noch nicht verbunden.',
@@ -174,6 +176,7 @@
       invalid: 'That address looks incomplete. Write it as name@gmail.com.',
       empty: 'Enter the email of your Google account here.',
       copied: 'Link copied',
+      rank: (n) => `You are tester no.&nbsp;${n}. Bring in no.&nbsp;${n + 1}!`,
       shareText: 'Help Nimby into the Play Store: test a new vocabulary app for Android for 14 days.',
       consent: 'Please tick the box so I may store your address.',
       offline: 'Nothing was sent: this form is not connected yet.',
@@ -298,6 +301,7 @@
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
       doneState = data.already ? 'already' : 'done';
+      rankN = !data.already && typeof data.count === 'number' && data.count > 0 ? data.count : 0;
       renderDone();
       await flyPlane(email, mascot);           // the address folds into a paper plane and flies to Nimby
       mascot.classList.add('is-happy');
@@ -369,21 +373,24 @@
   }
   // After signing up: share the page with someone who has an Android phone, or start over with another address.
   const SHARE_URL = 'https://youligo-vokabeltrainer.github.io/Vokabeltrainer_become_tester/';
-  const shareBtn = done.querySelector('[data-share]'), againBtn = done.querySelector('[data-again]');
-  if (shareBtn) shareBtn.addEventListener('click', async () => {
+  const againBtn = done.querySelector('[data-again]');
+  document.querySelectorAll('[data-share]').forEach((shareBtn) => shareBtn.addEventListener('click', async () => {
     const data = { title: t('title'), text: t('shareText'), url: SHARE_URL };
     if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(SHARE_URL); } catch { const ta = document.createElement('textarea'); ta.value = SHARE_URL; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); }
     const label = shareBtn.textContent; shareBtn.textContent = t('copied');
     setTimeout(() => { shareBtn.textContent = label; }, 2200);
-  });
+  }));
   if (againBtn) againBtn.addEventListener('click', () => swap(() => {
     done.hidden = true; done.style.minHeight = ''; form.hidden = false; doneState = '';
     const b = form.querySelector('.signup__send'); b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = (lang === 'en' ? EN : DE).t6;
     email.select(); email.focus();
   }));
+  let rankN = 0;
   function renderDone() {
     if (!doneState) return;
+    // Höhepunkt nach dem Eintragen: die eigene Nummer und die Bitte, die nächste dazuzuholen.
+    document.querySelectorAll('[data-rank]').forEach((el) => { el.hidden = !rankN; if (rankN) el.innerHTML = t('rank')(rankN); });
     const doneText = done.querySelector('[data-i18n-done]');
     if (doneState === 'already') doneText.textContent = t('already');
     else { doneText.innerHTML = t('done')(); doneText.querySelector('b').textContent = email.value.trim(); }
@@ -618,5 +625,10 @@
       setTimeout(() => { busy = false; }, 700);
     };
     addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(settle, 140); }, { passive: true });
+  }
+  // Computer: ist das Formular aus dem Bild gescrollt, bietet die Leiste oben „Eintragen" an.
+  const ctaTarget = document.getElementById('mitmachen');
+  if (ctaTarget && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('show-cta', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(ctaTarget);
   }
 })();

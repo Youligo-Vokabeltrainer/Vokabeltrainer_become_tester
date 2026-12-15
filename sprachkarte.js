@@ -795,7 +795,7 @@ function mount({ stage, svg, read }, value) {
       const k = AL.indexOf(code[0]) * AL.length + AL.indexOf(code[1]);
       const x0 = i * CW + 0.3, y0 = j * CH + 0.5;
       const [ring, inner] = rings(x0, y0, x0 + CW - 0.6, y0 + CH - 1, 0.6, 0.3);
-      const jit = ((i * 7 + j * 13) % 5) * 0.18, h0 = (langsOf(k) ? 3.2 : 1.6) + jit;
+      const jit = ((i * 7 + j * 13) % 5) * 0.1, h0 = (langsOf(k) ? 2.2 : 0.9) + jit;
       const c = { i, j, k, ring, inner, jit, h0, sp: spring(h0, { eps: 0.05 }), el: solid(g), drawn: NaN };
       if (langsOf(k)) c.el.sil.classList.add("hi");
       cols.push(c); cell.set(i + "," + j, c);
@@ -842,7 +842,7 @@ function mount({ stage, svg, read }, value) {
   }
   stage.sprachen = (from) => {
     active = new Set(FROM[from] || FROM.de);
-    for (const c of cols) { const on = !!langsOf(c.k); c.h0 = (on ? 3.2 : 1.6) + c.jit; c.el.sil.classList.toggle("hi", on); }
+    for (const c of cols) { const on = !!langsOf(c.k); c.h0 = (on ? 2.2 : 0.9) + c.jit; c.el.sil.classList.toggle("hi", on); }
     retarget();
   };
 

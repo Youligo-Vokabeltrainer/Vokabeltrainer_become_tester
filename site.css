@@ -898,7 +898,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 }
 /* Computer: Karte und Sprachliste rasten zusammen ein und passen auf einen Bildschirm, damit die Sprachen beim Überfahren der Karte sichtbar bleiben. */
 @media (min-width: 40.01rem) {
-  .langs .map__crop, .langs .map__cap { max-width: calc((100svh - 29rem) * 400 / 162); margin-inline: auto; }
+  .langs .map__crop, .langs .map__cap { max-width: calc((100svh - 29rem) * 400 / 162); }
   .langs__panel { margin-top: var(--space-md); }
   .langs__count { margin-bottom: var(--space-2xs); }
 }
@@ -914,6 +914,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 @media (max-width: 40rem) {
   .map__stage[data-hairline="globus"] { width: clamp(14rem, min(78vw, 100svh - 27rem), 100%); margin-inline: auto; }
 }
+
 /* Handy: der Drehregler als endloses Skalenband, das links und rechts ausblendet; die Marke in der Mitte bleibt stehen. */
 @media (max-width: 40rem) {
   .globe-dial { position: relative; display: block; height: 44px; margin: var(--space-sm) 0 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
@@ -925,3 +926,25 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 }
 @media (max-width: 40rem) and (prefers-reduced-motion: reduce) { .globe-dial::after { transition: none; } }
 
+/* Computer: „Eintragen" in der Leiste, sobald das Formular aus dem Bild ist. */
+.nav__cta { display: none; }
+@media (min-width: 40.01rem) {
+  .nav__cta { display: inline-flex; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
+  .show-cta .nav__cta { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .nav__cta { transition: none; transform: none; } }
+/* Danke-Fenster: Teilen ist der Hauptknopf, „Alles klar" schließt leise. */
+.thanks__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-sm) var(--space-lg); }
+.thanks__actions form { margin: 0; }
+/* Anfang: Einleitung bricht ruhig um. */
+.hero .lead { text-wrap: pretty; }
+/* Handy: der Play-Store-Hinweis steht von Anfang an als helle Notiz unter dem Feld, statt beim Antippen als dunkle Blase Haken und Knopf wegzuschieben. */
+@media (max-width: 40rem) {
+  .signup__tip, .is-tipped .signup__tip { display: block; animation: none; background: none; color: var(--color-card-ink); font-weight: 400; padding: 0 0 0 var(--space-sm); border-left: 3px solid var(--color-accent); border-radius: 0; }
+  .signup__tip::after { display: none; }
+}
+
+/* Nach dem Eintragen: „Du bist Nr. 5, hol Nr. 6 dazu" als Höhepunkt über dem Teilen-Knopf. */
+.share-rank { margin: 0 0 var(--space-2xs); font: var(--display-weight) var(--text-xl)/1.15 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent-deep); text-wrap: balance; }
+.thanks .share-rank { margin: var(--space-md) 0 var(--space-sm); text-align: center; }
+.done__share .share-rank { color: var(--color-accent-deep); }

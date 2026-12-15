@@ -41,6 +41,7 @@
       <svg class="wordmark__cloud" aria-hidden="true"><use href="#nimby"/></svg>Nimby<span class="wordmark__sub" data-i18n="tw">Der Vokabeltrainer</span>
     </a>
     <nav aria-label="Seite">
+      <a class="btn btn--primary btn--small nav__cta" href="#mitmachen" data-i18n="tcta">Eintragen</a>
       <a class="nav__link" href="#fragen" data-i18n="t0">Fragen</a>
       <div class="langswitch" role="group" aria-label="Sprache / Language">
         <button type="button" class="langswitch__btn" data-lang="de" aria-pressed="true" lang="de">DE</button>
@@ -57,7 +58,7 @@
     <div class="container hero__grid">
       <div class="hero__text">
         <h1 data-i18n="t2">Hilf Nimby in den Play&nbsp;Store.</h1>
-        <p class="lead" data-i18n="t3">Teste die neue App <span class="nobr">„Nimby – Der Vokabeltrainer“</span> für Android 14&nbsp;Tage lang, bevor sie erscheint.</p>
+        <p class="lead" data-i18n="t3">Teste die neue Vokabel-App 14&nbsp;Tage lang auf deinem Android-Handy, bevor sie erscheint.</p>
         <p class="spots" data-spots hidden><span data-i18n="tspots1">Schon dabei:</span> <b data-spots-count>0</b> <span data-i18n="tspots2" data-spots-word>Tester</span></p>
       </div>
 
@@ -106,6 +107,7 @@
               <li data-i18n="td3">Die App 14 Tage am Stück installiert lassen</li>
             </ol>
             <div class="done__share">
+              <p class="share-rank" data-rank hidden></p>
               <p data-i18n="td4">Kennst du jemanden mit Android-Handy? Jeder weitere Tester hilft Nimby.</p>
               <button type="button" class="btn btn--primary" data-share data-i18n="td5">Link teilen</button>
             </div>
@@ -302,7 +304,11 @@
   <p class="thanks__text" data-i18n="tm1">In ein paar Minuten bekommst du an <b data-thanks-email></b> eine Mail mit allen Schritten und dem Download-Link.</p>
   <p class="thanks__text" data-i18n="tm2">Keine Mail da? Schau im Spam-Ordner nach.</p>
   <p class="thanks__note" data-i18n="tm4"><b>Wichtig:</b> Lass die App danach 14 Tage am Stück installiert, ohne sie zu deinstallieren, und öffne sie zwischendurch ein paar Mal. Nur dann zählt der Test für Google. Vielen Dank!</p>
-  <form method="dialog"><button class="btn btn--primary" type="submit" data-i18n="tm3">Alles klar</button></form>
+  <p class="share-rank" data-rank hidden></p>
+  <div class="thanks__actions">
+    <button type="button" class="btn btn--primary" data-share data-i18n="td5">Link teilen</button>
+    <form method="dialog"><button class="link-btn" type="submit" data-i18n="tm3">Alles klar</button></form>
+  </div>
 </dialog>
 
 <dialog class="thanks pick" id="pick" aria-labelledby="pick-h">
