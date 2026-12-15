@@ -732,7 +732,8 @@ var HL = (() => {
     function light(t) {
       const part = t.split(' · ')[1];
       const want = new Set();
-      if (part) part.split(', ').forEach((n) => { want.add(n); if (EN[n]) want.add(EN[n]); });
+      const DE = Object.fromEntries(Object.entries(EN).map(([d, e]) => [e, d]));
+      if (part) part.split(', ').forEach((n) => { want.add(n); if (EN[n]) want.add(EN[n]); if (DE[n]) want.add(DE[n]); });
       lists.forEach((ul) => {
         let any = false;
         ul.querySelectorAll('li').forEach((li) => { const on = want.has(li.textContent.trim()); li.classList.toggle('is-lit', on); any = any || on; });
