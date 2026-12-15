@@ -740,7 +740,7 @@ var HL = (() => {
         // Auf dem Handy ist die Liste ein Band über dem Globus. Läuft es (is-marquee), leuchtet die Sprache im Vorbeiziehen;
         // ohne Lauf (weniger Bewegung) rückt die leuchtende Sprache in die Mitte.
         // Mehrere Sprachen (z. B. Englisch und Französisch für Kanada): die ganze Gruppe steht mittig über dem Globus.
-        const lit = ul.querySelectorAll('li.is-lit'), li = lit[0];
+        const lit = ul.querySelectorAll('li.is-lit:not(.is-clone)'), li = lit[0];
         if (li && !ul.classList.contains('is-marquee') && ul.scrollWidth > ul.clientWidth + 1) {
           const end = lit[lit.length - 1], mid = (li.offsetLeft + end.offsetLeft + end.offsetWidth) / 2;
           const left = mid - ul.clientWidth / 2;
@@ -1154,10 +1154,28 @@ function mountGlobe({ stage, svg, read }, value) {
     if (SKALA) { const a = thOf(f); i = nearIdx(a); to = a + wrapA(ring[i].t - a); }
     else { i = ((Math.round(f) % N) + N) % N; to = thOf(Math.round(f)); }
     const d = ring[i].d;
-    dial = false; pick(d); say(d);
+    dial = false; hand(); pick(d); say(d); rest();
     tw0 = tween(th, ms || 520); tset(tw0, to, performance.now(), 0); B.wake();
   };
   let drag = null;
+  // Dreht jemand selbst, hält das Sprachband über dem Globus an (globe:hand). Nach IDLE ohne Eingabe
+  // dreht der Globus wieder von allein und das Band läuft weiter (globe:idle).
+  const IDLE = 5000; let idleT = 0, held = false;
+  const hand = () => {
+    clearTimeout(idleT);
+    if (!held) { held = true; document.dispatchEvent(new CustomEvent("globe:hand")); }
+  };
+  const rest = () => {
+    clearTimeout(idleT);
+    if (reducedMotion()) return;
+    idleT = setTimeout(() => {
+      if (drag || gd) return rest();
+      held = false; tw0 = null; dial = false; pick(NONE); read.textContent = "rest";
+      document.dispatchEvent(new CustomEvent("globe:idle"));
+      B.wake();
+    }, IDLE);
+  };
+  bag.add(() => clearTimeout(idleT));
   bag.on(knob, "focus", label);
   bag.on(window, "resize", () => layout());
   bag.on(knob, "pointerdown", (e) => {
@@ -1171,7 +1189,7 @@ function mountGlobe({ stage, svg, read }, value) {
     drag.hist.push([e.clientX, e.timeStamp]); if (drag.hist.length > 5) drag.hist.shift();
     // Der Ring klebt am Finger: ein Pixel Weg ist ein Pixel Bogen.
     const f = drag.f - ((e.clientX - drag.x) / Rpx) * (N / TAU);
-    dial = true; tw0 = null; th = thOf(f);
+    hand(); dial = true; tw0 = null; th = thOf(f);
     const d = ring[SKALA ? nearIdx(th) : ((Math.round(f) % N) + N) % N].d; pick(d); say(d);
     drawn = NaN; B.wake();
   });
@@ -1227,7 +1245,7 @@ function mountGlobe({ stage, svg, read }, value) {
       gd.on = true; gd.x = e.clientX; gd.a = th; stage.setPointerCapture?.(e.pointerId);
     }
     gd.hist.push([e.clientX, e.timeStamp]); if (gd.hist.length > 5) gd.hist.shift();
-    dial = true; tw0 = null; th = gd.a - (e.clientX - gd.x) / ballPx();
+    hand(); dial = true; tw0 = null; th = gd.a - (e.clientX - gd.x) / ballPx();
     const d = ring[nearIdx(th)].d; pick(d); say(d); drawn = NaN; B.wake();
   });
   const gEnd = (e) => {

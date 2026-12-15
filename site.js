@@ -661,9 +661,13 @@
       new ResizeObserver(measure).observe(ul);
       const tick = (t) => {
         const dt = last ? Math.min(t - last, 64) : 0; last = t;
-        if (loop > 0 && !paused) { pos = (pos + SPEED * dt / 1000) % loop; ul.style.setProperty('--mq', (-pos).toFixed(1) + 'px'); }
+        if (loop > 0 && !paused && ul.classList.contains('is-marquee')) { pos = (pos + SPEED * dt / 1000) % loop; ul.style.setProperty('--mq', (-pos).toFixed(1) + 'px'); }
         raf = seen ? requestAnimationFrame(tick) : 0;
       };
+      // Dreht jemand am Globus, steht das Band still und die Sprache des gewählten Landes rückt in die Mitte
+      // (sprachkarte.js light()). Dreht der Globus wieder von allein, läuft das Band weiter.
+      document.addEventListener('globe:hand', () => { ul.classList.remove('is-marquee'); ul.style.setProperty('--mq', '0px'); });
+      document.addEventListener('globe:idle', () => { ul.classList.add('is-marquee'); ul.scrollLeft = 0; pos = 0; last = 0; });
       // Nur laufen, solange das Band zu sehen ist.
       new IntersectionObserver(([e]) => {
         seen = e.isIntersecting;

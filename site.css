@@ -1027,6 +1027,8 @@ dialog { overscroll-behavior: contain; }
 
 /* Laufband-Kopie nur auf dem Handy; quer gedreht (breiter als 40rem) steht jede Sprache nur einmal da. */
 @media (min-width: 40.0625rem) { .langs__list .is-clone { display: none; } }
+/* Band angehalten, weil jemand am Globus dreht: die Kopie verschwindet, die Liste lässt sich wieder wischen. */
+.langs__list:not(.is-marquee) .is-clone { display: none; }
 .langs__list.is-marquee { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .thanks.is-tall { max-height: calc(100svh - 2 * var(--space-md)); overflow-y: auto; }
 .thanks.is-tall .thanks__nimby { margin-top: 0; }
