@@ -656,7 +656,7 @@
       const first = ul.children[orig.length];
       let loop = 0, pos = 0, last = 0, seen = false, raf = 0, paused = false;
       // Antippen hält das Band an, nochmal antippen lässt es weiterlaufen (bewegte Inhalte müssen sich stoppen lassen).
-      ul.addEventListener('click', () => { paused = !paused; ul.classList.toggle('is-paused', paused); last = 0; });
+      ul.addEventListener('click', () => { if (!ul.classList.contains('is-marquee')) return; paused = !paused; ul.classList.toggle('is-paused', paused); last = 0; });
       const measure = () => { loop = first.offsetLeft - orig[0].offsetLeft; };
       new ResizeObserver(measure).observe(ul);
       const tick = (t) => {
@@ -667,7 +667,7 @@
       // Dreht jemand am Globus, steht das Band still und die Sprache des gewählten Landes rückt in die Mitte
       // (sprachkarte.js light()). Dreht der Globus wieder von allein, läuft das Band weiter.
       document.addEventListener('globe:hand', () => { ul.classList.remove('is-marquee'); ul.style.setProperty('--mq', '0px'); });
-      document.addEventListener('globe:idle', () => { ul.classList.add('is-marquee'); ul.scrollLeft = 0; pos = 0; last = 0; });
+      document.addEventListener('globe:idle', () => { paused = false; ul.classList.remove('is-paused'); ul.classList.add('is-marquee'); ul.scrollLeft = 0; pos = 0; last = 0; });
       // Nur laufen, solange das Band zu sehen ist.
       new IntersectionObserver(([e]) => {
         seen = e.isIntersecting;
