@@ -888,3 +888,10 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .langs__list li, .langs__list li:nth-child(n), .langs__panel.is-swapping li { flex: none; animation: none; }
 }
 
+/* Handy-Tour: das Telefon klebt ganz oben (die Leiste scrollt hier mit), der Text gleitet weich darunter, kürzere Pausen zwischen den Schritten. */
+@media (max-width: 40rem) {
+  .show__stage { top: 0; padding-top: var(--space-sm); height: calc(var(--pw) * 2.2 + var(--space-sm)); }
+  .show__stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--space-lg); background: linear-gradient(var(--color-light), transparent); pointer-events: none; }
+  .show__step { min-height: 30vh; }
+  .show__step:first-child, .show__step:last-child { min-height: 34vh; }
+}
