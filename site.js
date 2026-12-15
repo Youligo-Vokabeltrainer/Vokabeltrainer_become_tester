@@ -161,7 +161,7 @@
       failed: 'Das hat nicht geklappt. Versuch es in einer Minute noch einmal.',
       done: () => 'Die Mail mit der Anleitung für die weiteren Schritte ist unterwegs an <b></b>. Schau auch in deinem Spam-Ordner nach.',
       already: 'Du bist schon eingetragen. Die Mail ist an dich rausgegangen. Schau auch im Spam-Ordner nach.',
-      typo: (a) => `Meintest du <b>${a}</b>? <button type="button" class="link-btn" data-fix>Übernehmen</button> Wenn deine Adresse stimmt, drück einfach noch einmal auf „Ich teste mit“.`,
+      typo: (a) => `Meintest du <b>${a}</b>? <button type="button" class="link-btn" data-fix>Übernehmen</button> oder <button type="button" class="link-btn" data-keep>Nein, meine Adresse stimmt</button>`,
       other: 'Das ist keine Gmail-Adresse. Passt sie zu deinem Google-Konto im Play Store? Dann drück noch einmal auf „Ich teste mit“.',
       net: 'Du scheinst offline zu sein. Prüf deine Verbindung und versuch es noch einmal.',
       mail: 'Klappt es weiter nicht? <a data-mailto>Schick mir deine Adresse einfach per Mail.</a>',
@@ -179,7 +179,7 @@
       failed: 'That did not go through. Please try again in a minute.',
       done: () => 'The email with instructions for the next steps is on its way to <b></b>. Please check your spam folder too.',
       already: 'You are already signed up. The email has gone out to you. Check your spam folder too.',
-      typo: (a) => `Did you mean <b>${a}</b>? <button type="button" class="link-btn" data-fix>Use it</button> If your address is right, just press “Count me in” again.`,
+      typo: (a) => `Did you mean <b>${a}</b>? <button type="button" class="link-btn" data-fix>Use it</button> or <button type="button" class="link-btn" data-keep>No, my address is right</button>`,
       other: 'That is not a Gmail address. Does it match your Google account on the Play Store? Then press “Count me in” again.',
       net: 'You seem to be offline. Check your connection and try again.',
       mail: 'Still not working? <a data-mailto>Just send me your address by email.</a>',
@@ -202,6 +202,8 @@
     langField.value = lang;
     document.querySelectorAll('[data-thanks-email]').forEach((b) => { b.textContent = email.value.trim() || 'name@gmail.com'; });
     try { localStorage.setItem('nimby-lang', lang); } catch {}
+    const em = document.getElementById('email');
+    if (em) em.placeholder = lang === 'en' ? 'your.address@gmail.com' : 'deine.adresse@gmail.com';
     fixSpotsWord();
     renderDone();
     if (typeof rerenderErrors === 'function') rerenderErrors();
@@ -248,9 +250,11 @@
   // The Play Store hint shows on first focus and then stays, so nothing jumps under the pointer.
   email.addEventListener('focus', () => { mascot.classList.add('is-looking'); form.classList.add('is-tipped'); });
   email.addEventListener('blur', () => mascot.classList.remove('is-looking'));
-  email.addEventListener('input', () => { if (!emailErr.hidden) { emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); } });
+  email.addEventListener('input', () => { mascot.classList.remove('is-worried'); if (!emailErr.hidden) { emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); } });
   consent.addEventListener('change', () => { if (consent.checked) fieldError(consent, consentErr, ''); });
   emailErr.addEventListener('click', (e) => {
+    // A typo is only waved through by an explicit "my address is right", never by pressing the button again.
+    if (e.target.closest('[data-keep]')) { warned = email.value.trim(); emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); email.focus(); return; }
     if (!e.target.closest('[data-fix]')) return;
     email.value = emailErr.dataset.fix; warned = email.value; mascot.classList.toggle('is-happy', looksValid(email.value));
     emailErr.classList.remove('is-warn'); fieldError(email, emailErr, ''); email.focus();
@@ -264,7 +268,7 @@
     if (!looksValid(v)) { errKey(email, emailErr, 'invalid'); email.focus(); return; }
     const dc = domainCheck(v);
     if (dc && warned !== v) {
-      warned = v;
+      if (!dc.typo) warned = v;
       emailErr.classList.add('is-warn');
       if (dc.typo) { emailErr.dataset.fix = dc.typo; errKey(email, emailErr, 'typo', dc.typo); }
       else errKey(email, emailErr, 'other');
@@ -283,8 +287,11 @@
     try {
       if (navigator.onLine === false) throw new Error('net');
       let res;
-      try { res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)) }); }
+      // A send that hangs gives up after 25 s, so the button never stays stuck on "sending".
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+      try { res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)), signal: ctl.signal }); }
       catch { throw new Error(navigator.onLine === false ? 'net' : 'failed'); }
+      finally { clearTimeout(timer); }
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
       doneState = data.already ? 'already' : 'done';
@@ -293,8 +300,7 @@
       mascot.classList.add('is-happy');
       hop();
       mascot.classList.remove('is-worried');
-      const formH = form.offsetHeight;
-      await swap(() => { form.hidden = true; done.hidden = false; if (matchMedia('(min-width: 60rem)').matches) done.style.minHeight = formH + 'px'; });   // the card turns into the thank-you card
+      await swap(() => { form.hidden = true; done.hidden = false; });   // the card turns into the thank-you card
       done.focus({ preventScroll: true });
       setTimeout(() => openThanks(v), still ? 0 : 650);
       if (typeof data.count === 'number') showCount(data.count);
@@ -309,6 +315,14 @@
       button.textContent = label;
     }
   });
+  // "Zum Eintragen" unten: hochscrollen und gleich ins Feld setzen.
+  document.querySelectorAll('a[href="#mitmachen"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (form.hidden) return;
+    e.preventDefault();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('mitmachen').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => email.focus({ preventScroll: true }), calm ? 0 : 700);
+  }));
   // A question that closes fades its answer out first, instead of snapping shut.
   document.querySelectorAll('.faq__list details').forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
     const a = d.querySelector('.faq__a');
