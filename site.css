@@ -951,3 +951,12 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 
 /* Handy: Luft zwischen dem Play-Store-Hinweis und der Notiz darunter, damit beide als eigene Zeilen lesbar bleiben. */
 @media (max-width: 40rem) { .signup__tip + .field-note { margin-top: var(--space-sm); } }
+
+/* Computer: Klick auf eine Sprache, ihre Länder pulsieren ein paar Sekunden orange, alle anderen werden dunkel. */
+.langs__list li.is-pickable { cursor: pointer; border-radius: var(--radius-control); }
+.langs__list li.is-pickable:hover { color: var(--color-accent); }
+.langs__list li.is-pickable:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.map__stage[data-hairline="sprachkarte"].is-focus g:not(.pulse) > path { stroke: color-mix(in oklch, var(--color-ink) 12%, var(--color-night)); }
+.map__stage[data-hairline="sprachkarte"].is-focus g.pulse > .sil { stroke: var(--color-accent); fill: var(--color-accent); animation: land-pulse 1.05s var(--ease-in-out) infinite alternate; }
+@keyframes land-pulse { from { fill-opacity: 0.12; } to { fill-opacity: 0.75; } }
+@media (prefers-reduced-motion: reduce) { .map__stage[data-hairline="sprachkarte"].is-focus g.pulse > .sil { animation: none; fill-opacity: 0.6; } }

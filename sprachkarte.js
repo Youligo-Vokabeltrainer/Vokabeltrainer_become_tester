@@ -752,6 +752,14 @@ var HL = (() => {
     const follow = () => stage.sprachen && stage.sprachen(tabEn && tabEn.getAttribute('aria-selected') === 'true' ? 'en' : 'de');
     if (tabEn) new MutationObserver(follow).observe(tabEn, { attributes: true, attributeFilter: ['aria-selected'] });
     follow();
+    // Computer: ein Klick (oder Enter) auf eine Sprache zeigt ihre Länder auf der Karte.
+    if (stage.zeige) lists.forEach((ul) => ul.querySelectorAll('li').forEach((li) => {
+      li.tabIndex = 0;
+      li.classList.add('is-pickable');
+      const go = () => { stage.zeige(li.textContent.trim()); light('x · ' + li.textContent.trim()); };
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    }));
   };
 const {
   Cam, facing, fit, prism, proj, rings, unproj, spring, stepS,
@@ -773,6 +781,7 @@ const FROM = {
   en: ["Deutsch", "Französisch", "Spanisch", "Italienisch", "Portugiesisch", "Niederländisch", "Schwedisch", "Finnisch", "Polnisch", "Tschechisch", "Rumänisch", "Russisch", "Griechisch"],
 };
 let active = new Set(FROM.de);
+const LANG_EN = { Englisch: "English", Deutsch: "German", "Französisch": "French", Spanisch: "Spanish", Italienisch: "Italian", Portugiesisch: "Portuguese", "Niederländisch": "Dutch", Schwedisch: "Swedish", Finnisch: "Finnish", Polnisch: "Polish", Tschechisch: "Czech", "Rumänisch": "Romanian", Russisch: "Russian", Griechisch: "Greek" };
 const langsOf = (k) => (LANGS[k] ? LANGS[k].split(", ").filter((n) => active.has(n)).join(", ") : "");
 
 function mount({ stage, svg, read }, value) {
@@ -840,14 +849,36 @@ function mount({ stage, svg, read }, value) {
     read.textContent = !over ? "rest" : !c ? "Meer" : langsOf(c.k) ? NAMES[c.k] + " · " + langsOf(c.k) : NAMES[c.k];
     B.wake();
   }
+  // Klick auf eine Sprache in der Liste: ihre Länder steigen und pulsieren ein paar Sekunden orange, der Rest tritt ins Dunkel.
+  let focusT = 0, focus = null;
+  const clearFocus = () => {
+    clearTimeout(focusT); focus = null;
+    stage.classList.remove("is-focus");
+    for (const c of cols) c.el.g.classList.remove("pulse");
+    retarget();
+  };
+  stage.zeige = (name, ms = 4200) => {
+    clearTimeout(focusT); focus = name; over = null;
+    stage.classList.add("is-focus");
+    for (const c of cols) {
+      const on = !!langsOf(c.k) && langsOf(c.k).split(", ").some((n) => n === name || LANG_EN[n] === name);
+      c.el.g.classList.toggle("pulse", on);
+      c.sp.t = on ? c.h0 + 7 : c.h0;
+    }
+    read.textContent = name;
+    B.wake();
+    focusT = setTimeout(clearFocus, ms);
+  };
+  bag.add(() => clearTimeout(focusT));
   stage.sprachen = (from) => {
+    if (focus) clearFocus();
     active = new Set(FROM[from] || FROM.de);
     for (const c of cols) { const on = !!langsOf(c.k); c.h0 = (on ? 2.2 : 0.9) + c.jit; c.el.sil.classList.toggle("hi", on); }
     retarget();
   };
 
   bag.add(pointer(stage, {
-    move: (p) => { over = unproj(C, p[0], p[1], 0); retarget(); },
+    move: (p) => { if (focus) clearFocus(); over = unproj(C, p[0], p[1], 0); retarget(); },
     leave: () => { over = null; retarget(); },
   }));
   bag.add(() => svg.replaceChildren());
