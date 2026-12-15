@@ -888,7 +888,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 /* Handy-Tour: das Telefon klebt ganz oben (die Leiste scrollt hier mit), der Text gleitet weich darunter, kürzere Pausen zwischen den Schritten. */
 @media (max-width: 40rem) {
   .show__stage { top: 0; padding-top: var(--space-sm); height: calc(var(--pw) * 2.2 + var(--space-sm)); }
-  .show__stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--space-lg); background: linear-gradient(var(--color-light), transparent); pointer-events: none; }
+  .show__stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--space-2xl); background: linear-gradient(var(--color-light) 35%, transparent); pointer-events: none; }
   .show__step { min-height: 30vh; }
   .show__step:first-child, .show__step:last-child { min-height: 34vh; }
 }
@@ -1006,3 +1006,18 @@ dialog { overscroll-behavior: contain; }
   .map:has(.globe-ring.is-skala) .map__cap { display: none; }
 }
 @media (max-width: 40rem) { .map__stage[data-hairline="globus"] { touch-action: pan-y; cursor: grab; } }
+
+/* Handy: das Sprachfenster beim ersten Besuch passt auf kleine Bildschirme, Nimby und die Knöpfe bleiben sichtbar. */
+@media (max-width: 40rem) {
+  .thanks { padding: var(--space-lg); max-width: calc(100% - 2 * var(--space-md)); overflow: visible; }
+  .thanks__nimby { width: 132px; margin-top: calc(-1 * var(--space-2xl)); margin-bottom: var(--space-xs); }
+  .thanks__title { font-size: var(--text-xl); }
+  .thanks__text { margin-top: var(--space-sm); }
+  .thanks__note { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); }
+  .thanks form { margin-top: var(--space-lg); }
+  .pick__row .btn { min-width: 0; flex: 1 1 7rem; }
+}
+@media (max-width: 40rem) and (max-height: 40rem) {
+  .thanks__nimby { width: 104px; margin-top: calc(-1 * var(--space-xl)); }
+  .thanks__note { margin-top: var(--space-sm); }
+}
