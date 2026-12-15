@@ -165,7 +165,7 @@ html:not(.js) .langs__panel + .langs__panel { margin-top: var(--space-xl); }
   .tile { min-height: 0; }
   .tile__when { padding-bottom: var(--space-sm); }
   .seg { display: grid; width: 100%; max-width: 26rem; }
-  .seg button { min-height: 48px; padding: 0 var(--space-xs); }
+  .seg button { min-height: 48px; padding: var(--space-2xs) var(--space-xs); white-space: normal; text-wrap: balance; line-height: 1.15; }
   .langs__list { font-size: var(--text-2xl); gap: var(--space-2xs) var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -965,7 +965,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 
 /* Sehr schmale Handys (bis 350 px): beide Hälften bleiben gleich breit, der Text bricht ruhig in zwei Zeilen. */
 @media (max-width: 21.875rem) {
-  .langs .seg button { white-space: normal; text-wrap: balance; line-height: 1.15; min-height: 52px; padding: var(--space-2xs) var(--space-sm); }
+  .langs .seg button { padding: var(--space-2xs) var(--space-sm); }
 }
 
 /* Handy (Julian 15.12.): Globus etwas größer, Sprachnamen im Band eine Stufe kleiner, Drehregler schmaler und leiser. */
@@ -1021,3 +1021,9 @@ dialog { overscroll-behavior: contain; }
   .thanks__nimby { width: 104px; margin-top: calc(-1 * var(--space-xl)); }
   .thanks__note { margin-top: var(--space-sm); }
 }
+
+/* Laufband-Kopie nur auf dem Handy; quer gedreht (breiter als 40rem) steht jede Sprache nur einmal da. */
+@media (min-width: 40.0625rem) { .langs__list .is-clone { display: none; } }
+.langs__list.is-marquee { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.thanks.is-tall { max-height: calc(100svh - 2 * var(--space-md)); overflow-y: auto; }
+.thanks.is-tall .thanks__nimby { margin-top: 0; }

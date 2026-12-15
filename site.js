@@ -601,6 +601,16 @@
   if (pick && !saved && !asked && typeof pick.showModal === 'function') {
     pick.addEventListener('close', () => { const v = pick.returnValue === 'en' || pick.returnValue === 'de' ? pick.returnValue : start; setLang(v); followLang(); });
     pick.showModal();
+    // Sehr große Schrift oder sehr kleiner Bildschirm: passt das Fenster nicht ganz, scrollt es innen, und Nimby rückt in die Karte.
+    const fit = () => {
+      if (!pick.open) return;
+      pick.classList.remove('is-tall');
+      const n = pick.querySelector('.thanks__nimby');
+      if (pick.scrollHeight > pick.clientHeight + 1 || (n && n.getBoundingClientRect().top < 0)) pick.classList.add('is-tall');
+    };
+    fit();
+    addEventListener('resize', fit);
+    document.fonts && document.fonts.ready.then(fit);
     pick.querySelector(`button[value="${start}"]`).focus({ preventScroll: true });
   }
   // Computer: kommt die Sprachkarte nach dem Scrollen in die Nähe ihres Platzes, zieht die Seite sie sanft ganz ins Bild (Überschrift oben, Liste darunter sichtbar).
@@ -627,6 +637,7 @@
 
   // Handy: die Sprachen über dem Globus laufen langsam von rechts nach links, ohne Ende.
   // Die Liste wird einmal verdoppelt (die Kopie ist für Screenreader versteckt), damit der Lauf nahtlos weitergeht.
+  // Breiter als 40rem (z. B. Handy quer) ist das Band aus und die Kopie per CSS versteckt.
   if (!still && matchMedia('(max-width: 40rem)').matches) {
     const SPEED = 28; // px pro Sekunde
     document.querySelectorAll('.langs__list').forEach((ul) => {
@@ -635,12 +646,14 @@
       orig.forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('is-clone'); ul.append(c); });
       ul.classList.add('is-marquee'); ul.scrollLeft = 0;
       const first = ul.children[orig.length];
-      let loop = 0, pos = 0, last = 0, seen = false, raf = 0;
+      let loop = 0, pos = 0, last = 0, seen = false, raf = 0, paused = false;
+      // Antippen hält das Band an, nochmal antippen lässt es weiterlaufen (bewegte Inhalte müssen sich stoppen lassen).
+      ul.addEventListener('click', () => { paused = !paused; ul.classList.toggle('is-paused', paused); last = 0; });
       const measure = () => { loop = first.offsetLeft - orig[0].offsetLeft; };
       new ResizeObserver(measure).observe(ul);
       const tick = (t) => {
         const dt = last ? Math.min(t - last, 64) : 0; last = t;
-        if (loop > 0) { pos = (pos + SPEED * dt / 1000) % loop; ul.style.setProperty('--mq', (-pos).toFixed(1) + 'px'); }
+        if (loop > 0 && !paused) { pos = (pos + SPEED * dt / 1000) % loop; ul.style.setProperty('--mq', (-pos).toFixed(1) + 'px'); }
         raf = seen ? requestAnimationFrame(tick) : 0;
       };
       // Nur laufen, solange das Band zu sehen ist.
