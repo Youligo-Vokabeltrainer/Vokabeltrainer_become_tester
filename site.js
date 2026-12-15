@@ -20,11 +20,6 @@
 
   // ---------- language switch (DE / EN) ----------
   const EN = {
-    "tm0": "Thanks for testing Nimby!",
-    "tm1": "In a few minutes an email with all steps and the download link arrives at <b data-thanks-email></b>.",
-    "tm2": "No email? Check your spam folder.",
-    "tm3": "Got it",
-    "tm4": "<b>Important:</b> Afterwards, keep the app installed for 14 days in a row without uninstalling it, and open it a few times in between. Only then does the test count for Google. Thank you so much!",
     "ta0": "What is Nimby?",
     "tb0": "Cards",
     "tb1": "Learn vocabulary with flashcards. Nimby asks each word again just before you would forget it.",
@@ -53,7 +48,7 @@
     "t7d": "Next: open the email, join the Google Group, get the app. It takes about two minutes.",
     "td1": "Open the email and follow the link",
     "td2": "Join the Google Group and tap “Become a tester”",
-    "td3": "Keep the app installed for 14 days in a row",
+    "td3": "<b>Keep the app installed for 14 days in a row</b> and open it now and then. Only then does the test count for Google.",
     "td4": "Know someone with an Android phone? Every extra tester helps Nimby.",
     "td5": "Share the link",
     "td6": "Use a different address",
@@ -308,7 +303,6 @@
       mascot.classList.remove('is-worried');
       await swap(() => { form.hidden = true; done.hidden = false; });   // the card turns into the thank-you card
       done.focus({ preventScroll: true });
-      setTimeout(() => openThanks(v), still ? 0 : 650);
       if (typeof data.count === 'number') showCount(data.count);
     } catch (err) {
       failures += 1;
@@ -550,14 +544,6 @@
     onScroll();
   }
 
-  // Thank-you window after a successful sign-up.
-  const thanks = document.getElementById('thanks');
-  function openThanks(addr) {
-    thanks.querySelectorAll('[data-thanks-email]').forEach((b) => { b.textContent = addr; });
-    if (typeof thanks.showModal === 'function') thanks.showModal(); else thanks.setAttribute('open', '');
-    thanks.querySelector('button').focus({ preventScroll: true });
-  }
-  thanks.addEventListener('click', (e) => { if (e.target === thanks) thanks.close(); });   // click on the backdrop closes
   // "Was ist Nimby": the phone shows the screen of the step nearest the middle of the window.
   const show = document.querySelector('[data-show]');
   if (show) {
@@ -593,7 +579,6 @@
   }
 
   // Preview only: open the page with #vorschau to see the window without a backend.
-  if (!ENDPOINT && location.hash === '#vorschau') setTimeout(() => openThanks('name@gmail.com'), 600);
 
   document.querySelectorAll('.langswitch__btn').forEach((b) => b.addEventListener('click', () => { swap(() => { setLang(b.dataset.lang); followLang(); }); }));
   let saved = null;
