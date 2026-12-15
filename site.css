@@ -898,7 +898,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 }
 /* Computer: Karte und Sprachliste rasten zusammen ein und passen auf einen Bildschirm, damit die Sprachen beim Überfahren der Karte sichtbar bleiben. */
 @media (min-width: 40.01rem) {
-  .langs .map__crop, .langs .map__cap { max-width: calc((100svh - 29rem) * 400 / 162); }
+  .langs .map__crop, .langs .map__cap { max-width: max(calc((100svh - 29rem) * 400 / 162), min(100%, 34rem)); }
   .langs__panel { margin-top: var(--space-md); }
   .langs__count { margin-bottom: var(--space-2xs); }
 }
@@ -954,9 +954,15 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 
 /* Computer: Klick auf eine Sprache, ihre Länder pulsieren ein paar Sekunden orange, alle anderen werden dunkel. */
 .langs__list li.is-pickable { cursor: pointer; border-radius: var(--radius-control); }
-.langs__list li.is-pickable:hover { color: var(--color-accent); }
+@media (hover: hover) { .langs__list li.is-pickable:hover { color: var(--color-accent); } }
 .langs__list li.is-pickable:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .map__stage[data-hairline="sprachkarte"].is-focus g:not(.pulse) > path { stroke: color-mix(in oklch, var(--color-ink) 12%, var(--color-night)); }
 .map__stage[data-hairline="sprachkarte"].is-focus g.pulse > .sil { stroke: var(--color-accent); fill: var(--color-accent); animation: land-pulse 1.05s var(--ease-in-out) infinite alternate; }
 @keyframes land-pulse { from { fill-opacity: 0.12; } to { fill-opacity: 0.75; } }
 @media (prefers-reduced-motion: reduce) { .map__stage[data-hairline="sprachkarte"].is-focus g.pulse > .sil { animation: none; fill-opacity: 0.6; } }
+
+/* Sehr schmale Handys (bis 360 px): der Schalter Deutsch / Englisch bleibt eine Zeile. */
+@media (max-width: 22.5rem) {
+  .langs .seg { flex-wrap: nowrap; gap: 2px; }
+  .langs .seg button { padding: 0 var(--space-xs); font-size: 0.8125rem; }
+}
