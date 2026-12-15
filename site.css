@@ -387,7 +387,7 @@ html:not(.js) .langswitch { display: none; }
 .langs__head { position: relative; z-index: 2; }
 .map__crop { display: flow-root; clip-path: inset(-60% 0 0 0); aspect-ratio: 400 / 162; min-height: 0; }
 .map__crop > .map__stage[data-hairline] { margin-top: -28%; }
-.map__stage { --hairline-plate: var(--color-night); --hairline-hi: var(--color-accent); --hairline-edge: color-mix(in oklch, var(--color-ink) 42%, var(--color-night)); --hairline-mid: color-mix(in oklch, var(--color-ink) 26%, var(--color-night)); --hairline-lo: color-mix(in oklch, var(--color-ink) 16%, var(--color-night)); --hairline-stroke: 0.8; }
+.map__stage { --hairline-plate: var(--color-night); --hairline-hi: var(--color-accent); --hairline-edge: color-mix(in oklch, var(--color-ink) 42%, var(--color-night)); --hairline-mid: color-mix(in oklch, var(--color-ink) 40%, var(--color-night)); --hairline-lo: color-mix(in oklch, var(--color-ink) 16%, var(--color-night)); --hairline-stroke: 0.8; }
 .map__cap { margin-top: var(--space-sm); min-height: 1.6em; font-size: var(--text-sm); color: var(--color-ink-2); }
 .map__read { font-weight: 700; color: var(--color-ink); }
 .map__read:empty, .map.is-reading .map__hint { display: none; }
