@@ -386,7 +386,10 @@
   // Lange Adressen dürfen nach @ und Punkten umbrechen statt mitten im Wort.
   function breakable(el, text) {
     el.textContent = '';
-    text.split(/(?<=[@.])/).forEach((part, i) => { if (i) el.append(document.createElement('wbr')); el.append(part); });
+    // Umbruch zuerst nach dem @, dann an den Punkten der Domain; der Namensteil bleibt zusammen.
+    const at = text.lastIndexOf('@');
+    const parts = at < 0 ? [text] : [text.slice(0, at + 1), ...text.slice(at + 1).split(/(?<=\.)/)];
+    parts.forEach((part, i) => { if (i) el.append(document.createElement('wbr')); el.append(part); });
   }
   function renderDone() {
     if (!doneState) return;
