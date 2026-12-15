@@ -738,9 +738,11 @@ var HL = (() => {
         ul.querySelectorAll('li').forEach((li) => { const on = want.has(li.textContent.trim()); li.classList.toggle('is-lit', on); any = any || on; });
         ul.classList.toggle('is-dimmed', any);
         // Auf dem Handy ist die Liste ein Band über dem Globus: die leuchtende Sprache rückt in die Mitte.
-        const li = ul.querySelector('li.is-lit');
+        // Mehrere Sprachen (z. B. Englisch und Französisch für Kanada): die ganze Gruppe steht mittig über dem Globus.
+        const lit = ul.querySelectorAll('li.is-lit'), li = lit[0];
         if (li && ul.scrollWidth > ul.clientWidth + 1) {
-          const left = li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2;
+          const end = lit[lit.length - 1], mid = (li.offsetLeft + end.offsetLeft + end.offsetWidth) / 2;
+          const left = mid - ul.clientWidth / 2;
           ul.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         }
       });
@@ -1078,11 +1080,18 @@ function mountGlobe({ stage, svg, read }, value) {
   bag.on(knob, "pointerup", end);
   bag.on(knob, "pointercancel", end);
   bag.on(knob, "keydown", (e) => {
-    const step = { ArrowRight: 6, ArrowUp: 6, ArrowLeft: -6, ArrowDown: -6, PageUp: 30, PageDown: -30 }[e.key];
-    if (!step) return;
-    e.preventDefault(); turn(th + rad(step));
+    // Pfeiltasten springen zum nächsten Sprachland in diese Richtung (sonst rastet ein kleiner Schritt wieder zurück).
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    const from = tw0 ? tw0.to : th;
+    let best = null, bd = Infinity;
+    for (const d of det) { const g = wrap(d.th - from) * dir; if (g > 0.01 && g < bd) { bd = g; best = d; } }
+    if (!best) return;
+    dial = false; pick(best);
+    read.textContent = NAMES[best.k] + " · " + langsOf(best.k);
+    tw0 = tween(th); tset(tw0, th + wrap(best.th - th), performance.now(), 0); B.wake();
   });
-  bag.on(knob, "keyup", (e) => { if (/^(Arrow|Page)/.test(e.key)) release(0); });
   bag.add(() => knob.remove());
 
   const B = register(stage, (dt, now) => {

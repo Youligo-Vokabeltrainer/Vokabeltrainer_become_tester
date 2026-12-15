@@ -49,7 +49,6 @@
     "t5": "The email of your Google account",
     "t6": "Count me in",
     "t7b": "Important: use the same address you are signed in with on the Play Store (usually @gmail.com).",
-    "t7c": "You need an Android phone with version 8 or newer. You can check under Settings › About phone.",
     "t7": "I will send the instructions and the download link there.",
     "t7d": "Next: open the email, join the Google Group, get the app. It takes about two minutes.",
     "td1": "Open the email and follow the link",
@@ -556,7 +555,7 @@
   function openThanks(addr) {
     thanks.querySelectorAll('[data-thanks-email]').forEach((b) => { b.textContent = addr; });
     if (typeof thanks.showModal === 'function') thanks.showModal(); else thanks.setAttribute('open', '');
-    thanks.querySelector('button').focus();
+    thanks.querySelector('button').focus({ preventScroll: true });
   }
   thanks.addEventListener('click', (e) => { if (e.target === thanks) thanks.close(); });   // click on the backdrop closes
   // "Was ist Nimby": the phone shows the screen of the step nearest the middle of the window.
@@ -608,7 +607,7 @@
   if (pick && !saved && !asked && typeof pick.showModal === 'function') {
     pick.addEventListener('close', () => { const v = pick.returnValue === 'en' || pick.returnValue === 'de' ? pick.returnValue : start; setLang(v); followLang(); });
     pick.showModal();
-    pick.querySelector(`button[value="${start}"]`).focus();
+    pick.querySelector(`button[value="${start}"]`).focus({ preventScroll: true });
   }
   // Computer: kommt die Sprachkarte nach dem Scrollen in die Nähe ihres Platzes, zieht die Seite sie sanft ganz ins Bild (Überschrift oben, Liste darunter sichtbar).
   const snapHead = document.querySelector('.langs__head');
