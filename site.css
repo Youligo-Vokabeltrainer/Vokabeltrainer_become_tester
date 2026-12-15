@@ -966,3 +966,12 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .langs .seg { flex-wrap: nowrap; gap: 2px; }
   .langs .seg button { padding: 0 var(--space-xs); font-size: 0.8125rem; }
 }
+
+/* Handy (Julian 15.12.): Globus etwas größer, Sprachnamen im Band eine Stufe kleiner, Drehregler schmaler und leiser. */
+@media (max-width: 40rem) {
+  .map__stage[data-hairline="globus"] { width: clamp(15rem, min(88vw, 100svh - 24rem), 100%); }
+  .langs__list { font-size: var(--text-xl); gap: var(--space-md); }
+  .globe-dial { width: 72%; height: 44px; margin-inline: auto; }
+  .globe-dial::before { inset: 15px 0; background: repeating-linear-gradient(90deg, color-mix(in oklch, var(--color-ink) 28%, var(--color-night)) 0 1px, transparent 1px 9px) var(--off, 0px) 50% / 9px 7px repeat-x, color-mix(in oklch, var(--color-night) 70%, transparent); }
+  .globe-dial::after { width: 24px; height: 24px; margin: -12px 0 0 -12px; border-width: 2px; }
+}
