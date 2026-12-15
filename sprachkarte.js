@@ -898,10 +898,19 @@ function mountGlobe({ stage, svg, read }, value) {
   const Wv = [V[1] * U[2] - V[2] * U[1], V[2] * U[0] - V[0] * U[2], V[0] * U[1] - V[1] * U[0]];
   const rim = [];
   for (let n = 0; n < 72; n++) { const t = (n / 72) * 2 * Math.PI, a = Math.cos(t), b = Math.sin(t); rim.push(P(RB * (a * U[0] + b * Wv[0]), RB * (a * U[1] + b * Wv[1]), ZC + RB * (a * U[2] + b * Wv[2]))); }
-  mk("path", { class: "sil", d: poly(rim) }, g);
+  const STYLE = window.__globeStyle || "tiles";
+  const ball = mk("path", { class: "sil", d: poly(rim) }, g);
+  if (STYLE === "glow") {
+    const defs = mk("defs", {}, svg), gr = mk("radialGradient", { id: "gv-atm", cx: "0.42", cy: "0.38", r: "0.62" }, defs);
+    mk("stop", { offset: "0", class: "gv-s0" }, gr); mk("stop", { offset: "0.78", class: "gv-s1" }, gr); mk("stop", { offset: "1", class: "gv-s2" }, gr);
+    ball.setAttribute("style", "fill:url(#gv-atm)");
+  }
+  const grat = STYLE === "pins" ? mk("path", { class: "gv-grat" }, g) : null;
+  const halo = STYLE === "glow" ? mk("g", {}, g) : null;
   // Jedes Landfeld ist eine kleine Säule, die aus der Kugel steht, wie auf der Desktop-Karte.
   const pg = mk("g", {}, g);
-  for (const q of pts) { q.el = mk("path", { class: "st sil" }, pg); q.cls = ""; q.vis = true; }
+  for (const q of pts) { q.el = mk(STYLE === "saeulen" ? "path" : "circle", { class: "st sil" }, pg); q.cls = ""; q.vis = true; if (halo) { q.h = mk("circle", { class: "gv halo", r: 0 }, halo); } }
+  const pin = STYLE === "pins" ? { line: mk("path", { class: "gv pinline" }, g), head: mk("circle", { class: "gv pinhead", r: 0 }, g) } : null;
   const [cx, cy] = P(0, 0, ZC), rs = Math.hypot(rim[0][0] - cx, rim[0][1] - cy);
 
   const span = rad(300);
@@ -919,10 +928,39 @@ function mountGlobe({ stage, svg, read }, value) {
     const nx = (-dy / L) * CAP, ny = (dx / L) * CAP, f = (n) => n.toFixed(1);
     return `M${f(b[0] + nx)} ${f(b[1] + ny)}L${f(t[0] + nx)} ${f(t[1] + ny)}A${CAP} ${CAP} 0 0 0 ${f(t[0] - nx)} ${f(t[1] - ny)}L${f(b[0] - nx)} ${f(b[1] - ny)}A${CAP} ${CAP} 0 0 0 ${f(b[0] + nx)} ${f(b[1] + ny)}Z`;
   }
+  const toW = (la, lo) => { const l = lo + th, c = Math.cos(la); return tw(c * Math.cos(l), c * Math.sin(l), Math.sin(la)); };
+  const S = (w, k = 1) => P(RB * k * w[0], RB * k * w[1], ZC + RB * k * w[2]);
+  function drawAlt(rv) {
+    let sx = 0, sy = 0, n = 0, top = 1e9;
+    for (const q of pts) {
+      const w = toW(q.la, q.lo), z = dotV(w), vis = z > 0.03;
+      if (vis !== q.vis) { q.vis = vis; q.el.setAttribute("display", vis ? "inline" : "none"); if (q.h) q.h.setAttribute("display", vis ? "inline" : "none"); }
+      if (!vis) continue;
+      const on = q.k === chosen.k, lang = !!langsOf(q.k), p = S(w);
+      const r = STYLE === "tiles" ? 2.9 * (0.3 + 0.7 * z) * (on ? 1 + 0.6 * rv : 1) : STYLE === "glow" ? (1.5 + (on ? 1.2 * rv : 0)) * (0.45 + 0.55 * z) : 1.15 + (on ? 0.5 * rv : 0);
+      q.el.setAttribute("cx", p[0].toFixed(1)); q.el.setAttribute("cy", p[1].toFixed(1)); q.el.setAttribute("r", r.toFixed(2));
+      const cls = on ? "gv on" : lang ? (chosen.k < 0 ? "gv lang" : "gv lang dim") : "gv land";
+      if (cls !== q.cls) { q.cls = cls; q.el.setAttribute("class", cls); }
+      if (q.h) { q.h.setAttribute("cx", p[0].toFixed(1)); q.h.setAttribute("cy", p[1].toFixed(1)); q.h.setAttribute("r", on ? (9 * rv * (0.5 + 0.5 * z)).toFixed(1) : 0); }
+      if (on) { sx += p[0]; sy += p[1]; n++; }
+    }
+    if (grat) {
+      let d = "";
+      const line = (f) => { let open = false; for (let i = 0; i <= 60; i++) { const w = f(i / 60), z = dotV(w); if (z <= 0) { open = false; continue; } const p = S(w); d += (open ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); open = true; } };
+      for (let lo = 0; lo < 360; lo += 30) line((t) => toW(rad(-90 + 180 * t), rad(lo)));
+      for (let la = -60; la <= 60; la += 30) line((t) => toW(rad(la), rad(360 * t)));
+      grat.setAttribute("d", d);
+    }
+    if (pin) {
+      if (n) { const bx = sx / n, by = sy / n, hy = by - 34 * rv; pin.line.setAttribute("d", `M${bx.toFixed(1)} ${by.toFixed(1)}L${bx.toFixed(1)} ${hy.toFixed(1)}`); pin.head.setAttribute("cx", bx.toFixed(1)); pin.head.setAttribute("cy", hy.toFixed(1)); pin.head.setAttribute("r", (6 * rv).toFixed(1)); }
+      else { pin.line.setAttribute("d", ""); pin.head.setAttribute("r", 0); }
+    }
+  }
   function draw() {
     const rv = tval(riseTw, performance.now()), key = th + rv * 1e-3;
     if (key === drawn) return;
     drawn = key;
+    if (STYLE !== "saeulen") { drawAlt(rv); return; }
     const order = [];
     for (const q of pts) {
       const l = q.lo + th, c = Math.cos(q.la), w = tw(c * Math.cos(l), c * Math.sin(l), Math.sin(q.la));

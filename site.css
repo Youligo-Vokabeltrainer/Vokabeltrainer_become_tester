@@ -856,6 +856,17 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .map__hint .hint--fine, .map__hint .hint--touch { display: none; }
   .hint--globe { display: inline; }
   .map__stage[data-hairline="globus"] .st.is-on { fill: var(--color-accent); }
+  .map__stage[data-hairline="globus"] .gv { stroke: none; transition: fill 260ms var(--ease-out); }
+  .map__stage[data-hairline="globus"] .gv.land { fill: color-mix(in oklch, var(--color-ink) 24%, var(--color-night)); }
+  .map__stage[data-hairline="globus"] .gv.lang, .map__stage[data-hairline="globus"] .gv.on { fill: var(--color-accent); }
+  .map__stage[data-hairline="globus"] .gv.lang.dim { fill: color-mix(in oklch, var(--color-ink) 30%, var(--color-night)); }
+  .map__stage[data-hairline="globus"] .gv.halo { fill: var(--color-accent); opacity: 0.22; }
+  .map__stage[data-hairline="globus"] .gv.pinline { fill: none; stroke: var(--color-accent); stroke-width: 1.6; }
+  .map__stage[data-hairline="globus"] .gv.pinhead { fill: var(--color-accent); stroke: var(--color-night); stroke-width: 2.5; }
+  .map__stage[data-hairline="globus"] .gv-grat { fill: none; stroke: color-mix(in oklch, var(--color-ink) 20%, var(--color-night)); stroke-width: 0.6; }
+  .map__stage[data-hairline="globus"] .gv-s0 { stop-color: color-mix(in oklch, var(--color-night) 70%, var(--brand-1)); }
+  .map__stage[data-hairline="globus"] .gv-s1 { stop-color: var(--color-night); }
+  .map__stage[data-hairline="globus"] .gv-s2 { stop-color: color-mix(in oklch, var(--color-night) 55%, var(--brand-2)); }
   .globe-dial { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: var(--space-sm) 0 0; background: transparent; cursor: grab; touch-action: pan-y; }
   .globe-dial::-webkit-slider-runnable-track { height: 28px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--hairline-mid, var(--color-rule)) 0 1px, transparent 1px 9px) center / calc(100% - 28px) 12px no-repeat, var(--color-night); }
   .globe-dial::-moz-range-track { height: 28px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--color-rule) 0 1px, transparent 1px 9px) center / calc(100% - 28px) 12px no-repeat, var(--color-night); }
