@@ -874,7 +874,9 @@ function mount({ stage, svg, read }, value) {
       c.el.g.classList.toggle("pulse", on);
       c.sp.t = on ? c.h0 + 7 : c.h0;
     }
-    read.textContent = name;
+    // Die Lesezeile spricht die Sprache der Seite, egal aus welcher Liste der Name kommt.
+    const de = Object.keys(LANG_EN).find((d) => LANG_EN[d] === name) || name;
+    read.textContent = isEn() ? (LANG_EN[de] || name) : de;
     B.wake();
     focusT = setTimeout(clearFocus, ms);
   };
