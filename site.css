@@ -918,3 +918,8 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 .mascot.is-worried .n-mouth--worried { opacity: 1; }
 .mascot.is-worried .n-mouth--calm, .mascot.is-worried .n-mouth--happy { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .n-mouth--worried { transition: none; } }
+
+/* Handy: der Globus kleiner und mittig, damit Überschrift, Sprachband, Globus, Regler und Hinweis auf einen Bildschirm passen. */
+@media (max-width: 40rem) {
+  .map__stage[data-hairline="globus"] { width: clamp(14rem, min(78vw, 100svh - 27rem), 100%); margin-inline: auto; }
+}
