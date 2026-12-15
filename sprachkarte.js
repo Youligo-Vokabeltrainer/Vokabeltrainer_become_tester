@@ -852,7 +852,95 @@ function mount({ stage, svg, read }, value) {
   };
 }
 
-hairline({
+// Auf dem Handy: ein Globus aus Landpunkten. Wischen quer über die Kugel dreht ihn,
+// er rastet am nächsten Land mit einer App-Sprache ein.
+function mountGlobe({ stage, svg, read }, value) {
+  const { tween, tset, tval, tdone, poly, rad } = HL;
+  const bag = disposer();
+  const RB = 60, ZC = 96, TILT = rad(23.5);
+  const C = Cam(45, 0.5, 2.1);
+  fit(C, [[0, 0, ZC - RB], [0, 0, ZC + RB], [-RB, RB, ZC], [RB, -RB, ZC]], 200, 160);
+  const P = proj(C);
+  // Die Blickrichtung: die eine Richtung, die P nicht sieht.
+  const o = P(0, 0, 0), e = [P(1, 0, 0), P(0, 1, 0), P(0, 0, 1)].map((q) => [q[0] - o[0], q[1] - o[1]]);
+  let V = [e[1][0] * e[2][1] - e[2][0] * e[1][1], e[2][0] * e[0][1] - e[0][0] * e[2][1], e[0][0] * e[1][1] - e[1][0] * e[0][1]];
+  const vn = Math.hypot(...V); V = V.map((x) => x / vn); if (V[2] < 0) V = V.map((x) => -x);
+  const cs = Math.cos(TILT), sn = Math.sin(TILT);
+  const tw = (x, y, z) => [x, y * cs - z * sn, y * sn + z * cs];
+  const dotV = (q) => q[0] * V[0] + q[1] * V[1] + q[2] * V[2];
+  const FRONT = Math.atan2(V[1] * cs + V[2] * sn, V[0]);
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+  // Ein Punkt je 4°-Feld Land, aus derselben Karte wie auf dem Desktop.
+  const pts = [];
+  for (let j = 0; j < ROWS; j += 2) for (let i = 0; i < COLS; i += 2) {
+    let code = "..";
+    for (const [dj, di] of [[0, 0], [0, 1], [1, 0], [1, 1]]) { const c = MAP[j + dj] ? MAP[j + dj].slice(2 * (i + di), 2 * (i + di) + 2) : ".."; if (c !== "..") { code = c; break; } }
+    if (code === "..") continue;
+    const k = AL.indexOf(code[0]) * AL.length + AL.indexOf(code[1]);
+    pts.push({ la: rad(Math.round(75 - 2.03 * (j + 1))), lo: -rad(((2 * i - 166 + 180) % 360) - 180), k });
+  }
+  const cent = new Map();
+  for (const q of pts) { const c = cent.get(q.k) || [0, 0, 0]; c[0] += Math.cos(q.lo); c[1] += Math.sin(q.lo); c[2]++; cent.set(q.k, c); }
+  let det = [], home = null;
+  function detents() {
+    det = [];
+    cent.forEach((c, k) => { if (langsOf(k) && c[2] >= 3) det.push({ k, th: FRONT - Math.atan2(c[1], c[0]) }); });
+    home = det.find((d) => NAMES[d.k] === "Frankreich") || det[0];
+  }
+  detents();
+  const nearest = (th) => det.reduce((b, d) => (Math.abs(wrap(d.th - th)) < Math.abs(wrap(b.th - th)) ? d : b));
+
+  const g = mk("g", {}, svg);
+  const u = [V[1], -V[0], 0], ul = Math.hypot(...u), U = u.map((x) => x / ul);
+  const Wv = [V[1] * U[2] - V[2] * U[1], V[2] * U[0] - V[0] * U[2], V[0] * U[1] - V[1] * U[0]];
+  const rim = [];
+  for (let n = 0; n < 72; n++) { const t = (n / 72) * 2 * Math.PI, a = Math.cos(t), b = Math.sin(t); rim.push(P(RB * (a * U[0] + b * Wv[0]), RB * (a * U[1] + b * Wv[1]), ZC + RB * (a * U[2] + b * Wv[2]))); }
+  mk("path", { class: "sil", d: poly(rim) }, g);
+  for (const q of pts) { q.el = mk("circle", { class: "dot off", r: 1.25 }, g); q.cls = ""; }
+  const [cx, cy] = P(0, 0, ZC), rs = Math.hypot(rim[0][0] - cx, rim[0][1] - cy);
+
+  const span = rad(300);
+  let chosen = home, drawn = NaN, th = home.th;
+  const tw0 = tween(home.th);
+  function draw() {
+    if (th === drawn) return;
+    drawn = th;
+    for (const q of pts) {
+      const l = q.lo + th, c = Math.cos(q.la), w = tw(c * Math.cos(l), c * Math.sin(l), Math.sin(q.la));
+      const vis = dotV(w) > 0.16;
+      q.el.setAttribute("display", vis ? "inline" : "none");
+      if (!vis) continue;
+      q.el.setAttribute("cx", (P(RB * w[0], RB * w[1], ZC + RB * w[2])[0]).toFixed(1));
+      q.el.setAttribute("cy", (P(RB * w[0], RB * w[1], ZC + RB * w[2])[1]).toFixed(1));
+      const cls = (langsOf(q.k) ? "dot" : "dot off") + (q.k === chosen.k ? " is-on" : "");
+      if (cls !== q.cls) { q.cls = cls; q.el.setAttribute("class", cls); q.el.setAttribute("r", q.k === chosen.k ? 2 : 1.25); }
+    }
+  }
+  const B = register(stage, (dt, now) => { th = tval(tw0, now); draw(); return !tdone(tw0, now); });
+  bag.add(B.unregister);
+  draw();
+
+  let over = null;
+  function aim() {
+    let d = home;
+    if (over && Math.abs(over[1] - cy) < rs * 1.2 && Math.abs(over[0] - cx) < rs * 1.4) {
+      d = nearest(home.th - Math.max(-1, Math.min(1, (over[0] - cx) / rs)) * span / 2);
+      read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
+    } else read.textContent = "rest";
+    const now = performance.now(), cur = tval(tw0, now);
+    if (d !== chosen) { chosen = d; drawn = NaN; tset(tw0, cur + wrap(d.th - cur), now, 0); }
+    B.wake();
+  }
+  stage.sprachen = (from) => { active = new Set(FROM[from] || FROM.de); detents(); chosen = null; drawn = NaN; aim(); };
+  bag.add(pointer(stage, { move: (p) => { over = p; aim(); }, leave: () => { over = null; aim(); } }));
+  bag.add(() => svg.replaceChildren());
+  return { set: () => {}, destroy: bag.dispose };
+}
+
+const phone = matchMedia("(max-width: 40rem)").matches;
+if (phone) hairline({ name: "globus", means: "Ein Globus aus Landpunkten: Wischen dreht ihn zu einem Land mit einer App-Sprache.", rules: [1, 4, 5, 8], range: [200, 300, 400], tour: null, mount: mountGlobe });
+else hairline({
   name: "sprachkarte",
   means: "Die Welt aus kleinen Säulen: unter dem Zeiger steigt das Land am höchsten, die Länder der App-Sprachen leuchten.",
   rules: [1, 3, 5, 9],

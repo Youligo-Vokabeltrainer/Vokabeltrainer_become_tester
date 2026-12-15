@@ -847,3 +847,11 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .nav::before { display: none; }
   .wordmark__sub { display: none; }
 }
+/* Phones: the map becomes a globe (sprachkarte.js), shown whole, with its own hint. */
+.hint--globe { display: none; }
+@media (max-width: 40rem) {
+  .map__crop { clip-path: none; aspect-ratio: auto; }
+  .map__crop > .map__stage[data-hairline] { margin-top: 0; }
+  .map__hint .hint--fine, .map__hint .hint--touch { display: none; }
+  .hint--globe { display: inline; }
+}
