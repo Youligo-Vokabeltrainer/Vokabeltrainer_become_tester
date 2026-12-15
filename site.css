@@ -841,3 +841,9 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .hero__counter { padding-top: var(--space-3xl); }
   .mascot-wrap { width: 150px; }
 }
+/* Phones: the bar stays at the top of the page instead of following the scroll, and the wordmark is just "Nimby". */
+@media (max-width: 40rem) {
+  .nav { position: relative; }
+  .nav::before { display: none; }
+  .wordmark__sub { display: none; }
+}
