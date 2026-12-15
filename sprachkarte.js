@@ -899,25 +899,47 @@ function mountGlobe({ stage, svg, read }, value) {
   const rim = [];
   for (let n = 0; n < 72; n++) { const t = (n / 72) * 2 * Math.PI, a = Math.cos(t), b = Math.sin(t); rim.push(P(RB * (a * U[0] + b * Wv[0]), RB * (a * U[1] + b * Wv[1]), ZC + RB * (a * U[2] + b * Wv[2]))); }
   mk("path", { class: "sil", d: poly(rim) }, g);
-  for (const q of pts) { q.el = mk("circle", { class: "dot off", r: 1.25 }, g); q.cls = ""; }
+  // Jedes Landfeld ist eine kleine Säule, die aus der Kugel steht, wie auf der Desktop-Karte.
+  const pg = mk("g", {}, g);
+  for (const q of pts) { q.el = mk("path", { class: "st sil" }, pg); q.cls = ""; q.vis = true; }
   const [cx, cy] = P(0, 0, ZC), rs = Math.hypot(rim[0][0] - cx, rim[0][1] - cy);
 
   const span = rad(300);
   const NONE = { k: -1 }, SPIN = 0.16;
-  let chosen = NONE, drawn = NaN, th = home.th, tw0 = null;
+  let chosen = NONE, drawn = NaN, th = home.th, tw0 = null, riseTw = tween(1), frame = 0;
+  const H0 = 0.07, H1 = 0.045, HUP = 0.34, CAP = 1.3;
+  function pick(d) {
+    if (d === chosen) return;
+    chosen = d; drawn = NaN;
+    riseTw = tween(0); tset(riseTw, 1, performance.now(), 0);
+  }
+  // Eine Säule als Kapsel zwischen zwei Bildpunkten: zwei Kanten und zwei runde Enden.
+  function capsule(b, t) {
+    let dx = t[0] - b[0], dy = t[1] - b[1]; const L = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / L) * CAP, ny = (dx / L) * CAP, f = (n) => n.toFixed(1);
+    return `M${f(b[0] + nx)} ${f(b[1] + ny)}L${f(t[0] + nx)} ${f(t[1] + ny)}A${CAP} ${CAP} 0 0 0 ${f(t[0] - nx)} ${f(t[1] - ny)}L${f(b[0] - nx)} ${f(b[1] - ny)}A${CAP} ${CAP} 0 0 0 ${f(b[0] + nx)} ${f(b[1] + ny)}Z`;
+  }
   function draw() {
-    if (th === drawn) return;
-    drawn = th;
+    const rv = tval(riseTw, performance.now()), key = th + rv * 1e-3;
+    if (key === drawn) return;
+    drawn = key;
+    const order = [];
     for (const q of pts) {
       const l = q.lo + th, c = Math.cos(q.la), w = tw(c * Math.cos(l), c * Math.sin(l), Math.sin(q.la));
-      const vis = dotV(w) > 0.16;
-      q.el.setAttribute("display", vis ? "inline" : "none");
+      const z = dotV(w), vis = z > 0.04;
+      if (vis !== q.vis) { q.vis = vis; q.el.setAttribute("display", vis ? "inline" : "none"); }
       if (!vis) continue;
-      q.el.setAttribute("cx", (P(RB * w[0], RB * w[1], ZC + RB * w[2])[0]).toFixed(1));
-      q.el.setAttribute("cy", (P(RB * w[0], RB * w[1], ZC + RB * w[2])[1]).toFixed(1));
-      const cls = (langsOf(q.k) ? "dot" : "dot off") + (q.k === chosen.k ? " is-on" : "");
-      if (cls !== q.cls) { q.cls = cls; q.el.setAttribute("class", cls); q.el.setAttribute("r", q.k === chosen.k ? 1.9 : 1.15); }
+      const on = q.k === chosen.k, lang = !!langsOf(q.k);
+      // Senkrecht nach oben, wie die Säulen der Desktop-Karte: so sieht man die Höhe auch vorne in der Mitte.
+      const h = RB * ((lang ? H0 : H1) + (on ? HUP * rv : 0));
+      q.el.setAttribute("d", capsule(P(RB * w[0], RB * w[1], ZC + RB * w[2]), P(RB * w[0], RB * w[1], ZC + RB * w[2] + h)));
+      // Ist ein Land gewählt, treten die anderen Sprachländer ins Grau zurück: nur eines leuchtet.
+      const cls = on ? "st hi is-on" : lang && chosen.k < 0 ? "st hi" : "st sil";
+      if (cls !== q.cls) { q.cls = cls; q.el.setAttribute("class", cls); }
+      q.z = z + (on ? 2 : 0); order.push(q);
     }
+    // Hinten zuerst malen; die Reihenfolge ändert sich langsam, also nur alle paar Bilder neu.
+    if (frame++ % 8 === 0 || rv < 1) { order.sort((a, b) => a.z - b.z); for (const q of order) pg.appendChild(q.el); }
   }
   // Unberührt dreht sich der Globus langsam; die Schleife schläft außerhalb des Bildschirms.
   // Der Drehregler unter der Kugel: dreht den Globus von Hand und folgt ihm, wenn er sich selbst dreht.
@@ -935,7 +957,7 @@ function mountGlobe({ stage, svg, read }, value) {
     dial = true; tw0 = null;
     th = BASE + rad(Number(knob.value));
     const d = nearest(th);
-    if (d !== chosen) { chosen = d; drawn = NaN; }
+    pick(d);
     drawn = NaN;
     read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
     B.wake();
@@ -948,8 +970,9 @@ function mountGlobe({ stage, svg, read }, value) {
   bag.add(() => knob.remove());
 
   const B = register(stage, (dt, now) => {
-    if (tw0) { th = tval(tw0, now); draw(); sync(); return !tdone(tw0, now); }
-    if (dial || reducedMotion()) { draw(); return false; }
+    const rising = !tdone(riseTw, now);
+    if (tw0) { th = tval(tw0, now); draw(); sync(); return !tdone(tw0, now) || rising; }
+    if (dial || reducedMotion()) { draw(); return rising; }
     th += SPIN * dt; draw(); sync(); return true;
   });
   bag.add(B.unregister);
@@ -959,19 +982,19 @@ function mountGlobe({ stage, svg, read }, value) {
   function aim() {
     let d = NONE; dial = false;
     if (over && Math.abs(over[1] * 1.25 - 40 - cy) < rs * 1.2 && Math.abs(over[0] - cx) < rs * 1.4) {
-      d = nearest(home.th - Math.max(-1, Math.min(1, (over[0] - cx) / rs)) * span / 2);
       if (!tw0) home = nearest(th);
+      d = nearest(home.th - Math.max(-1, Math.min(1, (over[0] - cx) / rs)) * span / 2);
       read.textContent = NAMES[d.k] + " · " + langsOf(d.k);
     } else read.textContent = "rest";
     const now = performance.now();
     if (d !== chosen) {
-      chosen = d; drawn = NaN;
+      pick(d);
       if (d === NONE) tw0 = null;
       else { const cur = tw0 ? tval(tw0, now) : th; tw0 = tween(cur); tset(tw0, cur + wrap(d.th - cur), now, 0); }
     }
     B.wake();
   }
-  stage.sprachen = (from) => { active = new Set(FROM[from] || FROM.de); detents(); chosen = null; drawn = NaN; aim(); };
+  stage.sprachen = (from) => { active = new Set(FROM[from] || FROM.de); detents(); chosen = { k: -2 }; drawn = NaN; aim(); };
   bag.add(pointer(stage, { move: (p) => { over = p; aim(); }, leave: () => { over = null; aim(); } }));
   bag.add(() => svg.replaceChildren());
   return { set: () => {}, destroy: bag.dispose };

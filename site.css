@@ -855,6 +855,7 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   .map__stage[data-hairline="globus"] { aspect-ratio: 1; margin-inline: calc(-1 * var(--gutter)); }
   .map__hint .hint--fine, .map__hint .hint--touch { display: none; }
   .hint--globe { display: inline; }
+  .map__stage[data-hairline="globus"] .st.is-on { fill: var(--color-accent); }
   .globe-dial { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: var(--space-sm) 0 0; background: transparent; cursor: grab; touch-action: pan-y; }
   .globe-dial::-webkit-slider-runnable-track { height: 28px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--hairline-mid, var(--color-rule)) 0 1px, transparent 1px 9px) center / calc(100% - 28px) 12px no-repeat, var(--color-night); }
   .globe-dial::-moz-range-track { height: 28px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--color-rule) 0 1px, transparent 1px 9px) center / calc(100% - 28px) 12px no-repeat, var(--color-night); }
