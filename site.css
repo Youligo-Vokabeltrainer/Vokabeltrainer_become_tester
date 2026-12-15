@@ -756,7 +756,7 @@ body { font-weight: 500; }
 .mascot.is-worried .n-look { transform: translate(0, 10px); }
 /* Phone tour: inactive steps dim their heading by colour, the text stays readable. */
 .js .show__step { opacity: 1; }
-.js .show__step:not(.is-on) h3 { color: color-mix(in oklch, var(--brand-1) 45%, var(--color-light)); }
+.js .show__step:not(.is-on) h3 { color: color-mix(in oklch, var(--brand-1) 70%, var(--color-light)); }
 .js .show__step:not(.is-on) p { color: var(--color-light-muted); }
 /* Map hint: on touch screens no "point at a country" (the countries are too small to tap). */
 .hint--touch { display: none; }
