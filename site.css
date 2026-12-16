@@ -1078,3 +1078,10 @@ dialog { overscroll-behavior: contain; }
 @media (prefers-reduced-motion: reduce) { .hero__more__glass { animation: none; transition: opacity 200ms linear; } .is-scrolled .hero__more__glass { scale: 1; filter: none; } }
 @media (prefers-reduced-transparency: reduce) { .hero__more__glass::after { background: var(--color-light); } }
 @media (prefers-contrast: more) { .hero__more__glass::before, .hero__more__glass::after { background: var(--color-light); } }
+
+/* Schrift unter der Karte (Desktop): der Hinweis gehört zur Karte (leise, normale Stärke), der Zähler zur Sprachliste;
+   zwischen beiden Gruppen mehr Luft als innerhalb. Die Lesezeile bleibt kräftig, weil sie antwortet. */
+@media (min-width: 40.0625rem) {
+  .map__cap { font-weight: 400; margin-bottom: var(--space-xl); }
+  .map__read { font-size: var(--text-md); }
+}

@@ -724,7 +724,7 @@ var HL = (() => {
     let text = '';
     const read = {
       get textContent() { return text; },
-      set textContent(v) { if (String(v) === text) return; text = String(v); out.textContent = text === 'rest' ? '' : text; out.closest('.map').classList.toggle('is-reading', text !== 'rest'); light(text); },
+      set textContent(v) { if (String(v) === text) return; text = String(v); out.textContent = text === 'rest' ? '' : text.replace(' · ', ': '); out.closest('.map').classList.toggle('is-reading', text !== 'rest'); light(text); },
     };
     // Die Sprachen des Landes leuchten in der Liste darunter auf.
     const EN = { Englisch: 'English', Deutsch: 'German', 'Französisch': 'French', Spanisch: 'Spanish', Italienisch: 'Italian', Portugiesisch: 'Portuguese', 'Niederländisch': 'Dutch', Schwedisch: 'Swedish', Finnisch: 'Finnish', Polnisch: 'Polish', Tschechisch: 'Czech', 'Rumänisch': 'Romanian', Russisch: 'Russian', Griechisch: 'Greek' };
