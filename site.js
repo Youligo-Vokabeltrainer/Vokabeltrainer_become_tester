@@ -551,7 +551,7 @@
   const navBar = document.querySelector('.nav');
   if (navBar) {
     let floating = null;
-    const onScroll = () => { const f = window.scrollY > 8; if (f !== floating) { floating = f; navBar.classList.toggle('is-floating', f); } };
+    const onScroll = () => { const f = window.scrollY > 8; if (f !== floating) { floating = f; navBar.classList.toggle('is-floating', f); document.documentElement.classList.toggle('is-scrolled', f); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }

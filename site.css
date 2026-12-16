@@ -1037,3 +1037,44 @@ dialog { overscroll-behavior: contain; }
 
 /* Tippfehler-Hinweis: bricht ein Link-Knopf um, bleibt sein Text linksbündig wie der Satz drumherum. */
 .field-error .link-btn { text-align: start; }
+
+/* Desktop: unten im Hero ein weicher Materialstreifen mit einem Pfeil nach unten (Apple-Art: Glas statt Fläche).
+   Der Streifen ist eine Scroll-Kante: Unschärfe, die nach oben ausläuft, keine harte Linie. Der Pfeil ist selbst aus Glas,
+   stupst in Scrollrichtung und ruht dazwischen. Beim ersten Scrollen geht er so, wie Glas geht: kleiner, unscharf, durchsichtig. */
+.hero__more { display: none; }
+@media (min-width: 60.0625rem) {
+  .hero__more { position: absolute; inset: auto 0 0; z-index: 0; height: 128px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-md); color: currentColor; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .hero__more::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklch, var(--brand-3) 40%, transparent));
+    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 70%); mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 70%);
+    transition: opacity 500ms var(--ease-out); }
+  /* Der Pfeil selbst ist Glas (Apple-Art): ein heller Lichtrand (::before) umschließt einen milchigen, unscharfen Kern (::after),
+     beide mit derselben Pfeilform als Maske, der Kern etwas schmaler. Oben fängt das Glas mehr Licht als unten. */
+  .hero__more__glass { position: relative; display: block; width: 46px; height: 26px; animation: nudge 2.8s infinite;
+    --chev-rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M9 9l27 22 27-22' fill='none' stroke='%23000' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --chev-core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M9 9l27 22 27-22' fill='none' stroke='%23000' stroke-width='6.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 3px 6px oklch(20% 0.10 281 / 0.35));
+    transition: scale 100ms var(--ease-out), opacity 400ms var(--ease-out), filter 400ms var(--ease-out); }
+  .hero__more__glass::before, .hero__more__glass::after { content: ""; position: absolute; inset: 0; }
+  .hero__more__glass::before { background: linear-gradient(to bottom, color-mix(in oklch, var(--color-light) 95%, transparent), color-mix(in oklch, var(--color-light) 35%, transparent) 70%, color-mix(in oklch, var(--color-light) 60%, transparent));
+    -webkit-mask: var(--chev-rim) center / contain no-repeat; mask: var(--chev-rim) center / contain no-repeat; }
+  .hero__more__glass::after { background: linear-gradient(to bottom, color-mix(in oklch, var(--color-light) 42%, transparent), color-mix(in oklch, var(--color-light) 14%, transparent));
+    -webkit-mask: var(--chev-core) center / contain no-repeat; mask: var(--chev-core) center / contain no-repeat; }
+  .hero__more:hover .hero__more__glass::after { background: linear-gradient(to bottom, color-mix(in oklch, var(--color-light) 58%, transparent), color-mix(in oklch, var(--color-light) 24%, transparent)); }
+  .hero__more:active .hero__more__glass { scale: 0.94; }
+  .hero__more:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; border-radius: var(--radius-control); }
+  .is-scrolled .hero__more { pointer-events: none; }
+  .is-scrolled .hero__more::before { opacity: 0; }
+  .is-scrolled .hero__more__glass { opacity: 0; scale: 0.85; filter: blur(6px); }
+}
+/* Ein Stups nach unten mit kurzem Nachfedern, dann Ruhe: weich wie eine gedämpfte Feder, nicht dauerndes Wippen. */
+@keyframes nudge {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  14% { translate: 0 6px; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  30% { translate: 0 -1px; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  40%, 100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero__more__glass { animation: none; transition: opacity 200ms linear; } .is-scrolled .hero__more__glass { scale: 1; filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .hero__more::before { -webkit-backdrop-filter: none; backdrop-filter: none; } .hero__more__glass::after { background: var(--color-light); } }
+@media (prefers-contrast: more) { .hero__more__glass::before, .hero__more__glass::after { background: var(--color-light); } }
