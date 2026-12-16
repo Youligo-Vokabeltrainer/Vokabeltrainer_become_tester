@@ -1067,8 +1067,10 @@ dialog { overscroll-behavior: contain; }
     -webkit-mask: var(--chev-core) center / contain no-repeat; mask: var(--chev-core) center / contain no-repeat; }
   .hero__more:hover .hero__more__glass::after { background: linear-gradient(to bottom, color-mix(in oklch, var(--color-light) 58%, transparent), color-mix(in oklch, var(--color-light) 24%, transparent)); }
   .hero__more:active .hero__more__glass { scale: 0.94; }
-  .hero__more:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; border-radius: var(--radius-control); }
-  .is-scrolled .hero__more { pointer-events: none; }
+  .hero__more:focus-visible { outline: none; }
+  .hero__more:focus-visible .hero__more__glass { outline: 2px solid currentColor; outline-offset: 6px; border-radius: var(--radius-control); }
+  .hero__more { transition: visibility 0s; }
+  .is-scrolled .hero__more { pointer-events: none; visibility: hidden; transition: visibility 0s linear 400ms; }
   .is-scrolled .hero__more::before { opacity: 0; }
   .is-scrolled .hero__more__glass { opacity: 0; scale: 0.85; filter: blur(6px); }
 }
