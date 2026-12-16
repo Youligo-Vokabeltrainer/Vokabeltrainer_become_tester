@@ -1042,17 +1042,12 @@ dialog { overscroll-behavior: contain; }
 /* Tippfehler-Hinweis: bricht ein Link-Knopf um, bleibt sein Text linksbündig wie der Satz drumherum. */
 .field-error .link-btn { text-align: start; }
 
-/* Desktop: unten im Hero ein weicher Materialstreifen mit einem Pfeil nach unten (Apple-Art: Glas statt Fläche).
-   Der Streifen ist eine Scroll-Kante: Unschärfe, die nach oben ausläuft, keine harte Linie. Der Pfeil ist selbst aus Glas,
+/* Desktop: unten im Hero ein Pfeil nach unten (Apple-Art: Glas statt Fläche).
+   Der Pfeil ist selbst aus Glas,
    stupst in Scrollrichtung und ruht dazwischen. Beim ersten Scrollen geht er so, wie Glas geht: kleiner, unscharf, durchsichtig. */
 .hero__more { display: none; }
 @media (min-width: 60.0625rem) {
   .hero__more { position: absolute; inset: auto 0 0; z-index: 0; height: 128px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-md); color: currentColor; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-  .hero__more::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, color-mix(in oklch, var(--brand-3) 40%, transparent));
-    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 70%); mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 70%);
-    transition: opacity 500ms var(--ease-out); }
   /* Der Pfeil selbst ist Glas (Apple-Art): ein heller Lichtrand (::before) umschließt einen milchigen, unscharfen Kern (::after),
      beide mit derselben Pfeilform als Maske, der Kern etwas schmaler. Oben fängt das Glas mehr Licht als unten. */
   .hero__more__glass { position: relative; display: block; width: 46px; height: 26px; animation: nudge 2.8s infinite;
@@ -1071,7 +1066,6 @@ dialog { overscroll-behavior: contain; }
   .hero__more:focus-visible .hero__more__glass { outline: 2px solid currentColor; outline-offset: 6px; border-radius: var(--radius-control); }
   .hero__more { transition: visibility 0s; }
   .is-scrolled .hero__more { pointer-events: none; visibility: hidden; transition: visibility 0s linear 400ms; }
-  .is-scrolled .hero__more::before { opacity: 0; }
   .is-scrolled .hero__more__glass { opacity: 0; scale: 0.85; filter: blur(6px); }
 }
 /* Ein Stups nach unten mit kurzem Nachfedern, dann Ruhe: weich wie eine gedämpfte Feder, nicht dauerndes Wippen. */
@@ -1082,5 +1076,5 @@ dialog { overscroll-behavior: contain; }
   40%, 100% { translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__more__glass { animation: none; transition: opacity 200ms linear; } .is-scrolled .hero__more__glass { scale: 1; filter: none; } }
-@media (prefers-reduced-transparency: reduce) { .hero__more::before { -webkit-backdrop-filter: none; backdrop-filter: none; } .hero__more__glass::after { background: var(--color-light); } }
+@media (prefers-reduced-transparency: reduce) { .hero__more__glass::after { background: var(--color-light); } }
 @media (prefers-contrast: more) { .hero__more__glass::before, .hero__more__glass::after { background: var(--color-light); } }
