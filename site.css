@@ -893,8 +893,9 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
 @media (max-width: 40rem) {
   .show__stage { top: 0; padding-top: var(--space-sm); height: calc(var(--pw) * 2.2 + var(--space-sm)); }
   .show__stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--space-2xl); background: linear-gradient(var(--color-light) 35%, transparent); pointer-events: none; }
-  .show__step { min-height: 30vh; }
-  .show__step:first-child, .show__step:last-child { min-height: 34vh; }
+  /* Ein Schritt füllt genau den Platz unter dem Telefon: immer nur eine Beschriftung im Blick, sie steht an derselben Stelle. */
+  .show { margin-top: var(--space-xl); }
+  .show__step, .show__step:first-child, .show__step:last-child { min-height: max(12rem, calc(100svh - var(--pw) * 2.2 - var(--space-sm))); }
 }
 /* Handy: die Schritt-Titel der Tour eine Stufe unter der Abschnittsüberschrift, damit die Rangfolge klar bleibt. */
 @media (max-width: 40rem) {
