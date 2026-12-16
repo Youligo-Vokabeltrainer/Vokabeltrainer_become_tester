@@ -896,6 +896,10 @@ h3, .tile h3, .say b, .wordmark { letter-spacing: -0.01em; }
   /* Ein Schritt füllt genau den Platz unter dem Telefon: immer nur eine Beschriftung im Blick, sie steht an derselben Stelle. */
   .show { margin-top: var(--space-xl); }
   .show__step, .show__step:first-child, .show__step:last-child { min-height: max(12rem, calc(100svh - var(--pw) * 2.2 - var(--space-sm))); }
+  /* Kleine Handys (z. B. 320 × 568): das Telefon wird mit der Bildschirmhöhe kleiner, und der Text beginnt erst unter dem
+     weichen Übergang unter dem Telefon, damit die Schritt-Überschrift nie darin verschwindet. */
+  .show { --pw: min(210px, 52vw, calc((100svh - 260px) / 2.2)); }
+  .show__step { padding-top: var(--space-2xl); }
 }
 /* Handy: die Schritt-Titel der Tour eine Stufe unter der Abschnittsüberschrift, damit die Rangfolge klar bleibt. */
 @media (max-width: 40rem) {
