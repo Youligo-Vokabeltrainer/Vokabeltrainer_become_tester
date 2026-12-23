@@ -14,7 +14,7 @@
   --color-accent: oklch(83% 0.115 56); --color-accent-2: oklch(74% 0.150 46); --color-accent-ink: oklch(30% 0.070 40); --color-accent-deep: oklch(58% 0.170 42); --color-night: oklch(25% 0.085 282); --color-focus: oklch(88% 0.14 85);
   --color-card: oklch(98% 0.008 285); --color-card-ink: oklch(24% 0.050 255); --color-card-muted: oklch(42% 0.040 260); --color-card-rule: oklch(86% 0.030 285);
   --brand-1: oklch(46% 0.170 281); --brand-2: oklch(52% 0.170 281); --brand-3: oklch(38% 0.150 282); --color-light: oklch(98% 0.008 285); --color-light-2: oklch(94.5% 0.022 285); --color-light-3: oklch(90% 0.035 285); --color-light-ink: oklch(24% 0.050 255); --color-light-ink-2: oklch(42% 0.160 281); --color-light-muted: oklch(40% 0.040 260); --color-light-rule: oklch(82% 0.045 285); --color-peach: oklch(94% 0.045 60); --color-peach-2: oklch(90% 0.065 58); --color-peach-3: oklch(86% 0.085 55); --color-lav: oklch(93% 0.040 285); --color-lav-2: oklch(89% 0.055 285);
-  --color-cloud: oklch(99.5% 0.003 281); --color-cheek: oklch(85% 0.075 285); --color-eye: oklch(24% 0.050 255);
+  --color-cloud: oklch(99.5% 0.003 281); --color-cheek: oklch(83.3% 0.086 285); --color-eye: oklch(24.4% 0.161 269);
   --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-display);
   --radius-card: 24px; --radius-control: 16px; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
