@@ -2,6 +2,8 @@
 (() => {
   // Beim Aufrufen und Neuladen immer oben anfangen (der Browser würde sonst die alte Scrollposition wiederherstellen); Links mit #Anker bleiben.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // #mitmachen sits in the hero: a saved or shared address with it should open the page at the top, like without it.
+  if (location.hash === '#mitmachen') history.replaceState(null, '', location.pathname + location.search);
   if (!location.hash) { scrollTo(0, 0); addEventListener('load', () => scrollTo(0, 0), { once: true }); }
   // The Apps Script web app URL goes here (see SETUP.md). Empty = nothing is sent.
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwmCiHqXbNiPjsuZndWaIMypTtXk2qCH_VFf9vdUNbXrELAAGmjSE8UnsbmHwEWI63K/exec';
@@ -301,11 +303,10 @@
   });
   // "Zum Eintragen" unten: hochscrollen und gleich ins Feld setzen.
   document.querySelectorAll('a[href="#mitmachen"]').forEach((a) => a.addEventListener('click', (e) => {
-    if (form.hidden) return;
-    e.preventDefault();
+    e.preventDefault();   // never leave #mitmachen in the address, or opening it again starts the page scrolled down
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('mitmachen').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-    setTimeout(() => email.focus({ preventScroll: true }), calm ? 0 : 700);
+    if (!form.hidden) setTimeout(() => email.focus({ preventScroll: true }), calm ? 0 : 700);
   }));
   // A question that closes fades its answer out first, instead of snapping shut.
   document.querySelectorAll('.faq__list details').forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
