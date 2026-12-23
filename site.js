@@ -119,7 +119,7 @@
     "t47": "Yes. But Google only counts 14 days in a row.",
     "t48": "Join in, every bit of support counts.",
     "t49": "Sign up",
-    "t50": "<b>Nimby</b> is a vocabulary learning app for Android by Youligo.",
+    "t50": "<b>Nimby</b> is a vocabulary app for Android by Youligo.",
     "t51": "Legal notice",
     "tfoot": "Privacy",
     "tskip": "Skip to content",

@@ -104,11 +104,11 @@
   // (--rip 0 to 1) and only then the page scrolls. Scrolling up at the very top closes it again.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = () => innerWidth >= 960;
-  let target = still || scrollY > 0 ? 1 : 0, cur = target, raf = 0;
+  let target = still || scrollY > 0 ? 1 : 0, cur = target, raf = 0, ready = document.readyState === 'complete';
   const paint = () => { raf = 0; cur += (target - cur) * 0.18; if (Math.abs(target - cur) < 0.002) cur = target;
     hero.style.setProperty('--rip', cur.toFixed(3)); if (cur !== target) raf = requestAnimationFrame(paint); };
   const nudge = (dy) => { target = Math.min(1, Math.max(0, target + dy)); if (!raf) raf = requestAnimationFrame(paint); };
-  const holds = (dy) => !still && wide() && scrollY <= 0 && ((dy > 0 && target < 1) || (dy < 0 && target > 0));
+  const holds = (dy) => ready && !still && wide() && scrollY <= 0 && ((dy > 0 && target < 1) || (dy < 0 && target > 0));
   addEventListener('wheel', (e) => { const dy = e.deltaY * (e.deltaMode === 1 ? 32 : 1); if (holds(dy)) { e.preventDefault(); nudge(dy / 120); } }, { passive: false });
   let ty = null;
   addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
@@ -116,7 +116,11 @@
     if (holds(dy)) { e.preventDefault(); nudge(dy / 120); } }, { passive: false });
   // Keys are never held back: Space, PageDown and the arrows scroll at once, and the scroll opens the tear.
   // Jumping down by a link or by the scrollbar leaves the tear open.
-  addEventListener('scroll', () => { if (scrollY > 0 && target < 1) nudge(1); }, { passive: true });
+  addEventListener('scroll', () => { if (ready && scrollY > 0 && target < 1) nudge(1); }, { passive: true });
+  // While the page is still loading, the browser may restore an old scroll position or a trackpad may still be
+  // gliding from the page before. Neither should tear the hero: input counts only from shortly after load,
+  // and then the tear matches where the page really is.
+  addEventListener('load', () => setTimeout(() => { ready = true; target = cur = still || scrollY > 0 ? 1 : 0; hero.style.setProperty('--rip', cur); }, 400), { once: true });
   hero.style.setProperty('--rip', cur);
   const run = () => requestAnimationFrame(draw);
   addEventListener('resize', run);
