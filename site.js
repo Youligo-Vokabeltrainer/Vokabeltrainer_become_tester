@@ -607,23 +607,6 @@
   const start = asked || saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
   if (start !== 'de') { setLang(start); followLang(); }
 
-  // First visit: ask which language. The choice is remembered, so the window comes once.
-  const pick = document.getElementById('pick');
-  if (pick && !saved && !asked && typeof pick.showModal === 'function') {
-    pick.addEventListener('close', () => { const v = pick.returnValue === 'en' || pick.returnValue === 'de' ? pick.returnValue : start; setLang(v); followLang(); });
-    pick.showModal();
-    // Sehr große Schrift oder sehr kleiner Bildschirm: passt das Fenster nicht ganz, scrollt es innen, und Nimby rückt in die Karte.
-    const fit = () => {
-      if (!pick.open) return;
-      pick.classList.remove('is-tall');
-      const n = pick.querySelector('.thanks__nimby');
-      if (pick.scrollHeight > pick.clientHeight + 1 || (n && n.getBoundingClientRect().top < 0)) pick.classList.add('is-tall');
-    };
-    fit();
-    addEventListener('resize', fit);
-    document.fonts && document.fonts.ready.then(fit);
-    pick.querySelector(`button[value="${start}"]`).focus({ preventScroll: true });
-  }
   // Computer: kommt die Sprachkarte nach dem Scrollen in die Nähe ihres Platzes, zieht die Seite sie sanft ganz ins Bild (Überschrift oben, Liste darunter sichtbar).
   const snapHead = document.querySelector('.langs__head');
   const wide = matchMedia('(min-width: 40.01rem)');
